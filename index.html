@@ -60,6 +60,7 @@
       align-items: center;
       justify-content: center;
       padding: 20px 16px;
+      transition: background 0.25s ease, color 0.25s ease;
     }
 
     .container {
@@ -71,6 +72,7 @@
       padding: 28px 22px;
       box-shadow: var(--shadow);
       text-align: center;
+      transition: background 0.25s ease, border-color 0.25s ease;
     }
 
     .demo-badge {
@@ -275,6 +277,48 @@
       text-decoration: none;
       font-weight: 600;
     }
+
+    /* Demo Theme Switcher */
+    .demo-theme-bar {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      width: 100%;
+      max-width: 440px;
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      box-shadow: 0 8px 20px -10px rgba(15, 23, 42, 0.15);
+    }
+
+    .demo-theme-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .theme-btn {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: var(--box-bg);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .theme-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
   </style>
 </head>
 <body>
@@ -363,6 +407,14 @@
     </div>
   </div>
 
+  <!-- Demo Theme Switcher (Only visible when ?demo=1 is in the URL) -->
+  <div id="demoThemeBar" class="demo-theme-bar">
+    <span class="demo-theme-label">Demo Theme:</span>
+    <button type="button" class="theme-btn" data-theme="clean" onclick="applyTheme('clean')">Clean</button>
+    <button type="button" class="theme-btn" data-theme="dark" onclick="applyTheme('dark')">Dark</button>
+    <button type="button" class="theme-btn" data-theme="warm" onclick="applyTheme('warm')">Warm</button>
+  </div>
+
   <!-- Load Review Templates & Client Data -->
   <script src="review.js"></script>
   <script src="client.js"></script>
@@ -396,17 +448,30 @@
       whatsapp: ""
     };
 
-    // Apply theme
-    if (clientData.theme === "dark") document.body.classList.add("theme-dark");
-    if (clientData.theme === "warm") document.body.classList.add("theme-warm");
+    // Theme switching helper
+    function applyTheme(theme) {
+      document.body.classList.remove("theme-dark", "theme-warm");
+      if (theme === "dark") document.body.classList.add("theme-dark");
+      if (theme === "warm") document.body.classList.add("theme-warm");
+
+      document.querySelectorAll(".theme-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.theme === theme);
+      });
+    }
+
+    // Apply initial theme from client.js
+    const initialTheme = ["clean", "dark", "warm"].includes(clientData.theme) ? clientData.theme : "clean";
+    applyTheme(initialTheme);
 
     // Set title & header
     document.title = clientData.name + " — Review & Connect";
     document.getElementById("clientName").textContent = clientData.name;
     document.getElementById("clientTagline").textContent = clientData.tagline || "";
 
+    // Show demo badge & theme switcher bar only in ?demo=1 mode
     if (isDemo) {
       document.getElementById("demoBadge").style.display = "inline-block";
+      document.getElementById("demoThemeBar").style.display = "flex";
     }
 
     // Load reviews for category
