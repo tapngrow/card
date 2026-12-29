@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Business Review & Connect Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #2563eb;
+      --accent-text: #ffffff;
+      --review-bg: #f8fafc;
+      --btn-bg: #f3f4f6;
+      --btn-text: #1f2937;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Theme 2: Dark Luxury */
+    body[data-theme="dark"] {
+      --bg: #0f1115;
+      --card: #181b22;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --border: #2a2f3a;
+      --accent: #f59e0b;
+      --accent-text: #111827;
+      --review-bg: #12151b;
+      --btn-bg: #232732;
+      --btn-text: #f3f4f6;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Theme 3: Warm Hospitality */
+    body[data-theme="warm"] {
+      --bg: linear-gradient(160deg, #fff1e6 0%, #fde2e4 100%);
+      --card: #ffffff;
+      --text: #2b1d16;
+      --muted: #7c5c4b;
+      --border: #f3d5c1;
+      --accent: #d9480f;
+      --accent-text: #ffffff;
+      --review-bg: #fff8f3;
+      --btn-bg: #fff0e6;
+      --btn-text: #5c2b14;
+      --shadow: 0 14px 34px rgba(217, 72, 15, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Inter", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px 40px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--btn-bg);
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .business-name {
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .tagline {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .stars {
+      font-size: 22px;
+      color: #f59e0b;
+      margin: 10px 0 4px;
+      letter-spacing: 2px;
+    }
+
+    .review-box {
+      background: var(--review-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin: 16px 0 12px;
+    }
+
+    .review-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .shuffle-btn {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .shuffle-btn:active {
+      transform: scale(0.96);
+    }
+
+    .review-text {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text);
+      min-height: 64px;
+    }
+
+    .tip {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .primary-btn {
+      width: 100%;
+      background: var(--accent);
+      color: var(--accent-text);
+      border: none;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 6px;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .primary-btn:active {
+      transform: scale(0.98);
+      opacity: 0.92;
+    }
+
+    .section-title {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      text-align: center;
+      margin: 22px 0 12px;
+    }
+
+    .links-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: transform 0.12s ease;
+    }
+
+    .social-link:active {
+      transform: scale(0.98);
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 18px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #111827;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    /* Demo Theme Switcher (Only visible when &demo=1 is in URL) */
+    .demo-bar {
+      display: none;
+      gap: 8px;
+      margin-top: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+      align-items: center;
+    }
+
+    .demo-bar.visible {
+      display: flex;
+    }
+
+    .demo-bar span {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .theme-pill {
+      border: 1px solid var(--border);
+      background: var(--btn-bg);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .theme-pill.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+  </style>
+</head>
+<body data-theme="clean">
+
+  <div class="card">
+    <div class="header">
+      <div class="badge" id="categoryBadge">Customer Hub</div>
+      <h1 class="business-name" id="businessName">Loading...</h1>
+      <p class="tagline" id="businessTagline"></p>
+      <div class="stars">★★★★★</div>
+    </div>
+
+    <div class="review-box">
+      <div class="review-label">
+        <span>Suggested Review</span>
+        <button class="shuffle-btn" id="shuffleBtn">↻ Next Review</button>
+      </div>
+      <p class="review-text" id="reviewText"></p>
+      <p class="tip">Tip: Feel free to tweak a word or two before posting on Google.</p>
+    </div>
+
+    <button class="primary-btn" id="copyReviewBtn">📋 Copy & Open Google Review</button>
+
+    <div class="section-title" id="connectTitle">Connect With Us</div>
+    <div class="links-grid" id="linksGrid"></div>
+
+    <div class="footer">Tap • Review • Follow</div>
+  </div>
+
+  <!-- Demo Theme Switcher (Only shows when URL has &demo=1) -->
+  <div class="demo-bar" id="demoBar">
+    <span>Demo Theme:</span>
+    <button class="theme-pill" data-set-theme="clean">Clean</button>
+    <button class="theme-pill" data-set-theme="dark">Dark</button>
+    <button class="theme-pill" data-set-theme="warm">Warm</button>
+  </div>
+
+  <div class="toast" id="toast">Copied! Opening Google Review...</div>
+
+  <script src="review.js"></script>
+  <script src="client.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const clientId = params.get("id");
+    const themeOverride = params.get("theme");
+    const isDemo = params.get("demo") === "1";
+
+    // Fallback to first client if no ID provided
+    const defaultId = Object.keys(CLIENTS_DB)[0];
+    const client = CLIENTS_DB[clientId] || CLIENTS_DB[defaultId];
+
+    // Friendly badge labels
+    const CATEGORY_LABELS = {
+      hotel: "Restaurant & Cafe",
+      hotel_stay: "Hotel & Stay",
+      doctor: "Clinic",
+      dental: "Dental Clinic",
+      gym: "Gym & Fitness",
+      salon: "Salon & Spa",
+      retail: "Retail Store",
+      pharmacy: "Pharmacy",
+      electronics: "Electronics",
+      garage: "Auto Workshop",
+      jewellery: "Jewellery",
+      realestate: "Real Estate",
+      classes: "Academy"
+    };
+
+    // Apply Theme
+    function applyTheme(themeName) {
+      document.body.setAttribute("data-theme", themeName || "clean");
+      document.querySelectorAll(".theme-pill").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.setTheme === themeName);
+      });
+    }
+    applyTheme(themeOverride || client.theme || "clean");
+
+    // Populate Business Info
+    document.title = client.name;
+    document.getElementById("businessName").textContent = client.name;
+    document.getElementById("businessTagline").textContent = client.tagline || "";
+    const badgeLabel = CATEGORY_LABELS[client.category] || (client.category || "Business").replace(/_/g, " ");
+    document.getElementById("categoryBadge").textContent = badgeLabel.toUpperCase();
+
+    // Auto-Shuffle Review Logic
+    const categoryReviews = REVIEWS_DB[client.category] || REVIEWS_DB["hotel"];
+    let currentIndex = Math.floor(Math.random() * categoryReviews.length);
+    const reviewTextEl = document.getElementById("reviewText");
+
+    function showRandomReview() {
+      if (categoryReviews.length > 1) {
+        let nextIndex;
+        do {
+          nextIndex = Math.floor(Math.random() * categoryReviews.length);
+        } while (nextIndex === currentIndex);
+        currentIndex = nextIndex;
+      }
+      reviewTextEl.textContent = categoryReviews[currentIndex];
+    }
+
+    // Initial random review on load
+    reviewTextEl.textContent = categoryReviews[currentIndex];
+    document.getElementById("shuffleBtn").addEventListener("click", showRandomReview);
+
+    // Copy & Open Google Review
+    const toastEl = document.getElementById("toast");
+    document.getElementById("copyReviewBtn").addEventListener("click", async () => {
+      const text = reviewTextEl.textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (e) {
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+      }
+
+      toastEl.classList.add("show");
+      setTimeout(() => {
+        toastEl.classList.remove("show");
+        if (client.googleReviewUrl) {
+          window.open(client.googleReviewUrl, "_blank");
+        }
+      }, 900);
+    });
+
+    // Social Links Builder
+    const socialItems = [
+      { key: "instagram", label: "Follow on Instagram", icon: "📸" },
+      { key: "facebook", label: "Follow on Facebook", icon: "👍" },
+      { key: "whatsapp", label: "Chat on WhatsApp", icon: "💬" },
+      { key: "whatsappGroup", label: "Join WhatsApp Group", icon: "👥" }
+    ];
+
+    const linksGrid = document.getElementById("linksGrid");
+    let visibleCount = 0;
+
+    socialItems.forEach(item => {
+      const url = client[item.key];
+      if (url && url.trim() !== "") {
+        visibleCount++;
+        const a = document.createElement("a");
+        a.href = url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.className = "social-link";
+        a.innerHTML = `<span>${item.icon} &nbsp;${item.label}</span><span>→</span>`;
+        linksGrid.appendChild(a);
+      }
+    });
+
+    if (visibleCount === 0) {
+      document.getElementById("connectTitle").style.display = "none";
+    }
+
+    // Enable Demo Theme Switcher ONLY when &demo=1 is present
+    if (isDemo) {
+      const demoBar = document.getElementById("demoBar");
+      demoBar.classList.add("visible");
+      demoBar.querySelectorAll(".theme-pill").forEach(btn => {
+        btn.addEventListener("click", () => applyTheme(btn.dataset.setTheme));
+      });
+    }
+  </script>
+</body>
+</html>
