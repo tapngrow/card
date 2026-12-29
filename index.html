@@ -3,451 +3,458 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Business Review & Connect Hub</title>
+  <title>Tap N Grow — Review & Connect</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f4f6f8;
-      --card: #ffffff;
-      --text: #111827;
-      --muted: #6b7280;
-      --border: #e5e7eb;
+      --bg-gradient: linear-gradient(135deg, #f0f7ff 0%, #f5f3ff 100%);
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-color: #e2e8f0;
+      --box-bg: #f8fafc;
       --accent: #2563eb;
-      --accent-text: #ffffff;
-      --review-bg: #f8fafc;
-      --btn-bg: #f3f4f6;
-      --btn-text: #1f2937;
-      --shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+      --accent-hover: #1d4ed8;
+      --shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.12);
     }
 
-    /* Theme 2: Dark Luxury */
-    body[data-theme="dark"] {
-      --bg: #0f1115;
-      --card: #181b22;
-      --text: #f9fafb;
-      --muted: #9ca3af;
-      --border: #2a2f3a;
-      --accent: #f59e0b;
-      --accent-text: #111827;
-      --review-bg: #12151b;
-      --btn-bg: #232732;
-      --btn-text: #f3f4f6;
-      --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    body.theme-dark {
+      --bg-gradient: linear-gradient(135deg, #090d16 0%, #111827 100%);
+      --card-bg: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-color: #334155;
+      --box-bg: #0f172a;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
     }
 
-    /* Theme 3: Warm Hospitality */
-    body[data-theme="warm"] {
-      --bg: linear-gradient(160deg, #fff1e6 0%, #fde2e4 100%);
-      --card: #ffffff;
-      --text: #2b1d16;
-      --muted: #7c5c4b;
-      --border: #f3d5c1;
-      --accent: #d9480f;
-      --accent-text: #ffffff;
-      --review-bg: #fff8f3;
-      --btn-bg: #fff0e6;
-      --btn-text: #5c2b14;
-      --shadow: 0 14px 34px rgba(217, 72, 15, 0.12);
+    body.theme-warm {
+      --bg-gradient: linear-gradient(135deg, #fffbeb 0%, #fff1f2 100%);
+      --card-bg: #ffffff;
+      --text-main: #1c1917;
+      --text-muted: #57534e;
+      --border-color: #fed7aa;
+      --box-bg: #fff7ed;
+      --accent: #ea580c;
+      --accent-hover: #c2410c;
+      --shadow: 0 20px 40px -15px rgba(194, 65, 12, 0.12);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: "Inter", sans-serif;
     }
 
     body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-main);
       min-height: 100vh;
-      background: var(--bg);
-      color: var(--text);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 20px 14px 40px;
-      transition: background 0.25s ease, color 0.25s ease;
+      padding: 20px 16px;
     }
 
-    .card {
+    .container {
       width: 100%;
-      max-width: 420px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 24px 20px;
+      max-width: 440px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
+      padding: 28px 22px;
       box-shadow: var(--shadow);
-    }
-
-    .header {
       text-align: center;
-      margin-bottom: 18px;
     }
 
-    .badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 4px 10px;
+    .demo-badge {
+      display: none;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
       border-radius: 999px;
-      background: var(--btn-bg);
-      color: var(--muted);
+      margin-bottom: 14px;
+      border: 1px solid #fcd34d;
+    }
+
+    .brand-title {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .brand-tagline {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin-bottom: 22px;
+    }
+
+    .review-section {
+      background: var(--box-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 18px 16px;
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .review-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       margin-bottom: 10px;
     }
 
-    .business-name {
-      font-size: 22px;
-      font-weight: 700;
-      line-height: 1.25;
-      margin-bottom: 6px;
-    }
-
-    .tagline {
-      font-size: 13px;
-      color: var(--muted);
-    }
-
     .stars {
-      font-size: 22px;
       color: #f59e0b;
-      margin: 10px 0 4px;
+      font-size: 18px;
       letter-spacing: 2px;
     }
 
-    .review-box {
-      background: var(--review-bg);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      margin: 16px 0 12px;
-    }
-
     .review-label {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
       font-size: 12px;
       font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-
-    .shuffle-btn {
-      background: none;
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    .shuffle-btn:active {
-      transform: scale(0.96);
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
     }
 
     .review-text {
       font-size: 14px;
       line-height: 1.55;
-      color: var(--text);
-      min-height: 64px;
-    }
-
-    .tip {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 8px;
-    }
-
-    .primary-btn {
-      width: 100%;
-      background: var(--accent);
-      color: var(--accent-text);
-      border: none;
+      color: var(--text-main);
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
       border-radius: 12px;
-      padding: 14px;
-      font-size: 15px;
+      padding: 12px;
+      margin-bottom: 12px;
+      min-height: 72px;
+    }
+
+    .review-actions {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .btn-small {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--card-bg);
+      color: var(--text-main);
+      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      margin-top: 6px;
-      transition: transform 0.12s ease, opacity 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
     }
 
-    .primary-btn:active {
-      transform: scale(0.98);
-      opacity: 0.92;
+    .btn-small:hover {
+      border-color: var(--accent);
     }
 
-    .section-title {
+    .btn-google {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 700;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-google:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-google:active {
+      transform: scale(0.99);
+    }
+
+    .social-heading {
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-      text-align: center;
-      margin: 22px 0 12px;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 12px;
     }
 
-    .links-grid {
-      display: grid;
+    .social-list {
+      display: flex;
+      flex-direction: column;
       gap: 10px;
     }
 
-    .social-link {
+    .social-btn {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border-color);
+      background: var(--card-bg);
+      color: var(--text-main);
       text-decoration: none;
-      background: var(--btn-bg);
-      color: var(--btn-text);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 600;
-      transition: transform 0.12s ease;
+      transition: transform 0.12s ease, border-color 0.15s ease;
     }
 
-    .social-link:active {
-      transform: scale(0.98);
-    }
-
-    .footer {
-      text-align: center;
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 18px;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #111827;
-      color: #ffffff;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 500;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
-      z-index: 100;
-    }
-
-    .toast.show {
-      opacity: 1;
-    }
-
-    /* Demo Theme Switcher (Only visible when &demo=1 is in URL) */
-    .demo-bar {
-      display: none;
-      gap: 8px;
-      margin-top: 16px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 8px 12px;
-      border-radius: 999px;
-      box-shadow: var(--shadow);
-      align-items: center;
-    }
-
-    .demo-bar.visible {
-      display: flex;
-    }
-
-    .demo-bar span {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
-    .theme-pill {
-      border: 1px solid var(--border);
-      background: var(--btn-bg);
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-
-    .theme-pill.active {
-      background: var(--accent);
-      color: var(--accent-text);
+    .social-btn:hover {
       border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .social-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .icon-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .bg-insta {
+      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      color: #fff;
+    }
+
+    .bg-fb {
+      background: #1877f2;
+      color: #fff;
+    }
+
+    .bg-wa {
+      background: #25d366;
+      color: #fff;
+    }
+
+    .arrow {
+      color: var(--text-muted);
+      font-size: 18px;
+    }
+
+    .footer-note {
+      margin-top: 20px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .footer-note a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 600;
     }
   </style>
 </head>
-<body data-theme="clean">
+<body>
 
-  <div class="card">
-    <div class="header">
-      <div class="badge" id="categoryBadge">Customer Hub</div>
-      <h1 class="business-name" id="businessName">Loading...</h1>
-      <p class="tagline" id="businessTagline"></p>
-      <div class="stars">★★★★★</div>
-    </div>
+  <div class="container">
+    <div id="demoBadge" class="demo-badge">DEMO PREVIEW MODE</div>
 
-    <div class="review-box">
-      <div class="review-label">
-        <span>Suggested Review</span>
-        <button class="shuffle-btn" id="shuffleBtn">↻ Next Review</button>
+    <h1 id="clientName" class="brand-title">Tap N Grow</h1>
+    <p id="clientTagline" class="brand-tagline">Smart NFC & QR Review Cards • Digital Growth Solutions</p>
+
+    <!-- Google Review Section -->
+    <div class="review-section" id="reviewSection">
+      <div class="review-header">
+        <span class="stars">★★★★★</span>
+        <span class="review-label">Suggested Review</span>
       </div>
-      <p class="review-text" id="reviewText"></p>
-      <p class="tip">Tip: Feel free to tweak a word or two before posting on Google.</p>
+      <div id="reviewText" class="review-text">Loading review...</div>
+      <div class="review-actions">
+        <button type="button" class="btn-small" id="copyBtn" onclick="copyReview()">📋 Copy Text</button>
+        <button type="button" class="btn-small" onclick="nextReview()">🔄 New Suggestion</button>
+      </div>
+      <a id="googleBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-google">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81Z"/>
+        </svg>
+        Rate Us on Google
+      </a>
     </div>
 
-    <button class="primary-btn" id="copyReviewBtn">📋 Copy & Open Google Review</button>
+    <!-- Social Connect Section -->
+    <div class="social-heading">Connect With Us</div>
+    <div class="social-list">
+      <a id="instaBtn" href="#" target="_blank" rel="noopener noreferrer" class="social-btn">
+        <span class="social-left">
+          <span class="icon-circle bg-insta">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+          </span>
+          <span>Follow on Instagram</span>
+        </span>
+        <span class="arrow">›</span>
+      </a>
 
-    <div class="section-title" id="connectTitle">Connect With Us</div>
-    <div class="links-grid" id="linksGrid"></div>
+      <a id="fbBtn" href="#" target="_blank" rel="noopener noreferrer" class="social-btn">
+        <span class="social-left">
+          <span class="icon-circle bg-fb">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z"/>
+            </svg>
+          </span>
+          <span>Follow on Facebook</span>
+        </span>
+        <span class="arrow">›</span>
+      </a>
 
-    <div class="footer">Tap • Review • Follow</div>
+      <a id="waBtn" href="#" target="_blank" rel="noopener noreferrer" class="social-btn">
+        <span class="social-left">
+          <span class="icon-circle bg-wa">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.01.89 2.15.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.45.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.7-.17 1.38Z"/>
+            </svg>
+          </span>
+          <span>Chat on WhatsApp</span>
+        </span>
+        <span class="arrow">›</span>
+      </a>
+
+      <a id="waGroupBtn" href="#" target="_blank" rel="noopener noreferrer" class="social-btn" style="display: none;">
+        <span class="social-left">
+          <span class="icon-circle bg-wa">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+            </svg>
+          </span>
+          <span>Join WhatsApp Community</span>
+        </span>
+        <span class="arrow">›</span>
+      </a>
+    </div>
+
+    <div class="footer-note">
+      Powered by <a href="https://tapngrow.github.io/card/">Tap N Grow</a>
+    </div>
   </div>
 
-  <!-- Demo Theme Switcher (Only shows when URL has &demo=1) -->
-  <div class="demo-bar" id="demoBar">
-    <span>Demo Theme:</span>
-    <button class="theme-pill" data-set-theme="clean">Clean</button>
-    <button class="theme-pill" data-set-theme="dark">Dark</button>
-    <button class="theme-pill" data-set-theme="warm">Warm</button>
-  </div>
-
-  <div class="toast" id="toast">Copied! Opening Google Review...</div>
-
+  <!-- Load Review Templates & Client Data -->
   <script src="review.js"></script>
   <script src="client.js"></script>
   <script>
-    const params = new URLSearchParams(window.location.search);
-    const clientId = params.get("id");
-    const themeOverride = params.get("theme");
-    const isDemo = params.get("demo") === "1";
-
-    // Fallback to first client if no ID provided
-    const defaultId = Object.keys(CLIENTS_DB)[0];
-    const client = CLIENTS_DB[clientId] || CLIENTS_DB[defaultId];
-
-    // Friendly badge labels
-    const CATEGORY_LABELS = {
-      hotel: "Restaurant & Cafe",
-      hotel_stay: "Hotel & Stay",
-      doctor: "Clinic",
-      dental: "Dental Clinic",
-      gym: "Gym & Fitness",
-      salon: "Salon & Spa",
-      retail: "Retail Store",
-      pharmacy: "Pharmacy",
-      electronics: "Electronics",
-      garage: "Auto Workshop",
-      jewellery: "Jewellery",
-      realestate: "Real Estate",
-      classes: "Academy"
+    const FALLBACK_REVIEWS = {
+      agency: [
+        "Great service and smooth digital solutions! Highly recommended for anyone looking to grow their business online.",
+        "Very professional team and super easy NFC & QR setup. Our customers love how fast it works!",
+        "Excellent quality and prompt support from Tap N Grow. Really helped boost our Google reviews."
+      ],
+      default: [
+        "Wonderful experience and very helpful staff. Highly recommended!",
+        "Great service, clean setup, and quick support. Will definitely visit again!",
+        "Really happy with the overall quality and friendly service. 5 stars!"
+      ]
     };
 
-    // Apply Theme
-    function applyTheme(themeName) {
-      document.body.setAttribute("data-theme", themeName || "clean");
-      document.querySelectorAll(".theme-pill").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.setTheme === themeName);
-      });
-    }
-    applyTheme(themeOverride || client.theme || "clean");
+    const params = new URLSearchParams(window.location.search);
+    const clientId = (params.get("id") || "tapngrow").trim().toLowerCase();
+    const isDemo = params.get("demo") === "1";
 
-    // Populate Business Info
-    document.title = client.name;
-    document.getElementById("businessName").textContent = client.name;
-    document.getElementById("businessTagline").textContent = client.tagline || "";
-    const badgeLabel = CATEGORY_LABELS[client.category] || (client.category || "Business").replace(/_/g, " ");
-    document.getElementById("categoryBadge").textContent = badgeLabel.toUpperCase();
+    // Default to "tapngrow" whenever no ?id= is passed or id is not found
+    const clientData = (typeof CLIENTS !== "undefined" && (CLIENTS[clientId] || CLIENTS["tapngrow"])) || {
+      name: "Tap N Grow",
+      tagline: "Smart NFC & QR Review Cards • Digital Growth Solutions",
+      category: "agency",
+      theme: "clean",
+      googleReviewUrl: "",
+      instagram: "",
+      facebook: "",
+      whatsapp: ""
+    };
 
-    // Auto-Shuffle Review Logic
-    const categoryReviews = REVIEWS_DB[client.category] || REVIEWS_DB["hotel"];
-    let currentIndex = Math.floor(Math.random() * categoryReviews.length);
-    const reviewTextEl = document.getElementById("reviewText");
+    // Apply theme
+    if (clientData.theme === "dark") document.body.classList.add("theme-dark");
+    if (clientData.theme === "warm") document.body.classList.add("theme-warm");
 
-    function showRandomReview() {
-      if (categoryReviews.length > 1) {
-        let nextIndex;
-        do {
-          nextIndex = Math.floor(Math.random() * categoryReviews.length);
-        } while (nextIndex === currentIndex);
-        currentIndex = nextIndex;
-      }
-      reviewTextEl.textContent = categoryReviews[currentIndex];
-    }
+    // Set title & header
+    document.title = clientData.name + " — Review & Connect";
+    document.getElementById("clientName").textContent = clientData.name;
+    document.getElementById("clientTagline").textContent = clientData.tagline || "";
 
-    // Initial random review on load
-    reviewTextEl.textContent = categoryReviews[currentIndex];
-    document.getElementById("shuffleBtn").addEventListener("click", showRandomReview);
-
-    // Copy & Open Google Review
-    const toastEl = document.getElementById("toast");
-    document.getElementById("copyReviewBtn").addEventListener("click", async () => {
-      const text = reviewTextEl.textContent;
-      try {
-        await navigator.clipboard.writeText(text);
-      } catch (e) {
-        const temp = document.createElement("textarea");
-        temp.value = text;
-        document.body.appendChild(temp);
-        temp.select();
-        document.execCommand("copy");
-        document.body.removeChild(temp);
-      }
-
-      toastEl.classList.add("show");
-      setTimeout(() => {
-        toastEl.classList.remove("show");
-        if (client.googleReviewUrl) {
-          window.open(client.googleReviewUrl, "_blank");
-        }
-      }, 900);
-    });
-
-    // Social Links Builder
-    const socialItems = [
-      { key: "instagram", label: "Follow on Instagram", icon: "📸" },
-      { key: "facebook", label: "Follow on Facebook", icon: "👍" },
-      { key: "whatsapp", label: "Chat on WhatsApp", icon: "💬" },
-      { key: "whatsappGroup", label: "Join WhatsApp Group", icon: "👥" }
-    ];
-
-    const linksGrid = document.getElementById("linksGrid");
-    let visibleCount = 0;
-
-    socialItems.forEach(item => {
-      const url = client[item.key];
-      if (url && url.trim() !== "") {
-        visibleCount++;
-        const a = document.createElement("a");
-        a.href = url;
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
-        a.className = "social-link";
-        a.innerHTML = `<span>${item.icon} &nbsp;${item.label}</span><span>→</span>`;
-        linksGrid.appendChild(a);
-      }
-    });
-
-    if (visibleCount === 0) {
-      document.getElementById("connectTitle").style.display = "none";
-    }
-
-    // Enable Demo Theme Switcher ONLY when &demo=1 is present
     if (isDemo) {
-      const demoBar = document.getElementById("demoBar");
-      demoBar.classList.add("visible");
-      demoBar.querySelectorAll(".theme-pill").forEach(btn => {
-        btn.addEventListener("click", () => applyTheme(btn.dataset.setTheme));
+      document.getElementById("demoBadge").style.display = "inline-block";
+    }
+
+    // Load reviews for category
+    let activeReviews = FALLBACK_REVIEWS.default;
+    if (typeof REVIEWS !== "undefined" && REVIEWS[clientData.category] && REVIEWS[clientData.category].length > 0) {
+      activeReviews = REVIEWS[clientData.category];
+    } else if (FALLBACK_REVIEWS[clientData.category]) {
+      activeReviews = FALLBACK_REVIEWS[clientData.category];
+    }
+
+    let reviewIndex = Math.floor(Math.random() * activeReviews.length);
+    const reviewTextEl = document.getElementById("reviewText");
+    reviewTextEl.textContent = activeReviews[reviewIndex];
+
+    function nextReview() {
+      reviewIndex = (reviewIndex + 1) % activeReviews.length;
+      reviewTextEl.textContent = activeReviews[reviewIndex];
+    }
+
+    function copyReview() {
+      navigator.clipboard.writeText(reviewTextEl.textContent).then(() => {
+        const btn = document.getElementById("copyBtn");
+        btn.textContent = "✅ Copied!";
+        setTimeout(() => { btn.textContent = "📋 Copy Text"; }, 1800);
       });
     }
+
+    // Setup Links (Hide empty links unless in demo mode)
+    function setupLink(btnId, url) {
+      const el = document.getElementById(btnId);
+      if (!el) return;
+      if (url && url.trim() !== "") {
+        el.href = url;
+        el.style.display = "flex";
+      } else if (isDemo) {
+        el.href = "#";
+        el.onclick = (e) => { e.preventDefault(); alert("Demo preview: Client link will open here."); };
+        el.style.display = "flex";
+      } else {
+        el.style.display = "none";
+      }
+    }
+
+    setupLink("googleBtn", clientData.googleReviewUrl);
+    setupLink("instaBtn", clientData.instagram);
+    setupLink("fbBtn", clientData.facebook);
+    setupLink("waBtn", clientData.whatsapp);
+    setupLink("waGroupBtn", clientData.whatsappGroup);
   </script>
 </body>
 </html>
