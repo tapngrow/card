@@ -268,8 +268,8 @@
     <button type="button" class="theme-btn" data-theme="warm" onclick="applyTheme('warm')">Warm</button>
   </div>
 
-  <script src="review.js"></script>
-  <script src="client.js"></script>
+  <script src="review.js?v=2"></script>
+  <script src="client.js?v=2"></script>
   <script>
     const params = new URLSearchParams(window.location.search);
     const rawId = (params.get("id") || "tapngrow").trim().toLowerCase();
@@ -324,17 +324,62 @@
       document.getElementById("demoThemeBar").style.display = "flex";
     }
 
-    const activeReviews = (typeof REVIEWS !== "undefined" && REVIEWS[clientData.category]?.length)
-      ? REVIEWS[clientData.category]
-      : (typeof REVIEWS !== "undefined" && REVIEWS.default) || ["Great service and helpful staff. Highly recommended!"];
+    const catKey = clientData.category || "default";
+    const catData = (typeof REVIEWS !== "undefined" && REVIEWS[catKey])
+      ? REVIEWS[catKey]
+      : (typeof REVIEWS !== "undefined" && REVIEWS.default) || {
+          en: ["Great service and helpful staff. Highly recommended!"],
+          mr: ["इथला अनुभव खूपच छान आला, प्रत्येक जण खूप आपुलकीने मदत करतात."]
+        };
 
-    let reviewIndex = Math.floor(Math.random() * activeReviews.length);
+    const enList = Array.isArray(catData) ? catData : (catData.en || []);
+    const mrList = Array.isArray(catData) ? [] : (catData.mr || []);
+
+    const langKey = "tng_next_lang_" + catKey;
+
+    function pickUnique(list, lang) {
+      if (!list.length) return "";
+      const key = `tng_seen_${catKey}_${lang}`;
+      let seen = [];
+      try { seen = JSON.parse(localStorage.getItem(key)) || []; } catch (e) {}
+
+      let remaining = list.map((_, i) => i).filter((i) => !seen.includes(i));
+      if (remaining.length === 0) {
+        seen = [];
+        remaining = list.map((_, i) => i);
+      }
+
+      const idx = remaining[Math.floor(Math.random() * remaining.length)];
+      seen.push(idx);
+      try { localStorage.setItem(key, JSON.stringify(seen)); } catch (e) {}
+      return list[idx];
+    }
+
+    function getNextAlternatingReview() {
+      let nextLang = "en";
+      try { nextLang = localStorage.getItem(langKey) || "en"; } catch (e) {}
+
+      let text = "";
+      if (nextLang === "mr" && mrList.length > 0) {
+        text = pickUnique(mrList, "mr");
+        nextLang = "en";
+      } else if (enList.length > 0) {
+        text = pickUnique(enList, "en");
+        nextLang = mrList.length > 0 ? "mr" : "en";
+      } else {
+        text = pickUnique(mrList, "mr");
+        nextLang = "mr";
+      }
+
+      try { localStorage.setItem(langKey, nextLang); } catch (e) {}
+      return text || "Great service and helpful staff. Highly recommended!";
+    }
+
     const reviewTextEl = document.getElementById("reviewText");
-    reviewTextEl.textContent = activeReviews[reviewIndex];
+    reviewTextEl.textContent = getNextAlternatingReview();
 
     function nextReview() {
-      reviewIndex = (reviewIndex + 1) % activeReviews.length;
-      reviewTextEl.textContent = activeReviews[reviewIndex];
+      reviewTextEl.textContent = getNextAlternatingReview();
     }
 
     function copyReview() {
