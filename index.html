@@ -19,7 +19,6 @@
       --accent-hover: #1d4ed8;
       --shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.12);
     }
-
     body.theme-dark {
       --bg-gradient: linear-gradient(135deg, #090d16 0%, #111827 100%);
       --card-bg: #1e293b;
@@ -31,7 +30,6 @@
       --accent-hover: #2563eb;
       --shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
     }
-
     body.theme-warm {
       --bg-gradient: linear-gradient(135deg, #fffbeb 0%, #fff1f2 100%);
       --card-bg: #ffffff;
@@ -43,13 +41,7 @@
       --accent-hover: #c2410c;
       --shadow: 0 20px 40px -15px rgba(194, 65, 12, 0.12);
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg-gradient);
@@ -62,7 +54,6 @@
       padding: 20px 16px;
       transition: background 0.25s ease, color 0.25s ease;
     }
-
     .container {
       width: 100%;
       max-width: 440px;
@@ -74,7 +65,6 @@
       text-align: center;
       transition: background 0.25s ease, border-color 0.25s ease;
     }
-
     .demo-badge {
       display: none;
       background: #fef3c7;
@@ -86,22 +76,8 @@
       margin-bottom: 14px;
       border: 1px solid #fcd34d;
     }
-
-    .brand-title {
-      font-size: 26px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 6px;
-      color: var(--text-main);
-    }
-
-    .brand-tagline {
-      font-size: 14px;
-      color: var(--text-muted);
-      line-height: 1.45;
-      margin-bottom: 22px;
-    }
-
+    .brand-title { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
+    .brand-tagline { font-size: 14px; color: var(--text-muted); line-height: 1.45; margin-bottom: 22px; }
     .review-section {
       background: var(--box-bg);
       border: 1px solid var(--border-color);
@@ -110,32 +86,12 @@
       margin-bottom: 20px;
       text-align: left;
     }
-
-    .review-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-    }
-
-    .stars {
-      color: #f59e0b;
-      font-size: 18px;
-      letter-spacing: 2px;
-    }
-
-    .review-label {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
+    .review-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .stars { color: #f59e0b; font-size: 18px; letter-spacing: 2px; }
+    .review-label { font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
     .review-text {
       font-size: 14px;
       line-height: 1.55;
-      color: var(--text-main);
       background: var(--card-bg);
       border: 1px solid var(--border-color);
       border-radius: 12px;
@@ -143,13 +99,7 @@
       margin-bottom: 12px;
       min-height: 72px;
     }
-
-    .review-actions {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
+    .review-actions { display: flex; gap: 8px; margin-bottom: 12px; }
     .btn-small {
       flex: 1;
       padding: 9px 12px;
@@ -160,17 +110,8 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: all 0.15s ease;
     }
-
-    .btn-small:hover {
-      border-color: var(--accent);
-    }
-
+    .btn-small:hover { border-color: var(--accent); }
     .btn-google {
       display: flex;
       align-items: center;
@@ -184,17 +125,8 @@
       text-decoration: none;
       font-size: 15px;
       font-weight: 700;
-      transition: background 0.15s ease, transform 0.1s ease;
     }
-
-    .btn-google:hover {
-      background: var(--accent-hover);
-    }
-
-    .btn-google:active {
-      transform: scale(0.99);
-    }
-
+    .btn-google:hover { background: var(--accent-hover); }
     .social-heading {
       font-size: 12px;
       font-weight: 700;
@@ -203,13 +135,7 @@
       color: var(--text-muted);
       margin-bottom: 12px;
     }
-
-    .social-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
+    .social-list { display: flex; flex-direction: column; gap: 10px; }
     .social-btn {
       display: flex;
       align-items: center;
@@ -222,20 +148,9 @@
       text-decoration: none;
       font-size: 15px;
       font-weight: 600;
-      transition: transform 0.12s ease, border-color 0.15s ease;
     }
-
-    .social-btn:hover {
-      border-color: var(--accent);
-      transform: translateY(-1px);
-    }
-
-    .social-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
+    .social-btn:hover { border-color: var(--accent); }
+    .social-left { display: flex; align-items: center; gap: 12px; }
     .icon-circle {
       width: 36px;
       height: 36px;
@@ -244,41 +159,14 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-    }
-
-    .bg-insta {
-      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
       color: #fff;
     }
-
-    .bg-fb {
-      background: #1877f2;
-      color: #fff;
-    }
-
-    .bg-wa {
-      background: #25d366;
-      color: #fff;
-    }
-
-    .arrow {
-      color: var(--text-muted);
-      font-size: 18px;
-    }
-
-    .footer-note {
-      margin-top: 20px;
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .footer-note a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    /* Demo Theme Switcher */
+    .bg-insta { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+    .bg-fb { background: #1877f2; }
+    .bg-wa { background: #25d366; }
+    .arrow { color: var(--text-muted); font-size: 18px; }
+    .footer-note { margin-top: 20px; font-size: 12px; color: var(--text-muted); }
+    .footer-note a { color: var(--text-muted); text-decoration: none; font-weight: 600; }
     .demo-theme-bar {
       display: none;
       align-items: center;
@@ -294,14 +182,7 @@
       border: 1px solid var(--border-color);
       box-shadow: 0 8px 20px -10px rgba(15, 23, 42, 0.15);
     }
-
-    .demo-theme-label {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-right: 4px;
-    }
-
+    .demo-theme-label { font-size: 12px; font-weight: 700; color: var(--text-muted); margin-right: 4px; }
     .theme-btn {
       padding: 6px 14px;
       border-radius: 999px;
@@ -311,26 +192,17 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
-
-    .theme-btn.active {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
-    }
+    .theme-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
   </style>
 </head>
 <body>
-
   <div class="container">
     <div id="demoBadge" class="demo-badge">DEMO PREVIEW MODE</div>
-
     <h1 id="clientName" class="brand-title">Tap N Grow</h1>
     <p id="clientTagline" class="brand-tagline">Smart NFC & QR Review Cards • Digital Growth Solutions</p>
 
-    <!-- Google Review Section -->
-    <div class="review-section" id="reviewSection">
+    <div class="review-section">
       <div class="review-header">
         <span class="stars">★★★★★</span>
         <span class="review-label">Suggested Review</span>
@@ -341,60 +213,44 @@
         <button type="button" class="btn-small" onclick="nextReview()">🔄 New Suggestion</button>
       </div>
       <a id="googleBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-google">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81Z"/>
-        </svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81Z"/></svg>
         Rate Us on Google
       </a>
     </div>
 
-    <!-- Social Connect Section -->
     <div class="social-heading">Connect With Us</div>
     <div class="social-list">
       <a id="instaBtn" href="#" target="_blank" rel="noopener noreferrer" class="social-btn">
         <span class="social-left">
           <span class="icon-circle bg-insta">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-            </svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="2" width="20" height="20" rx="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
           </span>
           <span>Follow on Instagram</span>
         </span>
         <span class="arrow">›</span>
       </a>
-
       <a id="fbBtn" href="#" target="_blank" rel="noopener noreferrer" class="social-btn">
         <span class="social-left">
           <span class="icon-circle bg-fb">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z"/>
-            </svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z"/></svg>
           </span>
           <span>Follow on Facebook</span>
         </span>
         <span class="arrow">›</span>
       </a>
-
       <a id="waBtn" href="#" target="_blank" rel="noopener noreferrer" class="social-btn">
         <span class="social-left">
           <span class="icon-circle bg-wa">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.01.89 2.15.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.45.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.7-.17 1.38Z"/>
-            </svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.01.89 2.15.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.45.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.7-.17 1.38Z"/></svg>
           </span>
           <span>Chat on WhatsApp</span>
         </span>
         <span class="arrow">›</span>
       </a>
-
       <a id="waGroupBtn" href="#" target="_blank" rel="noopener noreferrer" class="social-btn" style="display: none;">
         <span class="social-left">
           <span class="icon-circle bg-wa">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
-            </svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
           </span>
           <span>Join WhatsApp Community</span>
         </span>
@@ -402,12 +258,9 @@
       </a>
     </div>
 
-    <div class="footer-note">
-      Powered by <a href="https://tapngrow.github.io/card/">Tap N Grow</a>
-    </div>
+    <div class="footer-note">Powered by <a href="https://tapngrow.github.io/card/">Tap N Grow</a></div>
   </div>
 
-  <!-- Demo Theme Switcher (Only visible when ?demo=1 is in the URL) -->
   <div id="demoThemeBar" class="demo-theme-bar">
     <span class="demo-theme-label">Demo Theme:</span>
     <button type="button" class="theme-btn" data-theme="clean" onclick="applyTheme('clean')">Clean</button>
@@ -415,72 +268,65 @@
     <button type="button" class="theme-btn" data-theme="warm" onclick="applyTheme('warm')">Warm</button>
   </div>
 
-  <!-- Load Review Templates & Client Data -->
   <script src="review.js"></script>
   <script src="client.js"></script>
   <script>
-    const FALLBACK_REVIEWS = {
-      agency: [
-        "Great service and smooth digital solutions! Highly recommended for anyone looking to grow their business online.",
-        "Very professional team and super easy NFC & QR setup. Our customers love how fast it works!",
-        "Excellent quality and prompt support from Tap N Grow. Really helped boost our Google reviews."
-      ],
-      default: [
-        "Wonderful experience and very helpful staff. Highly recommended!",
-        "Great service, clean setup, and quick support. Will definitely visit again!",
-        "Really happy with the overall quality and friendly service. 5 stars!"
-      ]
-    };
-
     const params = new URLSearchParams(window.location.search);
-    const clientId = (params.get("id") || "tapngrow").trim().toLowerCase();
+    const rawId = (params.get("id") || "tapngrow").trim().toLowerCase();
     const isDemo = params.get("demo") === "1";
 
-    // Default to "tapngrow" whenever no ?id= is passed or id is not found
-    const clientData = (typeof CLIENTS !== "undefined" && (CLIENTS[clientId] || CLIENTS["tapngrow"])) || {
+    // 1. आधी ID नुसार (उदा. 100, 101, 102) शोधा
+    let matchedKey = (typeof CLIENTS !== "undefined" && CLIENTS[rawId]) ? rawId : null;
+
+    // 2. न सापडल्यास slug नुसार (उदा. shree-hotel) शोधा
+    if (!matchedKey && typeof CLIENTS !== "undefined") {
+      matchedKey = Object.keys(CLIENTS).find(
+        (key) => CLIENTS[key].slug && CLIENTS[key].slug.toLowerCase() === rawId
+      ) || null;
+    }
+
+    const clientData = (matchedKey && CLIENTS[matchedKey]) || (typeof CLIENTS !== "undefined" && CLIENTS["tapngrow"]) || {
       name: "Tap N Grow",
+      slug: "",
       tagline: "Smart NFC & QR Review Cards • Digital Growth Solutions",
       category: "agency",
       theme: "clean",
       googleReviewUrl: "",
       instagram: "",
       facebook: "",
-      whatsapp: ""
+      whatsapp: "",
+      whatsappGroup: ""
     };
 
-    // Theme switching helper
+    // 3. ॲड्रेस बारमधून 100 काढून ?id=shree-hotel दाखवा
+    if (matchedKey && clientData.slug) {
+      const newUrl = new URL(window.location.href);
+      const demoPart = isDemo ? "&demo=1" : "";
+      window.history.replaceState({}, "", `${newUrl.pathname}?id=${clientData.slug}${demoPart}`);
+    }
+
     function applyTheme(theme) {
       document.body.classList.remove("theme-dark", "theme-warm");
       if (theme === "dark") document.body.classList.add("theme-dark");
       if (theme === "warm") document.body.classList.add("theme-warm");
-
       document.querySelectorAll(".theme-btn").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.theme === theme);
       });
     }
 
-    // Apply initial theme from client.js
-    const initialTheme = ["clean", "dark", "warm"].includes(clientData.theme) ? clientData.theme : "clean";
-    applyTheme(initialTheme);
-
-    // Set title & header
+    applyTheme(["clean", "dark", "warm"].includes(clientData.theme) ? clientData.theme : "clean");
     document.title = clientData.name + " — Review & Connect";
     document.getElementById("clientName").textContent = clientData.name;
     document.getElementById("clientTagline").textContent = clientData.tagline || "";
 
-    // Show demo badge & theme switcher bar only in ?demo=1 mode
     if (isDemo) {
       document.getElementById("demoBadge").style.display = "inline-block";
       document.getElementById("demoThemeBar").style.display = "flex";
     }
 
-    // Load reviews for category
-    let activeReviews = FALLBACK_REVIEWS.default;
-    if (typeof REVIEWS !== "undefined" && REVIEWS[clientData.category] && REVIEWS[clientData.category].length > 0) {
-      activeReviews = REVIEWS[clientData.category];
-    } else if (FALLBACK_REVIEWS[clientData.category]) {
-      activeReviews = FALLBACK_REVIEWS[clientData.category];
-    }
+    const activeReviews = (typeof REVIEWS !== "undefined" && REVIEWS[clientData.category]?.length)
+      ? REVIEWS[clientData.category]
+      : (typeof REVIEWS !== "undefined" && REVIEWS.default) || ["Great service and helpful staff. Highly recommended!"];
 
     let reviewIndex = Math.floor(Math.random() * activeReviews.length);
     const reviewTextEl = document.getElementById("reviewText");
@@ -499,7 +345,6 @@
       });
     }
 
-    // Setup Links (Hide empty links unless in demo mode)
     function setupLink(btnId, url) {
       const el = document.getElementById(btnId);
       if (!el) return;
