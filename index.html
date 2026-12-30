@@ -268,8 +268,8 @@
     <button type="button" class="theme-btn" data-theme="warm" onclick="applyTheme('warm')">Warm</button>
   </div>
 
-  <script src="review.js?v=2"></script>
-  <script src="client.js?v=2"></script>
+  <script src="review.js?v=3"></script>
+  <script src="client.js?v=3"></script>
   <script>
     const params = new URLSearchParams(window.location.search);
     const rawId = (params.get("id") || "tapngrow").trim().toLowerCase();
@@ -324,7 +324,12 @@
       document.getElementById("demoThemeBar").style.display = "flex";
     }
 
-    const catKey = clientData.category || "default";
+    // 4. Reviews Check & Alternating Logic (20 EN + 20 MR)
+    if (typeof REVIEWS === "undefined") {
+      console.error("ERROR: review.js load zale nahi! File name 'review.js' ahe ka ani tyat syntax error ahe ka te check kara.");
+    }
+
+    const catKey = (clientData.category || "default").trim();
     const catData = (typeof REVIEWS !== "undefined" && REVIEWS[catKey])
       ? REVIEWS[catKey]
       : (typeof REVIEWS !== "undefined" && REVIEWS.default) || {
@@ -334,6 +339,7 @@
 
     const enList = Array.isArray(catData) ? catData : (catData.en || []);
     const mrList = Array.isArray(catData) ? [] : (catData.mr || []);
+    console.log(`Loaded reviews for '${catKey}': EN=${enList.length}, MR=${mrList.length}`);
 
     const langKey = "tng_next_lang_" + catKey;
 
