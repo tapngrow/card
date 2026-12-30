@@ -2,25 +2,29 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Tap N Grow — Review & Connect</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    /* 1. CLEAN (Default Blue) */
     :root {
-      --bg-gradient: linear-gradient(135deg, #f0f7ff 0%, #f5f3ff 100%);
+      --bg-gradient: linear-gradient(145deg, #eef6ff 0%, #f5f3ff 100%);
       --card-bg: #ffffff;
       --text-main: #0f172a;
       --text-muted: #475569;
-      --border-color: #e2e8f0;
+      --border-color: #dbeafe;
       --box-bg: #f8fafc;
       --accent: #2563eb;
       --accent-hover: #1d4ed8;
-      --shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.12);
+      --btn-gradient: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+      --shadow: 0 20px 45px -15px rgba(37, 99, 235, 0.16);
     }
+
+    /* 2. DARK (Midnight Slate) */
     body.theme-dark {
-      --bg-gradient: linear-gradient(135deg, #090d16 0%, #111827 100%);
+      --bg-gradient: linear-gradient(145deg, #090d16 0%, #111827 100%);
       --card-bg: #1e293b;
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
@@ -28,10 +32,13 @@
       --box-bg: #0f172a;
       --accent: #3b82f6;
       --accent-hover: #2563eb;
-      --shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+      --btn-gradient: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
+      --shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.55);
     }
+
+    /* 3. WARM (Sunset Orange) */
     body.theme-warm {
-      --bg-gradient: linear-gradient(135deg, #fffbeb 0%, #fff1f2 100%);
+      --bg-gradient: linear-gradient(145deg, #fffbeb 0%, #ffedd5 55%, #fff1f2 100%);
       --card-bg: #ffffff;
       --text-main: #1c1917;
       --text-muted: #57534e;
@@ -39,70 +46,185 @@
       --box-bg: #fff7ed;
       --accent: #ea580c;
       --accent-hover: #c2410c;
-      --shadow: 0 20px 40px -15px rgba(194, 65, 12, 0.12);
+      --btn-gradient: linear-gradient(135deg, #f97316 0%, #e11d48 100%);
+      --shadow: 0 20px 45px -15px rgba(234, 88, 12, 0.18);
     }
+
+    /* 4. EMERALD (Fresh Green Gradient) */
+    body.theme-emerald {
+      --bg-gradient: linear-gradient(145deg, #ecfdf5 0%, #d1fae5 55%, #f0fdfa 100%);
+      --card-bg: #ffffff;
+      --text-main: #064e3b;
+      --text-muted: #047857;
+      --border-color: #a7f3d0;
+      --box-bg: #ecfdf5;
+      --accent: #059669;
+      --accent-hover: #047857;
+      --btn-gradient: linear-gradient(135deg, #10b981 0%, #0d9488 100%);
+      --shadow: 0 20px 45px -15px rgba(5, 150, 105, 0.18);
+    }
+
+    /* 5. ROYAL (Purple / Violet Gradient) */
+    body.theme-royal {
+      --bg-gradient: linear-gradient(145deg, #f5f3ff 0%, #ede9fe 55%, #fae8ff 100%);
+      --card-bg: #ffffff;
+      --text-main: #2e1065;
+      --text-muted: #6d28d9;
+      --border-color: #ddd6fe;
+      --box-bg: #f5f3ff;
+      --accent: #7c3aed;
+      --accent-hover: #6d28d9;
+      --btn-gradient: linear-gradient(135deg, #7c3aed 0%, #c026d3 100%);
+      --shadow: 0 20px 45px -15px rgba(124, 58, 237, 0.2);
+    }
+
+    /* 6. ROSE (Soft Pink / Rose Gradient) */
+    body.theme-rose {
+      --bg-gradient: linear-gradient(145deg, #fff1f2 0%, #ffe4e6 55%, #fdf2f8 100%);
+      --card-bg: #ffffff;
+      --text-main: #4c0519;
+      --text-muted: #9f1239;
+      --border-color: #fecdd3;
+      --box-bg: #fff1f2;
+      --accent: #e11d48;
+      --accent-hover: #be123c;
+      --btn-gradient: linear-gradient(135deg, #f43f5e 0%, #db2777 100%);
+      --shadow: 0 20px 45px -15px rgba(225, 29, 72, 0.18);
+    }
+
+    /* 7. OCEAN (Deep Cyan / Blue Gradient) */
+    body.theme-ocean {
+      --bg-gradient: linear-gradient(145deg, #ecfeff 0%, #cffafe 50%, #e0f2fe 100%);
+      --card-bg: #ffffff;
+      --text-main: #083344;
+      --text-muted: #0e7490;
+      --border-color: #a5f3fc;
+      --box-bg: #ecfeff;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --btn-gradient: linear-gradient(135deg, #06b6d4 0%, #0284c7 100%);
+      --shadow: 0 20px 45px -15px rgba(2, 132, 199, 0.2);
+    }
+
+    /* 8. GOLD (Luxury Black & Gold) */
+    body.theme-gold {
+      --bg-gradient: linear-gradient(145deg, #111111 0%, #1c1917 60%, #292524 100%);
+      --card-bg: #18181b;
+      --text-main: #fef3c7;
+      --text-muted: #d6c5a3;
+      --border-color: rgba(245, 158, 11, 0.35);
+      --box-bg: #0f0f11;
+      --accent: #d97706;
+      --accent-hover: #b45309;
+      --btn-gradient: linear-gradient(135deg, #f59e0b 0%, #b45309 100%);
+      --shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.65);
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg-gradient);
       color: var(--text-main);
-      min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       padding: 20px 16px;
-      transition: background 0.25s ease, color 0.25s ease;
+      transition: background 0.3s ease, color 0.3s ease;
     }
+
     .container {
       width: 100%;
       max-width: 440px;
       background: var(--card-bg);
       border: 1px solid var(--border-color);
-      border-radius: 24px;
-      padding: 28px 22px;
+      border-radius: 26px;
+      padding: 30px 22px 24px;
       box-shadow: var(--shadow);
       text-align: center;
-      transition: background 0.25s ease, border-color 0.25s ease;
+      transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
     }
+
     .demo-badge {
       display: none;
       background: #fef3c7;
       color: #92400e;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
+      letter-spacing: 0.04em;
       padding: 5px 12px;
       border-radius: 999px;
       margin-bottom: 14px;
       border: 1px solid #fcd34d;
     }
-    .brand-title { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
-    .brand-tagline { font-size: 14px; color: var(--text-muted); line-height: 1.45; margin-bottom: 22px; }
+
+    .brand-title {
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+      line-height: 1.2;
+    }
+
+    .brand-tagline {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin-bottom: 22px;
+    }
+
     .review-section {
       background: var(--box-bg);
       border: 1px solid var(--border-color);
       border-radius: 18px;
       padding: 18px 16px;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
       text-align: left;
     }
-    .review-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-    .stars { color: #f59e0b; font-size: 18px; letter-spacing: 2px; }
-    .review-label { font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+
+    .review-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .stars { color: #f59e0b; font-size: 19px; letter-spacing: 2px; }
+    .review-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
     .review-text {
-      font-size: 14px;
+      font-size: 14.5px;
       line-height: 1.55;
       background: var(--card-bg);
       border: 1px solid var(--border-color);
       border-radius: 12px;
-      padding: 12px;
+      padding: 13px;
       margin-bottom: 12px;
-      min-height: 72px;
+      min-height: 76px;
     }
-    .review-actions { display: flex; gap: 8px; margin-bottom: 12px; }
+
+    .review-actions {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
     .btn-small {
       flex: 1;
-      padding: 9px 12px;
+      padding: 10px 12px;
       border-radius: 10px;
       border: 1px solid var(--border-color);
       background: var(--card-bg);
@@ -110,8 +232,12 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.1s ease;
     }
+
     .btn-small:hover { border-color: var(--accent); }
+    .btn-small:active { transform: scale(0.98); }
+
     .btn-google {
       display: flex;
       align-items: center;
@@ -120,22 +246,33 @@
       width: 100%;
       padding: 14px 18px;
       border-radius: 14px;
-      background: var(--accent);
+      background: var(--btn-gradient);
       color: #ffffff;
       text-decoration: none;
       font-size: 15px;
       font-weight: 700;
+      box-shadow: 0 8px 20px -8px var(--accent);
+      transition: opacity 0.15s ease, transform 0.1s ease;
     }
-    .btn-google:hover { background: var(--accent-hover); }
+
+    .btn-google:hover { opacity: 0.94; }
+    .btn-google:active { transform: scale(0.99); }
+
     .social-heading {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.07em;
       color: var(--text-muted);
       margin-bottom: 12px;
     }
-    .social-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .social-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
     .social-btn {
       display: flex;
       align-items: center;
@@ -148,52 +285,148 @@
       text-decoration: none;
       font-size: 15px;
       font-weight: 600;
+      transition: border-color 0.15s ease, transform 0.1s ease;
     }
+
     .social-btn:hover { border-color: var(--accent); }
-    .social-left { display: flex; align-items: center; gap: 12px; }
+    .social-btn:active { transform: scale(0.99); }
+
+    .social-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
     .icon-circle {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
       color: #fff;
     }
+
     .bg-insta { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
     .bg-fb { background: #1877f2; }
     .bg-wa { background: #25d366; }
+
     .arrow { color: var(--text-muted); font-size: 18px; }
-    .footer-note { margin-top: 20px; font-size: 12px; color: var(--text-muted); }
-    .footer-note a { color: var(--text-muted); text-decoration: none; font-weight: 600; }
+
+    .footer-note {
+      margin-top: 22px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .footer-note a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* Demo Theme Switcher Bar */
     .demo-theme-bar {
       display: none;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
       gap: 8px;
-      flex-wrap: wrap;
       width: 100%;
       max-width: 440px;
       margin-top: 14px;
-      padding: 10px 14px;
-      border-radius: 16px;
+      padding: 12px 14px;
+      border-radius: 18px;
       background: var(--card-bg);
       border: 1px solid var(--border-color);
-      box-shadow: 0 8px 20px -10px rgba(15, 23, 42, 0.15);
+      box-shadow: 0 10px 24px -12px rgba(15, 23, 42, 0.18);
     }
-    .demo-theme-label { font-size: 12px; font-weight: 700; color: var(--text-muted); margin-right: 4px; }
+
+    .demo-theme-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .theme-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      width: 100%;
+    }
+
     .theme-btn {
-      padding: 6px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
       border-radius: 999px;
       border: 1px solid var(--border-color);
       background: var(--box-bg);
       color: var(--text-main);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
-    .theme-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+
+    .theme-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+      border: 1px solid rgba(0, 0, 0, 0.15);
+    }
+
+    .theme-btn.active {
+      background: var(--btn-gradient);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    /* Mobile Fit-to-Screen (No Outer Gap) */
+    @media (max-width: 520px) {
+      body {
+        padding: 0;
+        justify-content: flex-start;
+        background: var(--bg-gradient);
+      }
+
+      .container {
+        max-width: 100%;
+        width: 100%;
+        flex: 1;
+        min-height: 100vh;
+        min-height: 100dvh;
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
+        background: transparent;
+        padding: max(22px, env(safe-area-inset-top)) 16px max(22px, env(safe-area-inset-bottom));
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .demo-theme-bar {
+        max-width: 100%;
+        margin-top: 0;
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+        border-bottom: none;
+        box-shadow: 0 -6px 20px -10px rgba(0, 0, 0, 0.15);
+        padding: 12px 12px max(14px, env(safe-area-inset-bottom));
+      }
+
+      body.has-demo .container {
+        min-height: auto;
+        padding-bottom: 18px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -261,24 +494,34 @@
     <div class="footer-note">Powered by <a href="https://tapngrow.github.io/card/">Tap N Grow</a></div>
   </div>
 
+  <!-- Demo Theme Switcher (Only visible when ?demo=1 is in the URL) -->
   <div id="demoThemeBar" class="demo-theme-bar">
-    <span class="demo-theme-label">Demo Theme:</span>
-    <button type="button" class="theme-btn" data-theme="clean" onclick="applyTheme('clean')">Clean</button>
-    <button type="button" class="theme-btn" data-theme="dark" onclick="applyTheme('dark')">Dark</button>
-    <button type="button" class="theme-btn" data-theme="warm" onclick="applyTheme('warm')">Warm</button>
+    <span class="demo-theme-label">Choose Theme Style</span>
+    <div class="theme-grid">
+      <button type="button" class="theme-btn" data-theme="clean" onclick="applyTheme('clean')"><span class="theme-dot" style="background:#2563eb;"></span>Clean</button>
+      <button type="button" class="theme-btn" data-theme="dark" onclick="applyTheme('dark')"><span class="theme-dot" style="background:#0f172a;"></span>Dark</button>
+      <button type="button" class="theme-btn" data-theme="warm" onclick="applyTheme('warm')"><span class="theme-dot" style="background:#f97316;"></span>Warm</button>
+      <button type="button" class="theme-btn" data-theme="emerald" onclick="applyTheme('emerald')"><span class="theme-dot" style="background:#10b981;"></span>Emerald</button>
+      <button type="button" class="theme-btn" data-theme="royal" onclick="applyTheme('royal')"><span class="theme-dot" style="background:#7c3aed;"></span>Royal</button>
+      <button type="button" class="theme-btn" data-theme="rose" onclick="applyTheme('rose')"><span class="theme-dot" style="background:#e11d48;"></span>Rose</button>
+      <button type="button" class="theme-btn" data-theme="ocean" onclick="applyTheme('ocean')"><span class="theme-dot" style="background:#06b6d4;"></span>Ocean</button>
+      <button type="button" class="theme-btn" data-theme="gold" onclick="applyTheme('gold')"><span class="theme-dot" style="background:#f59e0b;"></span>Gold</button>
+    </div>
   </div>
 
   <script src="review.js?v=3"></script>
   <script src="client.js?v=3"></script>
   <script>
+    const ALL_THEMES = ["clean", "dark", "warm", "emerald", "royal", "rose", "ocean", "gold"];
+
     const params = new URLSearchParams(window.location.search);
     const rawId = (params.get("id") || "tapngrow").trim().toLowerCase();
     const isDemo = params.get("demo") === "1";
 
-    // 1. आधी ID नुसार (उदा. 100, 101, 102) शोधा
+    // 1. Match by numeric ID (e.g. 100, 101, 102)
     let matchedKey = (typeof CLIENTS !== "undefined" && CLIENTS[rawId]) ? rawId : null;
 
-    // 2. न सापडल्यास slug नुसार (उदा. shree-hotel) शोधा
+    // 2. Fallback match by slug (e.g. shree-hotel)
     if (!matchedKey && typeof CLIENTS !== "undefined") {
       matchedKey = Object.keys(CLIENTS).find(
         (key) => CLIENTS[key].slug && CLIENTS[key].slug.toLowerCase() === rawId
@@ -298,7 +541,7 @@
       whatsappGroup: ""
     };
 
-    // 3. ॲड्रेस बारमधून 100 काढून ?id=shree-hotel दाखवा
+    // 3. Replace numeric ID with business slug in address bar
     if (matchedKey && clientData.slug) {
       const newUrl = new URL(window.location.href);
       const demoPart = isDemo ? "&demo=1" : "";
@@ -306,29 +549,28 @@
     }
 
     function applyTheme(theme) {
-      document.body.classList.remove("theme-dark", "theme-warm");
-      if (theme === "dark") document.body.classList.add("theme-dark");
-      if (theme === "warm") document.body.classList.add("theme-warm");
+      const validTheme = ALL_THEMES.includes(theme) ? theme : "clean";
+      ALL_THEMES.forEach((t) => document.body.classList.remove("theme-" + t));
+      if (validTheme !== "clean") {
+        document.body.classList.add("theme-" + validTheme);
+      }
       document.querySelectorAll(".theme-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.theme === theme);
+        btn.classList.toggle("active", btn.dataset.theme === validTheme);
       });
     }
 
-    applyTheme(["clean", "dark", "warm"].includes(clientData.theme) ? clientData.theme : "clean");
+    applyTheme(clientData.theme || "clean");
     document.title = clientData.name + " — Review & Connect";
     document.getElementById("clientName").textContent = clientData.name;
     document.getElementById("clientTagline").textContent = clientData.tagline || "";
 
     if (isDemo) {
+      document.body.classList.add("has-demo");
       document.getElementById("demoBadge").style.display = "inline-block";
       document.getElementById("demoThemeBar").style.display = "flex";
     }
 
-    // 4. Reviews Check & Alternating Logic (20 EN + 20 MR)
-    if (typeof REVIEWS === "undefined") {
-      console.error("ERROR: review.js load zale nahi! File name 'review.js' ahe ka ani tyat syntax error ahe ka te check kara.");
-    }
-
+    // 4. Alternating Review Logic (20 EN + 20 MR)
     const catKey = (clientData.category || "default").trim();
     const catData = (typeof REVIEWS !== "undefined" && REVIEWS[catKey])
       ? REVIEWS[catKey]
@@ -339,8 +581,6 @@
 
     const enList = Array.isArray(catData) ? catData : (catData.en || []);
     const mrList = Array.isArray(catData) ? [] : (catData.mr || []);
-    console.log(`Loaded reviews for '${catKey}': EN=${enList.length}, MR=${mrList.length}`);
-
     const langKey = "tng_next_lang_" + catKey;
 
     function pickUnique(list, lang) {
