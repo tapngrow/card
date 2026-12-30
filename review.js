@@ -1,4 +1,4 @@
-// Tap N Grow — 20 independent English + 20 independent Marathi reviews per category
+// Tap N Grow - 20 independent English + 20 independent Marathi reviews per category
 // Format: { en: [...], mr: [...] }
 
 const REVIEWS = {
@@ -9,7 +9,7 @@ const REVIEWS = {
       "Prompt support from Tap N Grow and excellent build quality on the counter standee.",
       "Modern, practical, and affordable way to collect genuine customer feedback daily.",
       "Our Google visibility noticeably improved within weeks of placing these cards at billing.",
-      "Clear guidance throughout setup—no technical headache at all for our staff.",
+      "Clear guidance throughout setup. No technical headache at all for our staff.",
       "Both QR scan and NFC tap respond instantly on Android and iPhone.",
       "Clean layout that matches our counter aesthetics and looks very professional.",
       "Updating client links later without reprinting the hardware is a huge plus.",
@@ -19,7 +19,7 @@ const REVIEWS = {
       "Smart way to turn happy walk-in visitors into online followers and reviewers.",
       "Fast delivery, neat packaging, and zero confusion during onboarding.",
       "Really saves time for our front desk team during busy evening hours.",
-      "Practical design with zero clutter—customers immediately understand what to do.",
+      "Practical design with zero clutter, so customers immediately understand what to do.",
       "Great value for small business owners wanting more word-of-mouth online.",
       "Professional communication and reliable after-sales support every single time.",
       "Easy way to share Instagram, WhatsApp, and Google links from one single card.",
@@ -33,7 +33,7 @@ const REVIEWS = {
       "रिव्ह्यू मागण्याचा संकोच आता राहिला नाही, ग्राहक एका टॅपवर सहज फीडबॅक देतात.",
       "सेवेची गती आणि सपोर्ट पाहून खूप समाधान वाटले, वेळेवर काम पूर्ण झाले.",
       "स्थानिक व्यवसायांसाठी कमी खर्चात खूप उपयोगी आणि टिकाऊ उपाय आहे.",
-      "एकदाच सेटअप करा आणि वर्षानुवर्षे वापरा—नव्या पिढीला साजेसा स्मार्ट पर्याय.",
+      "एकदाच सेटअप करा आणि वर्षानुवर्षे वापरा. नव्या पिढीला साजेसा स्मार्ट पर्याय आहे.",
       "आमच्या इन्स्टाग्राम फॉलोअर्सची संख्या आणि गुगल रेटिंग दोन्ही हळूहळू वाढत आहेत.",
       "बिलाच्या काऊंटरवर हे स्टँड ठेवल्याने ग्राहकांचे लक्ष लगेच जाते.",
       "कुठलीही मासिक फी नाही, हे या सिस्टीमचे सर्वात मोठे वैशिष्ट्य वाटले.",
@@ -57,19 +57,19 @@ const REVIEWS = {
       "Generous portion sizes and rich, consistent flavors in every dish we ordered.",
       "Ideal spot for a relaxed weekend dinner with friends or extended family.",
       "Even during peak rush hours, our food arrived hot and on time.",
-      "Well-balanced spices and authentic preparation—nothing felt overly oily.",
+      "Well-balanced spices and authentic preparation. Nothing felt overly oily.",
       "Comfortable seating, calm lighting, and super smooth billing experience.",
       "Great variety across starters, main course, and refreshing beverages.",
       "Friendly manager who checked on our table personally to ensure everything was good.",
       "Tried their chef specials on recommendation and loved every single bite.",
       "Hygienic kitchen standards and neat table presentation stand out immediately.",
       "Parking was easy and the overall vibe felt very welcoming from the entrance.",
-      "Our kids loved the food too—plenty of mild, tasty options on the menu.",
+      "Our kids loved the food too, with plenty of mild and tasty options on the menu.",
       "Always our first pick whenever relatives visit us in town.",
       "Quality of rotis, gravies, and rice dishes was consistently fresh.",
-      "Honest pricing without hidden charges—excellent value for money.",
+      "Honest pricing without hidden charges. Excellent value for money.",
       "Pleasant background music and well-spaced tables made chatting easy.",
-      "Consistent taste visit after visit; never disappoints!",
+      "Consistent taste visit after visit. Never disappoints!",
       "One of the finest family restaurants around. Easily deserves five stars."
     ],
     mr: [
@@ -79,7 +79,7 @@ const REVIEWS = {
       "हॉटेलमध्ये आल्यावर वेगळीच प्रसन्नता जाणवते, वातावरण खूप छान आणि शांत आहे.",
       "वेटर खूप आदराने बोलतात आणि ऑर्डरमध्ये अजिबात गोंधळ करत नाहीत.",
       "रविवारी गर्दी असूनही जास्त वेळ थांबावे लागले नाही, सर्व्हिस खूप जलद होती.",
-      "गरमागरम भाकरी, झणझणीत भाजी आणि शेवटी गोड पदार्थ—खूपच मस्त बेत झाला.",
+      "गरमागरम भाकरी, झणझणीत भाजी आणि शेवटी गोड पदार्थ. खूपच मस्त बेत झाला.",
       "स्वच्छता पाहूनच जेवायचा आनंद द्विगुणित होतो, वॉशरूम आणि टेबल अगदी नीटनेटके आहेत.",
       "वाढदिवस किंवा छोट्या कौटुंबिक कार्यक्रमासाठी ही जागा एकदम परफेक्ट आहे.",
       "दराच्या तुलनेत जेवणाची क्वांटिटी आणि दर्जा दोन्ही खूप चांगले आहेत.",
@@ -113,7 +113,7 @@ const REVIEWS = {
       "Easy access to nearby restaurants, shops, and medical stores.",
       "Spacious cupboard and luggage area made unpacking convenient.",
       "Warm hospitality from check-in right up to quick check-out.",
-      "Very quiet corridor at night—zero disturbance from outside traffic.",
+      "Very quiet corridor at night with zero disturbance from outside traffic.",
       "Fresh air, good daylight, and neat curtains gave the room a cozy vibe.",
       "Transparent tariff with no surprise add-on fees at checkout.",
       "Staff even arranged a local cab quickly on short notice.",
@@ -149,12 +149,12 @@ const REVIEWS = {
       "Minimal waiting time and smooth appointment handling by the clinic desk.",
       "Clean, well-ventilated consultation room with a reassuring environment.",
       "Explains diagnosis and medicine schedules in very simple, clear terms.",
-      "No unnecessary lab tests or heavy prescriptions—genuinely ethical practice.",
+      "No unnecessary lab tests or heavy prescriptions. Genuinely ethical practice.",
       "Accurate assessment helped me recover much faster than expected.",
       "Very approachable and calm, even when answering multiple follow-up questions.",
       "Supportive nursing staff who treat elderly patients with real kindness.",
       "Convenient evening consultation hours for working professionals.",
-      "Proper digital/written prescription makes it easy to follow instructions at home.",
+      "Proper written prescription makes it easy to follow instructions at home.",
       "We always trust this clinic first for seasonal illnesses and routine checkups.",
       "Clean waiting chairs, drinking water, and organized queue management.",
       "Very fair consultation fees compared to large corporate hospitals.",
@@ -164,7 +164,7 @@ const REVIEWS = {
       "Clear guidance on diet and rest alongside medication.",
       "Spotless hygiene standards maintained throughout the clinic.",
       "Fast pharmacy access right nearby saves extra running around.",
-      "Highly trustworthy physician—grateful for the genuine care provided."
+      "Highly trustworthy physician. Grateful for the genuine care provided."
     ],
     mr: [
       "डॉक्टरांच्या चेहऱ्यावरील शांत हास्यामुळेच अर्धा आजार बरा झाल्यासारखे वाटते.",
@@ -186,13 +186,13 @@ const REVIEWS = {
       "तब्येत सुधारल्यानंतर फॉलो-अपला गेलो तेव्हाही त्यांनी तितक्याच आपुलकीने विचारपूस केली.",
       "इथे उपचारांपेक्षा जास्त पैशांना महत्त्व दिले जात नाही, खरोखरच सेवाभाव आहे.",
       "योग्य निदान केल्यामुळे आमचा वेळ आणि पैसा दोन्ही वाचले.",
-      "मनापासून आभार—अशा विश्वासार्ह डॉक्टरांची समाजाला खूप गरज आहे."
+      "मनापासून आभार. अशा विश्वासार्ह डॉक्टरांची समाजाला खूप गरज आहे."
     ]
   },
 
   dental: {
     en: [
-      "Truly painless root canal experience—the dentist is remarkably gentle.",
+      "Truly painless root canal experience. The dentist is remarkably gentle.",
       "Spotless sterilization practices and modern dental equipment throughout.",
       "Every step of the procedure was explained beforehand, which eased my nerves.",
       "On-time appointments with zero frustrating waiting room delays.",
@@ -202,7 +202,7 @@ const REVIEWS = {
       "My dental cleaning and polishing left my teeth feeling noticeably fresh.",
       "Friendly assistants who check on your comfort throughout the sitting.",
       "Digital X-rays made diagnosing the hidden cavity quick and accurate.",
-      "Great care for children—patient, playful, and reassuring approach.",
+      "Great care for children with a patient, playful, and reassuring approach.",
       "Received detailed aftercare tips that made post-treatment recovery smooth.",
       "Follow-up alignment check was quick and completely hassle-free.",
       "Crown fitting looks completely natural and matches my tooth shade well.",
@@ -216,7 +216,7 @@ const REVIEWS = {
     mr: [
       "दातांच्या उपचाराची मला खूप भीती वाटायची, पण इथे अजिबात त्रास न होता उपचार झाले.",
       "डॉक्टरांचा हात खूप हलका आहे, इंजेक्शन दिल्याचेही नीट समजले नाही.",
-      "क्लिनीकमधील आधुनिक मशिन्स आणि कमालीची स्वच्छता पाहून खूप विश्वास बसला.",
+      "क्लिनिकमधील आधुनिक मशिन्स आणि कमालीची स्वच्छता पाहून खूप विश्वास बसला.",
       "उपचाराआधी नेमका काय खर्च येईल याची स्पष्ट कल्पना दिली जाते.",
       "दात काढण्यापेक्षा तो वाचवण्यासाठी डॉक्टर जास्तीत जास्त प्रयत्न करतात.",
       "रूट कॅनॉल नंतर बसवलेली कॅप अगदी नैसर्गिक दातासारखी दिसते.",
@@ -233,7 +233,7 @@ const REVIEWS = {
       "शांत वातावरण असल्यामुळे डेंटल चेअरवर बसताना ताण येत नाही.",
       "उपचारानंतर कोणते पदार्थ टाळावेत हे त्यांनी व्यवस्थित समजावून सांगितले.",
       "माझ्या संपूर्ण कुटुंबाचे दातांचे उपचार आता आम्ही इथेच करतो.",
-      "उत्तम डॉक्टर आणि उत्तम सेवा—नक्कीच भेट देण्यासारखे क्लिनिक."
+      "उत्तम डॉक्टर आणि उत्तम सेवा. नक्कीच भेट देण्यासारखे क्लिनिक आहे."
     ]
   },
 
@@ -243,7 +243,7 @@ const REVIEWS = {
       "Knowledgeable trainers who actively correct posture and prevent injuries.",
       "Great energy and motivating playlist keep every workout session focused.",
       "Weights are neatly racked and benches stay clean even during peak hours.",
-      "Beginner-friendly crowd—comfortable atmosphere for newcomers and regulars alike.",
+      "Beginner-friendly crowd. Comfortable atmosphere for newcomers and regulars alike.",
       "Good mix of free weights, squat racks, cables, and treadmills.",
       "Well-ventilated space with effective cooling throughout the morning and evening.",
       "Affordable membership packages with clear, straightforward renewal terms.",
@@ -255,10 +255,10 @@ const REVIEWS = {
       "Helpful guidance on warm-ups, stretching, and realistic nutrition habits.",
       "Noticed steady improvement in stamina and strength over the past few months.",
       "Friendly front desk team handles freeze requests and renewals smoothly.",
-      "No overcrowding if you plan your slot—ample benches to train without waiting.",
+      "No overcrowding if you plan your slot, with ample benches to train without waiting.",
       "Clean rubber flooring and well-sanitized mats for floor exercises.",
       "Consistent discipline and positive community energy keep me showing up daily.",
-      "Best fitness setup in the neighborhood—totally worth joining!"
+      "Best fitness setup in the neighborhood. Totally worth joining!"
     ],
     mr: [
       "सकाळी जिममध्ये पाय ठेवताच एक वेगळीच ऊर्जा आणि उत्साह जाणवतो.",
@@ -275,7 +275,7 @@ const REVIEWS = {
       "मेंबरशिप संपल्यानंतर रिन्यू करताना कोणताही त्रास किंवा जबरदस्ती होत नाही.",
       "कार्डिओ सेक्शनमध्ये ट्रेडमिल आणि सायकल पुरेशा संख्येने उपलब्ध आहेत.",
       "वर्कआउट म्युझिक छान असल्यामुळे व्यायाम करताना थकवा जाणवत नाही.",
-      "जिममध्ये येणारे सर्व सदस्य एकमेकांशी मिळून-मिसळून राहतात.",
+      "जिममध्ये येणारे सर्व सदस्य एकमेकांशी मिळून मिसळून राहतात.",
       "बॅक पेन किंवा सांध्यांचा त्रास असल्यास कोणता व्यायाम टाळावा हे नीट सांगतात.",
       "मॅट्स आणि बेंचेसची नियमित साफसफाई केली जाते.",
       "वजन वाढवायचे असो वा कमी करायचे, इथे अचूक प्लॅन करून मिळतो.",
@@ -292,7 +292,7 @@ const REVIEWS = {
       "Branded products used honestly without any surprise add-on charges.",
       "Minimal waiting time when booking an appointment in advance.",
       "Relaxing ambiance with clean mirrors, neat lighting, and soft music.",
-      "Great head massage and refreshing hair wash—total stress reliever.",
+      "Great head massage and refreshing hair wash. Total stress reliever.",
       "Very patient and gentle team, even when handling kids' haircuts.",
       "Honest recommendations on haircare instead of pushing unnecessary packages.",
       "Fair pricing that delivers genuine boutique-level finishing.",
@@ -344,15 +344,15 @@ const REVIEWS = {
       "Clean, brightly lit interiors make shopping comfortable for families.",
       "Staff patiently compares options and helps stay within budget.",
       "Always discover fresh, practical new arrivals on every visit.",
-      "Consistent quality control—never had to return a defective item.",
+      "Consistent quality control. Never had to return a defective item.",
       "Respectful, helpful attitude toward senior citizens shopping alone.",
       "Good festive offers with real discounts instead of inflated tags.",
       "Easy parking access right outside the store entrance.",
       "Items are packed neatly and securely for easy carrying.",
       "Trustworthy local shop run with genuine pride and customer care.",
-      "Clear warranty/care details explained right at checkout.",
+      "Clear warranty and care details explained right at checkout.",
       "Quick response over phone when checking stock availability.",
-      "Reliable everyday shopping destination—highly recommended!"
+      "Reliable everyday shopping destination. Highly recommended!"
     ],
     mr: [
       "इथे आल्यावर रिकाम्या हाताने कधीच परतावे लागत नाही, हवी ती वस्तू मिळतेच.",
@@ -382,7 +382,7 @@ const REVIEWS = {
     en: [
       "Well-stocked pharmacy with authentic medicines and clear expiry checks.",
       "Knowledgeable pharmacist explains timings and dosage instructions clearly.",
-      "Fast counter service—rarely have to wait more than a couple of minutes.",
+      "Fast counter service. Rarely have to wait more than a couple of minutes.",
       "Out-of-stock prescriptions are arranged promptly by the next day.",
       "Proper printed GST bills provided for every purchase without asking.",
       "Genuine baby care, skincare, and first-aid essentials neatly organized.",
@@ -395,10 +395,10 @@ const REVIEWS = {
       "Honest guidance on basic OTC items like ORS, bandages, or lozenges.",
       "Reliable cold-chain storage for vaccines and insulin products.",
       "Consistent availability of chronic care and senior citizen essentials.",
-      "Neat labeling on strips makes identifying morning/night doses easy.",
+      "Neat labeling on strips makes identifying morning and night doses easy.",
       "Always opens on schedule with courteous, organized staff.",
       "Trustworthy neighborhood medical store our whole family relies on.",
-      "Zero pushiness for unrequested supplements—strictly sticks to prescriptions.",
+      "Zero pushiness for unrequested supplements. Strictly sticks to prescriptions.",
       "Prompt, honest, and genuinely caring service. Five stars!"
     ],
     mr: [
@@ -429,7 +429,7 @@ const REVIEWS = {
     en: [
       "Authentic products with proper GST invoice and full manufacturer warranty.",
       "Honest comparison of models helped me stay inside my actual budget.",
-      "Competitive pricing—matched or beat online sale prices with instant pickup.",
+      "Competitive pricing that matched or beat online sale prices with instant pickup.",
       "Knowledgeable staff explained real-world pros and cons clearly.",
       "Live demo counter lets you test screens, audio, and build quality first.",
       "Smooth installation coordination and reliable after-sales guidance.",
@@ -443,7 +443,7 @@ const REVIEWS = {
       "Transparent EMI and festive cashback terms explained upfront.",
       "We have bought multiple home gadgets here and all run flawlessly.",
       "Trustworthy local alternative to waiting days for online deliveries.",
-      "Clear return/replacement policy in case of any factory defect.",
+      "Clear return and replacement policy in case of any factory defect.",
       "Honest advice on energy ratings and long-term maintenance costs.",
       "Prompt, respectful delivery team who handled items carefully.",
       "Easily the most dependable electronics showroom in the locality."
@@ -479,7 +479,7 @@ const REVIEWS = {
       "Uses genuine oil and OEM spare parts with proper itemized billing.",
       "Delivered the vehicle right on schedule with a neat exterior wash.",
       "Noticeably smoother pickup and better mileage after routine servicing.",
-      "Zero unnecessary part replacements—only fixes what actually needs attention.",
+      "Zero unnecessary part replacements. Only fixes what actually needs attention.",
       "Reasonable labor charges compared to pricey authorized service centers.",
       "Clean, organized workshop bay with proper diagnostic tools.",
       "Very responsive over WhatsApp with quick photo updates during major jobs.",
@@ -538,7 +538,7 @@ const REVIEWS = {
       "Clear invoice details listing net weight, rate, and GST separately.",
       "Trusted family jeweller with an honest reputation built over years.",
       "Helpful advice on selecting durable clasps and everyday settings.",
-      "Zero pushiness toward pricier sets—respects the buyer's budget.",
+      "Zero pushiness toward pricier sets. They respect the buyer's budget.",
       "Every piece purchased here has earned heartfelt compliments.",
       "Graceful designs backed by total transparency. Five stars!"
     ],
@@ -574,7 +574,7 @@ const REVIEWS = {
       "Honest pros and cons shared for every flat instead of hard-selling.",
       "Smooth coordination between owner and buyer made negotiation stress-free.",
       "Deep local market knowledge helped us judge realistic pricing.",
-      "Zero hidden brokerage terms—everything discussed clearly on day one.",
+      "Zero hidden brokerage terms. Everything was discussed clearly on day one.",
       "Prompt updates on calls and WhatsApp throughout documentation.",
       "Curated only relevant options, saving us weeks of wasted visits.",
       "Punctual, respectful, and very professional at every appointment.",
@@ -593,7 +593,7 @@ const REVIEWS = {
       "घराचा शोध घेणे खूप कठीण वाटत होते, पण यांच्या मदतीने योग्य घर अगदी सहज मिळाले.",
       "बजेट आणि लोकेशननुसार फक्त चांगल्याच प्रॉपर्टीज दाखवल्या, त्यामुळे आमचा वेळ वाचला.",
       "प्रत्येक घराचे खरे फायदे आणि कमतरता त्यांनी प्रामाणिकपणे समजावून सांगितले.",
-      "ब्रोकरेज आणि इतर खर्चाबद्दल पहिल्याच दिवशी स्पष्ट बोलले जातात, कोणतीही फसवाफसवी नाही.",
+      "ब्रोकरेज आणि इतर खर्चाबद्दल पहिल्याच दिवशी स्पष्ट बोलले जाते, कोणतीही फसवाफसवी नाही.",
       "कागदपत्रे, स्टॅम्प ड्युटी आणि रजिस्ट्रेशनची संपूर्ण प्रक्रिया अगदी सुरळीत पार पडली.",
       "ऑफिसच्या सुट्टीच्या दिवशीही त्यांनी आवडीने साइट व्हिजिटचे नियोजन केले.",
       "भाडेकरार आणि पोलीस व्हेरिफिकेशनचे कामही यांनी तातडीने पूर्ण करून दिले.",
@@ -634,7 +634,7 @@ const REVIEWS = {
       "Friendly peers and motivating learning environment throughout the year.",
       "Clear marking feedback points out exact mistakes to improve upon.",
       "Worth every rupee invested in solid academic foundations.",
-      "Top-notch coaching classes—highly recommended to parents and students!"
+      "Top-notch coaching classes. Highly recommended to parents and students!"
     ],
     mr: [
       "इथे फक्त पाठांतर करून घेतले जात नाही, तर मूळ संकल्पना छान समजावून सांगितल्या जातात.",
@@ -656,7 +656,7 @@ const REVIEWS = {
       "शिस्त आणि प्रेमळ मार्गदर्शन यांचा खूप छान समतोल इथे राखला जातो.",
       "पालकांशी शिक्षकांचा संवाद खूप खुला आणि समाधानकारक असतो.",
       "भविष्याचा पाया मजबूत करण्यासाठी हा क्लास नक्कीच उत्तम आहे.",
-      "उत्तम शिक्षकांची टीम—इतर पालकांनाही मी नक्कीच शिफारस करेन!"
+      "उत्तम शिक्षकांची टीम. इतर पालकांनाही मी नक्कीच शिफारस करेन!"
     ]
   },
 
@@ -666,7 +666,7 @@ const REVIEWS = {
       "Clean setup, timely service, and very smooth overall process.",
       "Fair, transparent pricing backed by dependable quality.",
       "Warm welcome and quick response right from the first interaction.",
-      "Consistent attention to detail—everything felt well managed.",
+      "Consistent attention to detail. Everything felt well managed.",
       "Easy to communicate with and completely hassle-free experience.",
       "Delivered exactly what was promised, right on time.",
       "Trustworthy place that genuinely values customer satisfaction.",
@@ -681,7 +681,7 @@ const REVIEWS = {
       "Very professional approach from start to finish.",
       "Exceeded our expectations in both speed and finishing.",
       "Will gladly visit again and recommend to family and friends.",
-      "Solid five-star experience—keep up the great work!"
+      "Solid five-star experience. Keep up the great work!"
     ],
     mr: [
       "इथला अनुभव खूपच छान आला, प्रत्येक जण खूप आपुलकीने मदत करतात.",
