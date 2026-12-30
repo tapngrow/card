@@ -1,159 +1,243 @@
-// review.js - Industry-wise simple, human-written English reviews
+// Tap N Grow — 20 independent English + 20 independent Marathi reviews per category
+// Format: { en: [...], mr: [...] }
 
-const REVIEWS_DB = {
-  // Restaurants and cafés
-  hotel: [
-    "Good food and really nice atmosphere. Staff was polite and service was quick. Will definitely visit again with family.",
-    "Tried their dinner last weekend and loved the taste. Clean place, reasonable prices, and friendly staff.",
-    "One of the better places around here. Food came out hot and fresh, and we didn't have to wait long.",
-    "Nice ambience and tasty food. Parking was easy and the staff checked on us regularly. Worth a visit.",
-    "Visited with friends and had a great time. Portion sizes are good and the quality is consistent.",
-    "Simple, clean, and very tasty food. Good spot for both family dinners and quick lunches.",
-    "Really liked the vibe here. Service was smooth even though it was a busy evening.",
-    "Everything we ordered tasted fresh and well made. Happy with the overall experience."
-  ],
+const REVIEWS = {
+  agency: {
+    en: [
+      "Great service and smooth digital solutions! Highly recommended for growing any local business.",
+      "Super easy NFC and QR setup. Our customers really appreciate how quick the review process is.",
+      "Prompt support from Tap N Grow and excellent build quality on the counter standee.",
+      "Modern, practical, and affordable way to collect genuine customer feedback daily.",
+      "Our Google visibility noticeably improved within weeks of placing these cards at billing.",
+      "Clear guidance throughout setup—no technical headache at all for our staff.",
+      "Both QR scan and NFC tap respond instantly on Android and iPhone.",
+      "Clean layout that matches our counter aesthetics and looks very professional.",
+      "Updating client links later without reprinting the hardware is a huge plus.",
+      "Very responsive team whenever we needed small tweaks on our digital hub page.",
+      "One simple tap takes customers directly to our review and social links.",
+      "Durable finish that handles everyday shop cleaning and constant customer handling.",
+      "Smart way to turn happy walk-in visitors into online followers and reviewers.",
+      "Fast delivery, neat packaging, and zero confusion during onboarding.",
+      "Really saves time for our front desk team during busy evening hours.",
+      "Practical design with zero clutter—customers immediately understand what to do.",
+      "Great value for small business owners wanting more word-of-mouth online.",
+      "Professional communication and reliable after-sales support every single time.",
+      "Easy way to share Instagram, WhatsApp, and Google links from one single card.",
+      "Totally satisfied with the quality and ease of use. Five stars to Tap N Grow!"
+    ],
+    mr: [
+      "टॅप एन ग्रोथमुळे आमच्या दुकानाला खूप फायदा झाला, ग्राहक आता स्वतःहून रिव्ह्यू देतात.",
+      "काऊंटरवर ठेवल्यावर हे कार्ड खूप आकर्षक दिसते आणि कोणाच्याही फोनवर लगेच उघडते.",
+      "डिजिटल मार्केटिंगबद्दल फार माहिती नसतानाही सरांनी सर्व काही सोप्या भाषेत करून दिले.",
+      "प्रिंटची क्लॅरिटी आणि अ‍ॅक्रेलिकची मजबुती दोन्ही एक नंबर आहेत.",
+      "रिव्ह्यू मागण्याचा संकोच आता राहिला नाही, ग्राहक एका टॅपवर सहज फीडबॅक देतात.",
+      "सेवेची गती आणि सपोर्ट पाहून खूप समाधान वाटले, वेळेवर काम पूर्ण झाले.",
+      "स्थानिक व्यवसायांसाठी कमी खर्चात खूप उपयोगी आणि टिकाऊ उपाय आहे.",
+      "एकदाच सेटअप करा आणि वर्षानुवर्षे वापरा—नव्या पिढीला साजेसा स्मार्ट पर्याय.",
+      "आमच्या इन्स्टाग्राम फॉलोअर्सची संख्या आणि गुगल रेटिंग दोन्ही हळूहळू वाढत आहेत.",
+      "बिलाच्या काऊंटरवर हे स्टँड ठेवल्याने ग्राहकांचे लक्ष लगेच जाते.",
+      "कुठलीही मासिक फी नाही, हे या सिस्टीमचे सर्वात मोठे वैशिष्ट्य वाटले.",
+      "फोन टॅप करताना अजिबात वेळ लागत नाही, पेज ताबडतोब ओपन होते.",
+      "व्यवसायाला प्रोफेशनल लूक देण्यासाठी हे कार्ड खरोखरच खूप भारी आहे.",
+      "स्टाफलाही वापरायला अगदी सोपे पडते आणि ग्राहकांना ते नवे व वेगळे वाटते.",
+      "मित्रालाही हेच कार्ड घेण्याचा सल्ला दिला आहे, कारण अनुभव खरंच उत्तम आला.",
+      "लिंक बदलण्याची सोय असल्यामुळे भविष्यात नवीन कार्ड बनवण्याचा खर्च वाचतो.",
+      "पाणी किंवा धुळीने लवकर खराब न होणारी मजबूत क्वालिटी मिळाली.",
+      "व्हाट्सअ‍ॅप, फेसबुक आणि गुगल रिव्ह्यू एकाच जागी मिळाल्याने खूप सोयीचे झाले.",
+      "ऑर्डरपासून सेटअपपर्यंत प्रत्येक टप्प्यावर खूप प्रामाणिक मार्गदर्शन मिळाले.",
+      "लहान दुकानदारांनी आपल्या व्यवसायाची ओळख वाढवण्यासाठी नक्की वापरून पाहावे."
+    ]
+  },
 
-  // Hotels (stay / lodging)
-  hotel_stay: [
-    "Clean and comfortable rooms with a quiet atmosphere. Check-in was quick and the staff was very polite.",
-    "Had a pleasant stay here. Good housekeeping, clean washrooms, and helpful room service.",
-    "Nice location and well-maintained property. Worth the price for a comfortable stay.",
-    "Beds were comfortable and everything worked fine in the room. Staff made us feel welcome.",
-    "Smooth check-in and check-out process. Would definitely stay here again next time I'm in town.",
-    "Really clean place, safe environment, and good hospitality. No complaints at all.",
-    "Great value for money. The rooms looked just like the photos and were kept very neat.",
-    "Polite front desk team and quick service whenever we asked for anything."
-  ],
+  hotel: {
+    en: [
+      "Delicious food, warm hospitality, and a great ambiance for family dining.",
+      "Fresh ingredients, quick table service, and very reasonable menu prices.",
+      "Spotlessly clean dining area with polite staff who truly care about guests.",
+      "Generous portion sizes and rich, consistent flavors in every dish we ordered.",
+      "Ideal spot for a relaxed weekend dinner with friends or extended family.",
+      "Even during peak rush hours, our food arrived hot and on time.",
+      "Well-balanced spices and authentic preparation—nothing felt overly oily.",
+      "Comfortable seating, calm lighting, and super smooth billing experience.",
+      "Great variety across starters, main course, and refreshing beverages.",
+      "Friendly manager who checked on our table personally to ensure everything was good.",
+      "Tried their chef specials on recommendation and loved every single bite.",
+      "Hygienic kitchen standards and neat table presentation stand out immediately.",
+      "Parking was easy and the overall vibe felt very welcoming from the entrance.",
+      "Our kids loved the food too—plenty of mild, tasty options on the menu.",
+      "Always our first pick whenever relatives visit us in town.",
+      "Quality of rotis, gravies, and rice dishes was consistently fresh.",
+      "Honest pricing without hidden charges—excellent value for money.",
+      "Pleasant background music and well-spaced tables made chatting easy.",
+      "Consistent taste visit after visit; never disappoints!",
+      "One of the finest family restaurants around. Easily deserves five stars."
+    ],
+    mr: [
+      "जेवणाची चव अप्रतिम होती, घरगुती स्पर्श जाणवला आणि मन तृप्त झाले.",
+      "भाज्या एकदम ताज्या वापरल्या होत्या आणि मसाल्यांचे प्रमाण अगदी योग्य होते.",
+      "लहान मुलांपासून मोठ्यांपर्यंत सगळ्यांना आवडतील असे चवदार पदार्थ इथे मिळतात.",
+      "हॉटेलमध्ये आल्यावर वेगळीच प्रसन्नता जाणवते, वातावरण खूप छान आणि शांत आहे.",
+      "वेटर खूप आदराने बोलतात आणि ऑर्डरमध्ये अजिबात गोंधळ करत नाहीत.",
+      "रविवारी गर्दी असूनही जास्त वेळ थांबावे लागले नाही, सर्व्हिस खूप जलद होती.",
+      "गरमागरम भाकरी, झणझणीत भाजी आणि शेवटी गोड पदार्थ—खूपच मस्त बेत झाला.",
+      "स्वच्छता पाहूनच जेवायचा आनंद द्विगुणित होतो, वॉशरूम आणि टेबल अगदी नीटनेटके आहेत.",
+      "वाढदिवस किंवा छोट्या कौटुंबिक कार्यक्रमासाठी ही जागा एकदम परफेक्ट आहे.",
+      "दराच्या तुलनेत जेवणाची क्वांटिटी आणि दर्जा दोन्ही खूप चांगले आहेत.",
+      "इथले स्टार्टर्स आणि सूप एकदा नक्की ट्राय करून पहा, चव जिभेवर रेंगाळते.",
+      "बाहेरचे जेवण खाल्ले तरी अजिबात जडपणा वाटला नाही, क्वालिटी खरंच उत्तम आहे.",
+      "पार्सल सर्व्हिसही तितकीच चांगली आहे, पॅकिंग व्यवस्थित आणि स्वच्छ असते.",
+      "मित्रांसोबत गप्पा मारत निवांत जेवण करण्यासाठी उत्तम ठिकाण.",
+      "पाणी, ताट आणि चमचे यांची स्वच्छता विशेष कौतुकास्पद आहे.",
+      "आमच्या शहरात असे विश्वासार्ह फॅमिली हॉटेल असणे ही खूप चांगली गोष्ट आहे.",
+      "पुन्हा कधी या रस्त्याने गेलो तर जेवायला नक्कीच इथेच थांबू.",
+      "मालकांचा स्वभाव खूप मनमिळावू आहे, ग्राहकांचे मत आवर्जून विचारतात.",
+      "बिलिंग पारदर्शक आहे आणि ऑनलाईन पेमेंटची सोपी सोय उपलब्ध आहे.",
+      "खऱ्या अर्थाने पोट आणि मन दोन्ही भरणारे हॉटेल. नक्कीच ५ स्टार!"
+    ]
+  },
 
-  // General doctors / clinics
-  doctor: [
-    "Doctor listens very patiently and explains everything clearly. Didn't feel rushed at all. Staff is helpful too.",
-    "Clean clinic and proper appointment timing. The treatment worked well and I'm feeling much better now.",
-    "Very polite and honest doctor. Doesn't suggest unnecessary tests and gives practical advice.",
-    "Had a good experience here. Waiting time was minimal and the clinic is well maintained.",
-    "Really satisfied with the consultation. Everything about the medicines was explained in simple words.",
-    "Friendly staff and a calm environment. The doctor took time to understand the problem properly.",
-    "Always get reliable care here. Easy to book an appointment and the follow-up was great.",
-    "Good doctor with a reassuring nature. Felt comfortable during the whole checkup."
-  ],
+  hotel_stay: {
+    en: [
+      "Clean, airy rooms with spotless linen and very courteous housekeeping staff.",
+      "Smooth check-in process and prime location close to main transit spots.",
+      "Peaceful atmosphere for resting well after a long road trip.",
+      "Bathrooms were freshly sanitized with steady hot water and clean towels.",
+      "Complimentary breakfast was tasty, warm, and served right on time.",
+      "Reliable Wi-Fi and quiet rooms made it easy to finish work calls.",
+      "Secure on-site parking and helpful staff at the front desk around the clock.",
+      "Interiors look modern and well-maintained, exactly matching online photos.",
+      "AC, TV, and lighting worked flawlessly without any technical hiccups.",
+      "Felt completely safe and comfortable staying here with family.",
+      "Prompt room service whenever we requested extra pillows or drinking water.",
+      "Great budget-friendly stay without compromising on basic hygiene.",
+      "Easy access to nearby restaurants, shops, and medical stores.",
+      "Spacious cupboard and luggage area made unpacking convenient.",
+      "Warm hospitality from check-in right up to quick check-out.",
+      "Very quiet corridor at night—zero disturbance from outside traffic.",
+      "Fresh air, good daylight, and neat curtains gave the room a cozy vibe.",
+      "Transparent tariff with no surprise add-on fees at checkout.",
+      "Staff even arranged a local cab quickly on short notice.",
+      "Will gladly book this property again on our next trip here."
+    ],
+    mr: [
+      "प्रवासानंतरचा सर्व थकवा इथे राहिल्यावर निघून गेला, रूम खूप आरामदायक होत्या.",
+      "सकाळी खिडकीतून येणारा उजेड आणि शांत परिसर खूप आवडला.",
+      "कुटुंबासोबत सुरक्षित राहण्यासाठी यापेक्षा चांगले बजेट लॉज मिळणार नाही.",
+      "चादरी आणि उशा एकदम स्वच्छ व ताज्या होत्या, कुबट वास अजिबात नव्हता.",
+      "रिसेप्शनवरील कर्मचाऱ्यांचे बोलणे खूप नम्र होते आणि त्यांनी तातडीने रूम दिली.",
+      "रात्री उशिरा पोहोचूनही चेक-इनला कोणताही त्रास झाला नाही.",
+      "गाडी पार्किंगची पुरेशी जागा असल्यामुळे अजिबात काळजी वाटली नाही.",
+      "बाथरूममधील नळ आणि गिझर व्यवस्थित चालू होते, स्वच्छतेत कोणतीही कमतरता नाही.",
+      "नाश्त्याला गरमागरम पोहे आणि चहा मिळाला, चव खूप छान होती.",
+      "जवळपास फिरण्याच्या ठिकाणांची आणि रस्त्यांची माहिती स्टाफने छान दिली.",
+      "लहान मुलांसोबत आलो होतो, त्यामुळे शांत आणि स्वच्छ रूम खूप उपयुक्त ठरली.",
+      "खोलीत डास किंवा दुर्गंधी अजिबात नव्हती, मेंटेनन्स चांगला ठेवला आहे.",
+      "रात्रीच्या वेळी कोणताही गोंगाट नसल्यामुळे झोप खूप छान लागली.",
+      "ज्या किमतीत या सुविधा मिळतात, त्यामानाने अनुभव खूपच चांगला होता.",
+      "कामाच्या निमित्ताने येणाऱ्या लोकांसाठीही वाय-फाय आणि बैठक व्यवस्था सोयीची आहे.",
+      "कोणतीही वस्तू मागवल्यास रूम सर्व्हिस १० मिनिटांत हजर होते.",
+      "हॉटेलचे लोकेशन शोधायला अगदी सोपे आहे आणि मुख्य रस्त्याला लागून आहे.",
+      "चेक-आउट करताना बिलात कोणतीही लपवाछपवी नाही, सर्व काही स्पष्ट आहे.",
+      "एकंदरीत राहण्याचा अनुभव घरच्यासारखा आणि समाधानकारक होता.",
+      "पुढच्या ट्रिपला मित्रांनाही इथेच राहण्याचा सल्ला नक्की देईन."
+    ]
+  },
 
-  // Dental clinics
-  dental: [
-    "Very gentle dentist and a clean clinic. Explained the treatment clearly before starting and made me feel comfortable.",
-    "Had a painless experience here. The staff is polite and appointment timings were followed properly.",
-    "Great dental clinic with neat equipment. No unnecessary procedures suggested, just honest advice.",
-    "Was quite nervous about my tooth issue, but the doctor handled it very patiently. Feeling much better now.",
-    "Clean setup, friendly team, and fair charges. Happy with the overall dental care.",
-    "Everything from check-in to treatment was smooth. The doctor explained post-care steps in simple words.",
-    "Really satisfied with my visit. Good hygiene standards and very reassuring doctor.",
-    "Quick relief and proper follow-up. Definitely a reliable clinic for dental work."
-  ],
+  doctor: {
+    en: [
+      "Experienced, patient doctor who listens carefully before suggesting treatment.",
+      "Minimal waiting time and smooth appointment handling by the clinic desk.",
+      "Clean, well-ventilated consultation room with a reassuring environment.",
+      "Explains diagnosis and medicine schedules in very simple, clear terms.",
+      "No unnecessary lab tests or heavy prescriptions—genuinely ethical practice.",
+      "Accurate assessment helped me recover much faster than expected.",
+      "Very approachable and calm, even when answering multiple follow-up questions.",
+      "Supportive nursing staff who treat elderly patients with real kindness.",
+      "Convenient evening consultation hours for working professionals.",
+      "Proper digital/written prescription makes it easy to follow instructions at home.",
+      "We always trust this clinic first for seasonal illnesses and routine checkups.",
+      "Clean waiting chairs, drinking water, and organized queue management.",
+      "Very fair consultation fees compared to large corporate hospitals.",
+      "Follow-up visit was equally thorough and attentive.",
+      "Respectful, empathetic attitude that immediately lowers patient anxiety.",
+      "Punctual doctor who respects patients' scheduled appointment slots.",
+      "Clear guidance on diet and rest alongside medication.",
+      "Spotless hygiene standards maintained throughout the clinic.",
+      "Fast pharmacy access right nearby saves extra running around.",
+      "Highly trustworthy physician—grateful for the genuine care provided."
+    ],
+    mr: [
+      "डॉक्टरांच्या चेहऱ्यावरील शांत हास्यामुळेच अर्धा आजार बरा झाल्यासारखे वाटते.",
+      "रुग्णाचे पूर्ण बोलणे शांतपणे ऐकून घेतात, तपासणीत अजिबात घाई करत नाहीत.",
+      "इतर ठिकाणांपेक्षा कमी औषधांत आणि योग्य सल्ल्याने मला लवकर बरे वाटले.",
+      "विनाकारण महागड्या टेस्ट करायला सांगत नाहीत, हे त्यांचे सर्वात मोठे गुणवैशिष्ट्य आहे.",
+      "लहान मुलांची तपासणीही खूप प्रेमाने करतात, त्यामुळे मुले अजिबात रडत नाहीत.",
+      "क्लिनिकमध्ये खूप स्वच्छता असते आणि बसण्याची व्यवस्थाही आरामदायक आहे.",
+      "रिसेप्शनवरील ताई खूप नम्र आहेत आणि नंबर कधी येईल ते स्पष्ट सांगतात.",
+      "गोळ्या कधी व कशा घ्यायच्या हे मोठ्या अक्षरात लिहून समजावून देतात.",
+      "आमच्या घरातील तीन पिढ्यांचा या डॉक्टरांवर पूर्ण विश्वास आहे.",
+      "तातडीच्या वेळी फोन केला तरी ते योग्य मार्गदर्शन करतात.",
+      "वृद्ध आई-वडिलांना तपासण्यासाठी इथे येणे खूप सोपे आणि सुरक्षित वाटते.",
+      "तपासणीची फी सर्वसामान्यांना परवडेल अशीच योग्य ठेवली आहे.",
+      "आजाराचे मूळ कारण समजावून सांगतात, त्यामुळे पुढे काय काळजी घ्यायची ते कळते.",
+      "औषधांच्या साईड इफेक्ट्सबद्दल विचारल्यास खूप सविस्तर माहिती देतात.",
+      "संध्याकाळची वेळ नोकरी करणाऱ्या लोकांसाठी खूप सोयीची पडते.",
+      "दवाखान्यात गर्दी असूनही व्यवस्थित शिस्त असल्यामुळे गोंधळ होत नाही.",
+      "तब्येत सुधारल्यानंतर फॉलो-अपला गेलो तेव्हाही त्यांनी तितक्याच आपुलकीने विचारपूस केली.",
+      "इथे उपचारांपेक्षा जास्त पैशांना महत्त्व दिले जात नाही, खरोखरच सेवाभाव आहे.",
+      "योग्य निदान केल्यामुळे आमचा वेळ आणि पैसा दोन्ही वाचले.",
+      "मनापासून आभार—अशा विश्वासार्ह डॉक्टरांची समाजाला खूप गरज आहे."
+    ]
+  },
 
-  // Gyms and fitness centres
-  gym: [
-    "Clean gym with all the basic and modern machines you need. Trainers are friendly and ready to help.",
-    "Great workout vibe here. Equipment is well maintained and it doesn't feel overly crowded.",
-    "Joined a few months ago and I'm really enjoying it. The trainers actually pay attention to your form.",
-    "Good space, proper ventilation, and helpful staff. Keeps me motivated to show up every day.",
-    "Best gym in the area for the price. Machines are in good condition and music isn't too loud.",
-    "Very supportive environment, especially if you're a beginner. Trainers guide you without pushing too hard.",
-    "Clean changing rooms and good dumbbells/racks setup. Overall a solid place to train.",
-    "Consistent maintenance and polite staff. Really happy with my membership here."
-  ],
+  dental: {
+    en: [
+      "Truly painless root canal experience—the dentist is remarkably gentle.",
+      "Spotless sterilization practices and modern dental equipment throughout.",
+      "Every step of the procedure was explained beforehand, which eased my nerves.",
+      "On-time appointments with zero frustrating waiting room delays.",
+      "Honest treatment advice focused on saving natural teeth wherever possible.",
+      "Crystal-clear breakdown of treatment costs before starting any work.",
+      "Comfortable dental chair and calm vibe make visits surprisingly easy.",
+      "My dental cleaning and polishing left my teeth feeling noticeably fresh.",
+      "Friendly assistants who check on your comfort throughout the sitting.",
+      "Digital X-rays made diagnosing the hidden cavity quick and accurate.",
+      "Great care for children—patient, playful, and reassuring approach.",
+      "Received detailed aftercare tips that made post-treatment recovery smooth.",
+      "Follow-up alignment check was quick and completely hassle-free.",
+      "Crown fitting looks completely natural and matches my tooth shade well.",
+      "Reasonable fees with flexible scheduling across multiple sittings.",
+      "Hygienic waiting area with neat, contemporary interiors.",
+      "Relieved my severe toothache on the very first emergency visit.",
+      "No hard-selling of cosmetic add-ons unless actually requested.",
+      "Precision workmanship and genuine follow-through after the procedure.",
+      "Easily my most trusted dental clinic in the area. Five stars!"
+    ],
+    mr: [
+      "दातांच्या उपचाराची मला खूप भीती वाटायची, पण इथे अजिबात त्रास न होता उपचार झाले.",
+      "डॉक्टरांचा हात खूप हलका आहे, इंजेक्शन दिल्याचेही नीट समजले नाही.",
+      "क्लिनीकमधील आधुनिक मशिन्स आणि कमालीची स्वच्छता पाहून खूप विश्वास बसला.",
+      "उपचाराआधी नेमका काय खर्च येईल याची स्पष्ट कल्पना दिली जाते.",
+      "दात काढण्यापेक्षा तो वाचवण्यासाठी डॉक्टर जास्तीत जास्त प्रयत्न करतात.",
+      "रूट कॅनॉल नंतर बसवलेली कॅप अगदी नैसर्गिक दातासारखी दिसते.",
+      "मुलांच्या दातांची काळजी कशी घ्यावी याचे खूप छान मार्गदर्शन मिळाले.",
+      "प्रत्येक वेळी नवीन आणि निर्जंतुक केलेली साधनेच वापरली जातात.",
+      "अचानक दात दुखू लागल्याने गेलो होतो, त्यांनी लगेच तपासून आराम दिला.",
+      "अपॉइंटमेंटच्या वेळेला बरोबर आत घेतल्यामुळे माझा कामाचा वेळ वाचला.",
+      "दात स्वच्छ करून घेतल्यावर खूप फ्रेश वाटले आणि काहीही त्रास झाला नाही.",
+      "सपोर्टिंग स्टाफ खूप नम्र आहे आणि प्रत्येक टप्प्यावर काळजी घेतो.",
+      "एक्स-रे इथेच काढला जात असल्यामुळे बाहेर फिरावे लागले नाही.",
+      "तोंडाची स्वच्छता आणि ब्रश करण्याची योग्य पद्धत त्यांनी प्रात्यक्षिकासह दाखवली.",
+      "दाढ काढल्यानंतरही त्यांनी दुसऱ्या दिवशी तब्येतीची विचारपूस केली.",
+      "इतर क्लिनिकच्या तुलनेत दर खूप वाजवी आणि सेवा उच्च दर्जाची आहे.",
+      "शांत वातावरण असल्यामुळे डेंटल चेअरवर बसताना ताण येत नाही.",
+      "उपचारानंतर कोणते पदार्थ टाळावेत हे त्यांनी व्यवस्थित समजावून सांगितले.",
+      "माझ्या संपूर्ण कुटुंबाचे दातांचे उपचार आता आम्ही इथेच करतो.",
+      "उत्तम डॉक्टर आणि उत्तम सेवा—नक्कीच भेट देण्यासारखे क्लिनिक."
+    ]
+  },
 
-  // Salons and spas
-  salon: [
-    "Really happy with my haircut. The stylist actually listened to what I wanted and did a neat job.",
-    "Clean place and polite staff. Service was on time and the pricing is very fair.",
-    "Good hygiene and quality products used. Felt relaxed throughout the session.",
-    "My go-to spot now. They don't rush the work and take care of the small details.",
-    "Friendly staff and a comfortable setup. Walked out feeling fresh and satisfied.",
-    "Tried their services for the first time and had a nice experience. Will come back again.",
-    "Neat work and reasonable rates. No pushy upselling, which I really appreciate.",
-    "Quick service, clean tools, and great results. Definitely recommend this place."
-  ],
-
-  // Retail stores
-  retail: [
-    "Good collection and fair prices. Staff was polite and let us browse without rushing.",
-    "Found everything I needed in one place. Neat store layout and quick billing.",
-    "Nice quality products and helpful staff. They gladly showed different options in my budget.",
-    "Clean shop with good variety. Always a smooth shopping experience whenever I visit.",
-    "Honest pricing and genuine products. Much better than ordering blindly online.",
-    "Staff is friendly and easy to ask for help. Checkout didn't take long at all.",
-    "Well-organized store and fresh stock. Happy with what I picked up today.",
-    "Good value for money and decent service. Will definitely come back for future shopping."
-  ],
-
-  // Pharmacies / medical stores
-  pharmacy: [
-    "Most medicines are always in stock here. Staff is polite and service is quick.",
-    "Reliable medical store. They even arrange rare medicines within a day if not available.",
-    "Good service and genuine products. Staff explains the dosage clearly when you ask.",
-    "Always open on time and very helpful during emergencies. Fair pricing too.",
-    "Clean store and organized setup. Never have to wait long at the counter.",
-    "Very cooperative staff. They gave proper billing and even offered home delivery.",
-    "Trusted place for our family's regular medicines. Never had any issues with expiry or stock.",
-    "Quick billing and helpful staff. Easy to find everything you need."
-  ],
-
-  // Electronics / mobile shops
-  electronics: [
-    "Got a good deal on my purchase here. Staff explained the features honestly without rushing.",
-    "Genuine products with proper warranty and billing. Happy with the overall buying experience.",
-    "Good collection of models to compare before buying. Prices were better than most nearby shops.",
-    "Very helpful staff. They set up the device properly and answered all my questions patiently.",
-    "Reliable shop for electronics. Even after-sales support has been smooth whenever I called.",
-    "Bought a product for my home and it's working great. Fair pricing and quick billing.",
-    "No fake promises, straight pricing and original items. Worth checking out before buying online.",
-    "Polite staff and decent stock. Got exactly what I was looking for."
-  ],
-
-  // Automobile workshops / garages
-  garage: [
-    "Honest mechanic and fair charges. They fixed the exact issue without adding unnecessary work.",
-    "Got my vehicle serviced here and it's running very smoothly now. Delivered on time as promised.",
-    "Reliable service center. They explain what needs to be replaced before starting the job.",
-    "Good workmanship and genuine spare parts used. Much better experience than before.",
-    "Quick pickup and smooth delivery. Pricing was transparent and reasonable.",
-    "Always bring my vehicle here for regular servicing. Trustworthy team and neat work.",
-    "Solved a nagging issue that another shop couldn't fix. Really satisfied with their service.",
-    "Polite staff and clean workshop. They keep you updated while the work is going on."
-  ],
-
-  // Jewellery shops
-  jewellery: [
-    "Nice collection with both simple and traditional designs. Staff was very patient while showing pieces.",
-    "Good finishing and transparent pricing. Making charges were clearly explained before billing.",
-    "Clean showroom and polite staff. Didn't feel pressured to buy anything quickly.",
-    "Always find good designs here for family functions. Trusted quality and smooth billing.",
-    "Very helpful team. They helped us pick the right piece within our budget.",
-    "Happy with the purchase. Everything was weighed and billed properly in front of us.",
-    "Great variety and good service. We've been buying from here for a while now.",
-    "Neat designs and a comfortable shopping experience. Will visit again."
-  ],
-
-  // Real estate agencies
-  realestate: [
-    "Transparent dealing and very helpful throughout the whole process. Answered every call and question patiently.",
-    "Showed us properties that actually matched our budget and requirement. Saved a lot of time.",
-    "Smooth experience from site visit to paperwork. Honest guidance without hidden surprises.",
-    "Very professional and easy to talk to. Helped clarify all documents clearly.",
-    "Reliable service and good knowledge of the local area. Happy with the deal we got.",
-    "Guided us properly at every step. Made the whole buying process stress-free.",
-    "Honest advice and timely updates. Good people to deal with for property work.",
-    "Appreciated their straightforward approach. Everything was handled neatly."
-  ],
-
-  // Coaching classes / academies
-  classes: [
-    "Teachers explain concepts in a very simple way. Good personal attention for students.",
-    "Positive learning environment and regular tests. Really helped build confidence.",
-    "Very supportive faculty. Doubts are cleared patiently without making students hesitate.",
-    "Well-organized study material and proper timing. Worth joining.",
-    "Noticeable improvement after joining here. Teachers actually track student progress.",
-    "Friendly atmosphere and practical teaching style. Easy to follow along.",
-    "Consistent classes and good communication with parents. Happy with the overall setup.",
-    "Clear explanations and regular revision sessions. Definitely a good place to learn."
-  ]
-};
+  gym: {
+    en: [
+      "Clean, spacious gym floor with well-maintained strength and cardio machines.",
+      "Knowledgeable trainers who actively correct posture
