@@ -1,709 +1,1584 @@
-// Tap N Grow - 20 independent English + 20 independent Marathi reviews per category
-// Format: { en: [...], mr: [...] }
+// Tap N Grow - On-the-Fly Review Engine (10,125+ combinations per category)
+// 3 languages (English, Marathi, Hindi), zero em-dashes, natural human tone
 
-const REVIEWS = {
-  agency: {
+(function () {
+  const RAW_POOLS = {
+    agency: {
+      en: {
+        o: [
+          "Great service from Tap N Grow.",
+          "Very happy with this NFC and QR card.",
+          "Super smooth experience with the team.",
+          "Really impressed with the card quality.",
+          "Best digital upgrade for our counter.",
+          "Simple and practical solution for shops.",
+          "Clean finish and fast working setup.",
+          "Easy to use for every customer.",
+          "Quick setup and very helpful guidance.",
+          "Worth every rupee for local businesses."
+        ],
+        m: [
+          "Both QR scan and NFC tap open instantly on any phone.",
+          "Our customers now leave Google reviews without any hesitation.",
+          "Updating links later without reprinting saves a lot of money.",
+          "The acrylic standee looks very neat on our billing desk.",
+          "Instagram, WhatsApp, and Google links all stay in one place.",
+          "Zero monthly charges makes this a smart one-time investment.",
+          "It really saves time during busy evening hours.",
+          "Even new staff members find it very easy to explain.",
+          "The build quality handles daily counter cleaning very well.",
+          "Our online visibility improved nicely after placing this card."
+        ],
+        c: [
+          "Highly recommended!",
+          "Definitely five stars.",
+          "Will suggest to other shop owners too."
+        ]
+      },
+      mr: {
+        o: [
+          "टॅप एन ग्रोथची सेवा खूप छान आहे.",
+          "हे NFC आणि QR कार्ड आम्हाला खूप आवडले.",
+          "टीमचा अनुभव एकदम साधा आणि चांगला होता.",
+          "कार्डची क्वालिटी आणि फिनिशिंग खूप मस्त आहे.",
+          "दुकानाच्या काऊंटरसाठी खूप उपयोगी उपाय आहे.",
+          "कमी खर्चात व्यवसायासाठी स्मार्ट सुविधा मिळाली.",
+          "सेटअप खूप लवकर आणि व्यवस्थित करून दिला.",
+          "प्रत्येक ग्राहकाला वापरायला अगदी सोपे पडते.",
+          "डिजिटल मार्केटिंगसाठी ही चांगली सुरुवात झाली.",
+          "दिलेल्या किमतीत दर्जा खरंच उत्तम मिळाला."
+        ],
+        m: [
+          "QR आणि NFC दोन्ही कोणत्याही फोनवर लगेच उघडतात.",
+          "आता ग्राहक स्वतःहून आनंदाने गुगल रिव्ह्यू देतात.",
+          "पुन्हा कार्ड न छापता लिंक बदलता येते, हे खूप भारी आहे.",
+          "बिलिंग काऊंटरवर हे कार्ड खूप आकर्षक आणि नीटनेटके दिसते.",
+          "इन्स्टाग्राम, व्हाट्सअ‍ॅप आणि गुगल एकाच जागी मिळतात.",
+          "कोणतीही मासिक फी नाही, ही सर्वात चांगली गोष्ट आहे.",
+          "गर्दीच्या वेळेतही स्टाफचा बराच वेळ वाचतो.",
+          "अ‍ॅक्रेलिक मटेरियल मजबूत असल्यामुळे रोजच्या वापरात टिकून राहते.",
+          "आमच्या दुकानाची गुगल रेटिंग हळूहळू चांगली वाढत आहे.",
+          "सगळं अगदी सोप्या भाषेत समजावून सांगितले."
+        ],
+        c: [
+          "नक्कीच ५ स्टार!",
+          "इतर दुकानदारांनाही नक्की सुचवेन.",
+          "खूप समाधानी आहोत."
+        ]
+      },
+      hi: {
+        o: [
+          "Tap N Grow की सर्विस बहुत अच्छी लगी।",
+          "यह NFC और QR कार्ड बहुत काम का है।",
+          "टीम का काम बहुत साफ और तेज है।",
+          "कार्ड की क्वालिटी वाकई शानदार है।",
+          "दुकान के काउंटर के लिए बढ़िया चीज है।",
+          "छोटे बिजनेस के लिए बहुत आसान समाधान है।",
+          "सेटअप करने में बिल्कुल समय नहीं लगा।",
+          "हर कस्टमर इसे आसानी से इस्तेमाल कर लेता है।",
+          "बिजनेस बढ़ाने के लिए अच्छा स्मार्ट ऑप्शन है।",
+          "कम कीमत में बेहतरीन क्वालिटी मिली।"
+        ],
+        m: [
+          "QR स्कैन और NFC टैप दोनों तुरंत काम करते हैं।",
+          "अब कस्टमर बिना झिझक के गूगल रिव्यू दे देते हैं।",
+          "दोबारा कार्ड प्रिंट किए बिना लिंक अपडेट हो जाता है।",
+          "बिलिंग काउंटर पर यह काफी प्रोफेशनल दिखता है।",
+          "इंस्टाग्राम, व्हाट्सएप और गूगल लिंक एक ही जगह हैं।",
+          "कोई मंथली चार्ज नहीं है, यह सबसे अच्छी बात है।",
+          "शाम की भीड़ में भी स्टाफ का समय बचता है।",
+          "कार्ड मजबूत है और रोज के इस्तेमाल में टिकाऊ रहता है।",
+          "इसे रखने के बाद हमारे रिव्यूज धीरे धीरे बढ़ रहे हैं।",
+          "टीम ने पूरी जानकारी बहुत सरल तरीके से समझा दी।"
+        ],
+        c: [
+          "पूरे 5 स्टार!",
+          "बाकी दुकानदारों को भी जरूर बताऊंगा।",
+          "बहुत अच्छा अनुभव रहा।"
+        ]
+      }
+    },
+
+    hotel: {
+      en: {
+        o: [
+          "Delicious food and warm hospitality.",
+          "Had a lovely family dinner here.",
+          "Really enjoyed our meal today.",
+          "Great place for tasty food.",
+          "Very pleasant dining experience.",
+          "Loved the food and calm vibe.",
+          "Everything tasted fresh and homemade.",
+          "One of my favorite eating spots nearby.",
+          "Tried this place today and loved it.",
+          "Good food with very polite service."
+        ],
+        m: [
+          "Every dish arrived hot and had balanced spices.",
+          "The tables and washrooms were kept very clean.",
+          "Portion sizes are generous for the price.",
+          "Staff listens carefully and serves orders quickly.",
+          "Even on a busy weekend, waiting time was short.",
+          "Both kids and elders enjoyed the menu variety.",
+          "Nothing felt overly oily and flavors were consistent.",
+          "Seating is comfortable for families and friend groups.",
+          "Billing was smooth with easy digital payment.",
+          "The starters and main course both tasted great."
+        ],
+        c: [
+          "Will definitely visit again!",
+          "Highly recommended for families.",
+          "Easily deserves five stars."
+        ]
+      },
+      mr: {
+        o: [
+          "जेवणाची चव खरोखरच खूप छान होती.",
+          "कुटुंबासोबत जेवायला मस्त अनुभव आला.",
+          "आज इथले जेवण खूप आवडले.",
+          "चविष्ट जेवणासाठी खूप चांगले हॉटेल आहे.",
+          "वातावरण एकदम शांत आणि प्रसन्न आहे.",
+          "सर्व पदार्थ ताजे आणि घरगुती चवीचे होते.",
+          "या भागातील माझे आवडते फॅमिली हॉटेल आहे.",
+          "मित्राने सांगितल्यावरून आलो आणि खूप खूश झालो.",
+          "स्वच्छता आणि चव दोन्ही छान जपले आहे.",
+          "अस्सल चव आणि प्रेमळ आदरातिथ्य मिळाले."
+        ],
+        m: [
+          "भाज्या ताज्या होत्या आणि मसाल्याचे प्रमाण अगदी योग्य होते.",
+          "हॉटेलमधील टेबल आणि आजूबाजूची जागा एकदम स्वच्छ होती.",
+          "दराच्या तुलनेत जेवणाची क्वांटिटी खूप चांगली आहे.",
+          "स्टाफ खूप आदराने बोलतो आणि ऑर्डर लवकर आणतो.",
+          "गर्दीच्या दिवशीही जास्त वेळ थांबावे लागले नाही.",
+          "लहान मुले आणि मोठे दोघांनाही मेनू खूप आवडला.",
+          "जेवण जास्त तेलकट नव्हते, त्यामुळे अजिबात त्रास झाला नाही.",
+          "फॅमिलीसाठी आरामदायक बैठक व्यवस्था आहे.",
+          "बिलिंग अगदी पारदर्शक आणि ऑनलाईन पेमेंट सोपे आहे.",
+          "स्टार्टर्सपासून मेन कोर्सपर्यंत सर्वच पदार्थ मस्त होते."
+        ],
+        c: [
+          "पुन्हा नक्कीच येऊ!",
+          "कुटुंबासोबत नक्की भेट द्या.",
+          "मनापासून ५ स्टार!"
+        ]
+      },
+      hi: {
+        o: [
+          "खाना बहुत स्वादिष्ट और ताजा था।",
+          "परिवार के साथ डिनर करके बहुत मजा आया।",
+          "आज का खाना वाकई दिल को भा गया।",
+          "अच्छे खाने के लिए बहुत बढ़िया जगह है।",
+          "रेस्टोरेंट का माहौल शांत और अच्छा लगा।",
+          "हर डिश का स्वाद घर जैसा लगा।",
+          "इस इलाके में मेरा पसंदीदा फैमिली होटल है।",
+          "दोस्त के कहने पर आया था, अनुभव शानदार रहा।",
+          "साफ सफाई और स्वाद दोनों बहुत अच्छे हैं।",
+          "बढ़िया खाना और बहुत विनम्र स्टाफ है।"
+        ],
+        m: [
+          "सारी सब्जियां ताजी थीं और मसाले बिल्कुल सही थे।",
+          "टेबल और आसपास की जगह बिल्कुल साफ सुथरी थी।",
+          "कीमत के हिसाब से खाने की मात्रा काफी अच्छी है।",
+          "स्टाफ ध्यान से सुनता है और ऑर्डर जल्दी लाता है।",
+          "वीकेंड की भीड़ में भी ज्यादा इंतजार नहीं करना पड़ा।",
+          "बच्चों और बड़ों दोनों को मेन्यू पसंद आया।",
+          "खाना ज्यादा ऑयली नहीं था और स्वाद लाजवाब था।",
+          "बैठने की व्यवस्था आरामदायक और साफ है।",
+          "बिलिंग आसान है और ऑनलाइन पेमेंट सुविधा है।",
+          "स्टार्टर और मेन कोर्स दोनों बेहतरीन थे।"
+        ],
+        c: [
+          "दोबारा जरूर आएंगे!",
+          "फैमिली के साथ जरूर आएं।",
+          "पूरे 5 स्टार!"
+        ]
+      }
+    },
+
+    hotel_stay: {
+      en: {
+        o: [
+          "Had a very comfortable stay here.",
+          "Clean and peaceful hotel rooms.",
+          "Good place to rest with family.",
+          "Really liked the neat room setup.",
+          "Smooth check-in and polite staff.",
+          "Great budget stay in a good spot.",
+          "Everything worked well during our stay.",
+          "Felt safe and relaxed throughout.",
+          "Nice and quiet property for travelers.",
+          "Value for money hotel experience."
+        ],
+        m: [
+          "Bed linen was fresh and bathrooms were clean.",
+          "Hot water, AC, and Wi-Fi worked properly.",
+          "Parking space is safe and easy to access.",
+          "Front desk staff helped quickly whenever needed.",
+          "Morning breakfast was tasty and served on time.",
+          "Corridors stay quiet at night for good sleep.",
+          "Location is easy to find from the main road.",
+          "Housekeeping keeps everything tidy every day.",
+          "Checkout was fast with clear billing.",
+          "Good natural light and airy room layout."
+        ],
+        c: [
+          "Will book again next time.",
+          "Recommended for family trips.",
+          "Five stars for cleanliness."
+        ]
+      },
+      mr: {
+        o: [
+          "इथे राहण्याचा अनुभव खूप आरामदायक होता.",
+          "रूम्स एकदम स्वच्छ आणि शांत होत्या.",
+          "कुटुंबासोबत सुरक्षित राहण्यासाठी चांगले ठिकाण आहे.",
+          "प्रवासाचा सर्व थकवा इथे निघून गेला.",
+          "चेक-इन अगदी सोपे झाले आणि स्टाफ नम्र आहे.",
+          "योग्य बजेटमध्ये चांगली सुविधा मिळाली.",
+          "संपूर्ण वास्तव्यात कोणताही त्रास झाला नाही.",
+          "हवेशीर रूम आणि प्रसन्न वातावरण आवडले.",
+          "मुख्य रस्त्याजवळ असल्यामुळे शोधायला सोपे आहे.",
+          "पैशांचा पूर्ण मोबदला मिळाला."
+        ],
+        m: [
+          "चादरी ताज्या आणि बाथरूम स्वच्छ होते.",
+          "गरम पाणी, एसी आणि वाय-फाय व्यवस्थित चालू होते.",
+          "पार्किंगची सोय सुरक्षित आणि पुरेशी आहे.",
+          "रिसेप्शनवरील स्टाफ लगेच मदत करतो.",
+          "सकाळचा नाश्ता चविष्ट आणि वेळेवर मिळाला.",
+          "रात्री कोणताही गोंगाट नसल्यामुळे झोप छान लागली.",
+          "जवळच जेवणाची आणि इतर दुकाने आहेत.",
+          "रोज स्वच्छता व्यवस्थित केली जाते.",
+          "चेक-आउट करताना बिलात पूर्ण स्पष्टता होती.",
+          "खोलीत उजेड आणि हवा छान येते."
+        ],
+        c: [
+          "पुढच्या वेळी नक्की इथेच राहू.",
+          "फॅमिलीसाठी नक्की शिफारस करतो.",
+          "नक्कीच ५ स्टार!"
+        ]
+      },
+      hi: {
+        o: [
+          "यहां ठहरने का अनुभव बहुत आरामदायक रहा।",
+          "कमरे बिल्कुल साफ और शांत थे।",
+          "परिवार के साथ रुकने के लिए सुरक्षित जगह है।",
+          "सफर की सारी थकान यहां दूर हो गई।",
+          "चेक-इन आसान रहा और स्टाफ विनम्र है।",
+          "बजट में बहुत अच्छी सुविधा मिल गई।",
+          "पूरी स्टे के दौरान कोई परेशानी नहीं हुई।",
+          "हवादार कमरे और अच्छा माहौल पसंद आया।",
+          "मेन रोड के पास होने से पहुंचना आसान है।",
+          "पैसा वसूल होटल अनुभव रहा।"
+        ],
+        m: [
+          "चादरें साफ थीं और बाथरूम भी सुथरे थे।",
+          "गर्म पानी, एसी और वाई-फाई ठीक से चल रहे थे।",
+          "पार्किंग की व्यवस्था सुरक्षित और अच्छी है।",
+          "रिसेप्शन स्टाफ हर काम में तुरंत मदद करता है।",
+          "सुबह का नाश्ता स्वादिष्ट और समय पर मिला।",
+          "रात में बिल्कुल शोर नहीं था, नींद अच्छी आई।",
+          "आसपास खाने और जरूरत की दुकानें मौजूद हैं।",
+          "हाउसकीपिंग रोज अच्छे से सफाई करती है।",
+          "चेक-आउट तेज था और बिल साफ था।",
+          "कमरे में रोशनी और वेंटिलेशन बढ़िया है।"
+        ],
+        c: [
+          "अगली बार भी यहीं रुकेंगे।",
+          "फैमिली ट्रिप के लिए बढ़िया है।",
+          "पूरे 5 स्टार!"
+        ]
+      }
+    },
+
+    doctor: {
+      en: {
+        o: [
+          "Very caring and experienced doctor.",
+          "Good clinic with polite staff.",
+          "Felt comfortable during the checkup.",
+          "Trustworthy doctor for the whole family.",
+          "Clean clinic and calm environment.",
+          "Really appreciated the patient approach.",
+          "Proper diagnosis and honest advice.",
+          "Very smooth appointment experience.",
+          "Clear treatment guidance every time.",
+          "Helpful and respectful consultation."
+        ],
+        m: [
+          "Listens patiently before prescribing medicines.",
+          "Does not suggest unnecessary lab tests.",
+          "Waiting time is minimal and well managed.",
+          "Explains dosage and care in simple words.",
+          "Reasonable fees compared to bigger hospitals.",
+          "Nursing and desk staff treat patients kindly.",
+          "Evening timing is convenient after office.",
+          "Follow-up care is equally attentive.",
+          "Seating area is clean and airy.",
+          "Accurate treatment helped me recover fast."
+        ],
+        c: [
+          "Highly recommended clinic.",
+          "Grateful for the genuine care.",
+          "Five stars without doubt."
+        ]
+      },
+      mr: {
+        o: [
+          "खूप काळजी घेणारे आणि अनुभवी डॉक्टर आहेत.",
+          "स्वच्छ क्लिनिक आणि नम्र स्टाफ आहे.",
+          "तपासणीदरम्यान खूप समाधान वाटले.",
+          "संपूर्ण कुटुंबासाठी विश्वासार्ह डॉक्टर आहेत.",
+          "दवाखान्यातील वातावरण शांत आणि सकारात्मक आहे.",
+          "रुग्णांचे म्हणणे शांतपणे ऐकून घेतात.",
+          "अचूक निदान आणि योग्य सल्ला मिळाला.",
+          "अपॉइंटमेंटमुळे जास्त वेळ थांबावे लागले नाही.",
+          "औषधोपचाराबद्दल स्पष्ट माहिती देतात.",
+          "सेवेबद्दल पूर्णपणे समाधानी आहोत."
+        ],
+        m: [
+          "घाई न करता पूर्ण तपासणी करून औषधे देतात.",
+          "विनाकारण महागड्या टेस्ट सांगत नाहीत.",
+          "कमी वेटिंग टाइम आणि व्यवस्थित नियोजन आहे.",
+          "गोळ्यांची वेळ अगदी सोप्या भाषेत लिहून देतात.",
+          "कन्सल्टेशन फी सर्वसामान्यांना परवडेल अशी आहे.",
+          "रिसेप्शन स्टाफ खूप आपुलकीने वागतो.",
+          "संध्याकाळची वेळ नोकरी करणाऱ्यांसाठी सोयीची आहे.",
+          "फॉलो-अपवेळीही नीट विचारपूस करतात.",
+          "बसण्याची जागा आणि क्लिनिक नेहमी स्वच्छ असते.",
+          "योग्य औषधांमुळे लवकर बरे वाटले."
+        ],
+        c: [
+          "नक्कीच शिफारस करतो.",
+          "मनापासून आभार.",
+          "नक्कीच ५ स्टार!"
+        ]
+      },
+      hi: {
+        o: [
+          "बहुत अच्छे और अनुभवी डॉक्टर हैं।",
+          "क्लिनिक साफ है और स्टाफ विनम्र है।",
+          "चेकअप के दौरान बहुत अच्छा लगा।",
+          "पूरे परिवार के लिए भरोसेमंद डॉक्टर हैं।",
+          "क्लिनिक का माहौल शांत और अच्छा है।",
+          "मरीज की पूरी बात ध्यान से सुनते हैं।",
+          "सही जांच और ईमानदार सलाह मिली।",
+          "अपॉइंटमेंट के कारण ज्यादा इंतजार नहीं हुआ।",
+          "इलाज की पूरी जानकारी साफ बताते हैं।",
+          "डॉक्टर के व्यवहार से बहुत संतुष्ट हूं।"
+        ],
+        m: [
+          "बिना जल्दीबाजी के आराम से जांच करते हैं।",
+          "फालतू के टेस्ट बिल्कुल नहीं लिखते।",
+          "कम वेटिंग टाइम और अच्छी व्यवस्था है।",
+          "दवा लेने का तरीका आसान भाषा में समझाते हैं।",
+          "फीस बाकी बड़े अस्पतालों से काफी सही है।",
+          "रिसेप्शन और नर्सिंग स्टाफ बहुत मददगार है।",
+          "शाम का समय ऑफिस के बाद सुविधाजनक है।",
+          "फॉलो-अप में भी अच्छे से ध्यान देते हैं।",
+          "बैठने की जगह साफ सुथरी रहती है।",
+          "सही दवा से जल्दी आराम मिल गया।"
+        ],
+        c: [
+          "जरूर दिखाने आएं।",
+          "दिल से धन्यवाद।",
+          "पूरे 5 स्टार!"
+        ]
+      }
+    },
+
+    dental: {
+      en: {
+        o: [
+          "Truly painless dental treatment here.",
+          "Clean and modern dental clinic.",
+          "Gentle dentist with a calm approach.",
+          "Great dental care experience today.",
+          "Felt completely relaxed during treatment.",
+          "Honest advice and neat clinic setup.",
+          "Best dentist visit I have had.",
+          "Very careful and professional work.",
+          "Quick relief from my toothache.",
+          "Hygienic setup with friendly staff."
+        ],
+        m: [
+          "Every step was explained before starting.",
+          "Tools are properly sterilized every time.",
+          "Charges are clear with no hidden fees.",
+          "Focuses on saving natural teeth first.",
+          "Appointments run right on time.",
+          "Crown fitting looks very natural.",
+          "Dental cleaning felt smooth and easy.",
+          "Assistants keep checking on your comfort.",
+          "Aftercare instructions were easy to follow.",
+          "Great patience with nervous patients and kids."
+        ],
+        c: [
+          "Highly recommended!",
+          "Five stars for hygiene.",
+          "Happy with the results."
+        ]
+      },
+      mr: {
+        o: [
+          "इथे अजिबात त्रास न होता दातांचे उपचार झाले.",
+          "स्वच्छ आणि आधुनिक डेंटल क्लिनिक आहे.",
+          "डॉक्टरांचा हात खूप हलका आणि शांत आहे.",
+          "दातांच्या उपचाराचा खूप चांगला अनुभव आला.",
+          "उपचारादरम्यान मनात अजिबात भीती वाटली नाही.",
+          "प्रामाणिक सल्ला आणि नीटनेटके क्लिनिक आहे.",
+          "अचानक दातदुखीसाठी आलो आणि लगेच आराम मिळाला.",
+          "काम खूप बारकाईने आणि प्रोफेशनल केले जाते.",
+          "कुटुंबासाठी विश्वासार्ह डेंटल क्लिनिक आहे.",
+          "सर्व्हिस आणि स्वच्छता दोन्ही उत्तम आहेत."
+        ],
+        m: [
+          "काम सुरू करण्यापूर्वी प्रत्येक टप्पा समजावून सांगतात.",
+          "प्रत्येक वेळी निर्जंतुक साधनेच वापरली जातात.",
+          "खर्चाची कल्पना आधीच स्पष्ट दिली जाते.",
+          "दात काढण्यापेक्षा वाचवण्यावर भर देतात.",
+          "अपॉइंटमेंटमुळे वेळ वाया जात नाही.",
+          "बसवलेली कॅप अगदी नैसर्गिक दिसते.",
+          "दात साफ करून घेतल्यावर खूप फ्रेश वाटले.",
+          "सपोर्टिंग स्टाफ खूप नम्रपणे काळजी घेतो.",
+          "उपचारानंतरची काळजी नीट समजावून सांगतात.",
+          "लहान मुले आणि घाबरणाऱ्या रुग्णांसाठी खूप चांगले आहेत."
+        ],
+        c: [
+          "नक्कीच भेट द्या.",
+          "स्वच्छतेसाठी ५ स्टार!",
+          "निकालावर पूर्ण खूश आहोत."
+        ]
+      },
+      hi: {
+        o: [
+          "यहां दांतों का इलाज बिना दर्द के हुआ।",
+          "क्लिनिक साफ और आधुनिक मशीनों वाला है।",
+          "डॉक्टर बहुत आराम से और हल्के हाथ से काम करते हैं।",
+          "दांतों के इलाज का बहुत अच्छा अनुभव रहा।",
+          "इलाज के समय बिल्कुल डर नहीं लगा।",
+          "ईमानदार सलाह और बढ़िया सेटअप है।",
+          "दांत दर्द में तुरंत आराम मिल गया।",
+          "काम बहुत सफाई और जिम्मेदारी से होता है।",
+          "परिवार के लिए भरोसेमंद डेंटल क्लिनिक है।",
+          "स्टाफ और सफाई दोनों बेहतरीन हैं।"
+        ],
+        m: [
+          "हर स्टेप को इलाज से पहले समझा देते हैं।",
+          "हर बार साफ और स्टेरलाइज्ड औजार उपयोग होते हैं।",
+          "खर्च पहले ही साफ साफ बता दिया जाता है।",
+          "नेचुरल दांत बचाने की पूरी कोशिश करते हैं।",
+          "समय पर नंबर आने से वक्त बचता है।",
+          "कैप फिटिंग बिल्कुल असली दांत जैसी लगती है।",
+          "दांतों की सफाई बहुत आराम से हो गई।",
+          "असिस्टेंट स्टाफ लगातार आराम का ध्यान रखता है।",
+          "बाद की देखभाल आसानी से समझ में आ जाती है।",
+          "बच्चों और घबराने वाले मरीजों के लिए बढ़िया है।"
+        ],
+        c: [
+          "जरूर सलाह दूंगा।",
+          "सफाई के लिए 5 स्टार!",
+          "नतीजे से बहुत खुश हूं।"
+        ]
+      }
+    },
+
+    gym: {
+      en: {
+        o: [
+          "Great gym with clean space.",
+          "Awesome place for daily workouts.",
+          "Well-equipped and motivating gym.",
+          "Really enjoying my fitness routine here.",
+          "Clean floor and helpful trainers.",
+          "Nice crowd and positive gym vibe.",
+          "Good gym for beginners and regulars.",
+          "Comfortable and safe workout space.",
+          "Affordable membership with great quality.",
+          "One of the best gyms around."
+        ],
+        m: [
+          "Machines are serviced regularly and work smoothly.",
+          "Trainers actually watch and correct your form.",
+          "Good variety of cardio and weight sections.",
+          "Dumbbells and plates stay neatly organized.",
+          "Space is airy even during evening hours.",
+          "Morning timing fits well before office.",
+          "Changing rooms and water area stay clean.",
+          "Safe and respectful environment for women too.",
+          "Noticed good stamina improvement after joining.",
+          "Renewals and plans are simple and fair."
+        ],
+        c: [
+          "Worth joining!",
+          "Five stars for the trainers.",
+          "Keeps me motivated daily."
+        ]
+      },
+      mr: {
+        o: [
+          "खूप छान आणि स्वच्छ जिम आहे.",
+          "रोज वर्कआउट करण्यासाठी मस्त जागा आहे.",
+          "उत्तम मशिन्स आणि सकारात्मक वातावरण आहे.",
+          "इथे आल्यापासून व्यायामात चांगले सातत्य आले.",
+          "जिममधील ट्रेनर्स खूप मदतगार आहेत.",
+          "सकाळी इथे आल्यावर वेगळाच उत्साह वाटतो.",
+          "नवीन आणि जुन्या दोघांसाठी चांगली जिम आहे.",
+          "सुरक्षित आणि आरामदायक वर्कआउट स्पेस आहे.",
+          "योग्य फीमध्ये खूप चांगल्या सुविधा मिळतात.",
+          "या भागातील सर्वोत्तम जिमपैकी एक आहे."
+        ],
+        m: [
+          "मशिन्स चांगली आहेत आणि नियमित देखभाल होते.",
+          "ट्रेनर्स फॉर्म बरोबर आहे का ते स्वतः पाहतात.",
+          "कार्डिओ आणि वेट सेक्शन दोन्ही पुरेसे आहेत.",
+          "डंबेल्स आणि प्लेट्स नेहमी जागच्या जागी असतात.",
+          "संध्याकाळी गर्दी असूनही जागा हवेशीर राहते.",
+          "सकाळच्या वेळेमुळे ऑफिसआधी व्यायाम होतो.",
+          "वॉशरूम आणि पाण्याची व्यवस्था स्वच्छ असते.",
+          "महिलांसाठीही खूप आदराचे वातावरण आहे.",
+          "जॉइन केल्यापासून स्टॅमिना आणि ताकद वाढली.",
+          "फी आणि रिन्यूअल अगदी साधे आणि पारदर्शक आहे."
+        ],
+        c: [
+          "नक्की जॉइन करा!",
+          "ट्रेनर्ससाठी ५ स्टार.",
+          "खूप छान अनुभव."
+        ]
+      },
+      hi: {
+        o: [
+          "बहुत अच्छा और साफ जिम है।",
+          "रोज वर्कआउट के लिए शानदार जगह है।",
+          "मशीनें अच्छी हैं और माहौल मोटिवेटिंग है।",
+          "यहां आने के बाद रूटीन नियमित हो गया।",
+          "जिम के ट्रेनर बहुत मददगार हैं।",
+          "सुबह यहां आते ही अच्छी एनर्जी मिलती है।",
+          "बिगिनर्स और रेगुलर दोनों के लिए सही जिम है।",
+          "सुरक्षित और आरामदायक वर्कआउट स्पेस है।",
+          "सही फीस में बेहतरीन सुविधाएं मिलती हैं।",
+          "इस इलाके के सबसे अच्छे जिम में से एक है।"
+        ],
+        m: [
+          "मशीनों की समय पर सर्विस होती रहती है।",
+          "ट्रेनर खुद ध्यान से फॉर्म सही कराते हैं।",
+          "कार्डियो और वेट दोनों सेक्शन बढ़िया हैं।",
+          "डंबल और वेट सही जगह पर रखे रहते हैं।",
+          "शाम की भीड़ में भी हवादार माहौल रहता है।",
+          "सुबह के टाइम से ऑफिस से पहले वर्कआउट हो जाता है।",
+          "चेंजिंग रूम और पानी की जगह साफ रहती है।",
+          "महिलाओं के लिए भी सुरक्षित माहौल है।",
+          "जुड़ने के बाद स्टैमिना में अच्छा सुधार दिखा।",
+          "रिन्यूअल और प्लान बहुत साफ और आसान हैं।"
+        ],
+        c: [
+          "जरूर जॉइन करें!",
+          "ट्रेनर्स के लिए 5 स्टार।",
+          "बहुत अच्छा लगा।"
+        ]
+      }
+    },
+
+    salon: {
+      en: {
+        o: [
+          "Very happy with my haircut today.",
+          "Clean salon with skilled stylists.",
+          "Great grooming experience every visit.",
+          "Loved the neat styling and finish.",
+          "Polite team and relaxing salon vibe.",
+          "My regular place for hair and grooming.",
+          "Quick service without rushing the work.",
+          "Hygienic setup and quality products.",
+          "Walked out feeling fresh and confident.",
+          "Fair pricing for really good service."
+        ],
+        m: [
+          "They listen first and suggest what suits you.",
+          "Fresh towels and sanitized tools are used.",
+          "Beard trim and haircut lines were crisp.",
+          "No unnecessary packages pushed at the counter.",
+          "Appointments keep waiting time very short.",
+          "Head massage and hair wash were relaxing.",
+          "Very patient with kids' haircuts as well.",
+          "Branded products leave hair soft and neat.",
+          "Mirrors, chairs, and floor stay spotless.",
+          "Easy digital payment and polite staff."
+        ],
+        c: [
+          "Will visit again soon!",
+          "Five stars for the team.",
+          "Best salon nearby."
+        ]
+      },
+      mr: {
+        o: [
+          "आजच्या हेअरकटवर मी खूप खूश आहे.",
+          "स्वच्छ सलून आणि खूप कुशल स्टायलिस्ट आहेत.",
+          "प्रत्येक भेटीत ग्रूमिंगचा छान अनुभव येतो.",
+          "स्टाइलिंग आणि फिनिशिंग एकदम मनासारखी झाली.",
+          "स्टाफ नम्र आहे आणि वातावरण शांत आहे.",
+          "माझे नेहमीचे आवडते सलून आहे.",
+          "घाई न करता वेळेत काम पूर्ण करतात.",
+          "चांगली स्वच्छता आणि ब्रँडेड प्रॉडक्ट्स वापरतात.",
+          "इथून बाहेर पडल्यावर खूप फ्रेश वाटले.",
+          "योग्य किमतीत खूप चांगली सेवा मिळते."
+        ],
+        m: [
+          "चेहऱ्याला कोणती स्टाइल शोभेल हे छान सांगतात.",
+          "स्वच्छ टॉवेल आणि सॅनिटाइज्ड टूल्स वापरतात.",
+          "दाढी आणि हेअरकटची फिनिशिंग एकदम व्यवस्थित होती.",
+          "कोणतेही एक्स्ट्रा पॅकेज लादले जात नाही.",
+          "अपॉइंटमेंटमुळे जास्त थांबावे लागत नाही.",
+          "हेड मसाज आणि हेअर वॉश खूप आरामदायक होता.",
+          "लहान मुलांचे केसही खूप प्रेमाने कापतात.",
+          "चांगले प्रॉडक्ट्स वापरल्यामुळे केस मऊ राहतात.",
+          "आरसे, खुर्च्या आणि जागा कायम स्वच्छ असते.",
+          "ऑनलाईन पेमेंटची सोपी सोय आहे."
+        ],
+        c: [
+          "लवकरच पुन्हा येऊ!",
+          "टीमसाठी ५ स्टार.",
+          "या भागातील सर्वोत्तम सलून."
+        ]
+      },
+      hi: {
+        o: [
+          "आज के हेयरकट से बहुत खुश हूं।",
+          "सैलून साफ है और स्टाइलिस्ट हुनरमंद हैं।",
+          "हर बार ग्रूमिंग का अनुभव अच्छा रहता है।",
+          "स्टाइलिंग और फिनिशिंग बिल्कुल पसंद आई।",
+          "स्टाफ विनम्र है और माहौल आरामदायक है।",
+          "मेरा रेगुलर सैलून यही है।",
+          "बिना जल्दीबाजी के समय पर काम होता है।",
+          "अच्छी सफाई और क्वालिटी प्रोडक्ट्स यूज होते हैं।",
+          "बाहर निकलते समय बहुत फ्रेश लगा।",
+          "सही दाम में बढ़िया सर्विस मिलती है।"
+        ],
+        m: [
+          "चेहरे के हिसाब से सही स्टाइल सुझाते हैं।",
+          "साफ तौलिए और सैनिटाइज्ड टूल्स का उपयोग होता है।",
+          "दाढ़ी और हेयरकट की फिनिशिंग बहुत साफ है।",
+          "फालतू पैकेज लेने का दबाव नहीं डालते।",
+          "अपॉइंटमेंट से इंतजार का समय कम रहता है।",
+          "हेड मसाज और हेयर वॉश बहुत रिलैक्सिंग था।",
+          "बच्चों के बाल भी आराम से काटते हैं।",
+          "अच्छे प्रोडक्ट्स से बाल मुलायम रहते हैं।",
+          "शीशे, कुर्सियां और फर्श बिल्कुल साफ हैं।",
+          "ऑनलाइन पेमेंट आसान है और स्टाफ अच्छा है।"
+        ],
+        c: [
+          "जल्द दोबारा आऊंगा!",
+          "टीम को पूरे 5 स्टार।",
+          "आसपास का बेस्ट सैलून।"
+        ]
+      }
+    },
+
+    retail: {
+      en: {
+        o: [
+          "Great local shop with good variety.",
+          "Smooth and pleasant shopping experience.",
+          "Nice collection at reasonable prices.",
+          "Very helpful and polite shop staff.",
+          "Always find what I need here.",
+          "Clean store with fresh stock.",
+          "Trustworthy store for regular shopping.",
+          "Good quality products every visit.",
+          "Easy browsing and quick billing.",
+          "Worth visiting with family."
+        ],
+        m: [
+          "Prices are clearly marked with zero hidden costs.",
+          "Staff shows options patiently without pressuring.",
+          "Exchange process is fair and hassle-free.",
+          "UPI and card billing counter moves fast.",
+          "Neat shelves make picking items quick.",
+          "Good festive offers with genuine value.",
+          "Parking outside the store is convenient.",
+          "Items are packed neatly before handing over.",
+          "Quality lasts well after regular use.",
+          "Senior citizens are helped with real respect."
+        ],
+        c: [
+          "Highly recommended!",
+          "My go-to store nearby.",
+          "Five stars for honesty."
+        ]
+      },
+      mr: {
+        o: [
+          "खूप छान व्हरायटी असलेले लोकल दुकान आहे.",
+          "खरेदीचा अनुभव अगदी सोपा आणि छान आला.",
+          "योग्य दरात चांगले कलेक्शन मिळते.",
+          "दुकानातील स्टाफ खूप मदतगार आणि नम्र आहे.",
+          "हवी असलेली वस्तू नेहमी इथे मिळते.",
+          "स्वच्छ दुकान आणि नवीन स्टॉक असतो.",
+          "नियमित खरेदीसाठी विश्वासार्ह ठिकाण आहे.",
+          "प्रत्येक वेळी चांगल्या दर्जाच्या वस्तू मिळतात.",
+          "निवड करायला आणि बिलिंगला त्रास होत नाही.",
+          "कुटुंबासोबत खरेदीसाठी नक्की जा."
+        ],
+        m: [
+          "किमती स्पष्ट लिहिलेल्या आहेत, लपवलेले चार्जेस नाहीत.",
+          "स्टाफ कोणतीही चिडचिड न करता पर्याय दाखवतो.",
+          "एक्स्चेंजची सोय सोपी आणि पारदर्शक आहे.",
+          "बिलिंग काऊंटरवर काम पटापट उरकते.",
+          "वस्तू नीट मांडल्यामुळे पटकन सापडतात.",
+          "सणासुदीला चांगल्या आणि खऱ्या ऑफर्स असतात.",
+          "दुकानाबाहेर गाडी लावायची सोय आहे.",
+          "वस्तू नीटनेटके पॅक करून देतात.",
+          "वापरल्यानंतरही क्वालिटी चांगली टिकते.",
+          "ज्येष्ठ नागरिकांना आदराने मदत करतात."
+        ],
+        c: [
+          "नक्कीच भेट द्या!",
+          "आमचे नेहमीचे आवडते दुकान.",
+          "प्रामाणिक सेवेसाठी ५ स्टार."
+        ]
+      },
+      hi: {
+        o: [
+          "अच्छी वैरायटी वाली लोकल दुकान है।",
+          "शॉपिंग का अनुभव बहुत आसान और अच्छा रहा।",
+          "सही कीमत में अच्छा कलेक्शन मिलता है।",
+          "दुकान का स्टाफ बहुत मददगार और विनम्र है।",
+          "जरूरत की चीज हमेशा यहां मिल जाती है।",
+          "साफ दुकान और नया स्टॉक रहता है।",
+          "रेगुलर खरीदारी के लिए भरोसेमंद जगह है।",
+          "हर बार अच्छी क्वालिटी का सामान मिलता है।",
+          "सामान चुनने और बिलिंग में समय नहीं लगता।",
+          "परिवार के साथ जाने लायक दुकान है।"
+        ],
+        m: [
+          "कीमतें साफ लिखी हैं, कोई छुपे चार्ज नहीं हैं।",
+          "स्टाफ बिना दबाव के आराम से ऑप्शन दिखाता है।",
+          "एक्सचेंज प्रक्रिया आसान और साफ है।",
+          "बिलिंग काउंटर जल्दी निपट जाता है।",
+          "सामान अच्छे से लगा है, ढूंढना आसान है।",
+          "त्योहारों पर असली और अच्छी ऑफर्स मिलती हैं।",
+          "दुकान के बाहर पार्किंग की सुविधा है।",
+          "सामान साफ और अच्छे से पैक करके देते हैं।",
+          "इस्तेमाल के बाद भी क्वालिटी टिकाऊ रहती है।",
+          "बुजुर्गों की पूरे सम्मान से मदद करते हैं।"
+        ],
+        c: [
+          "जरूर विजिट करें!",
+          "मेरी पसंदीदा दुकान।",
+          "ईमानदारी के लिए 5 स्टार।"
+        ]
+      }
+    },
+
+    pharmacy: {
+      en: {
+        o: [
+          "Very reliable medical store nearby.",
+          "Always stocked with genuine medicines.",
+          "Quick and polite pharmacy service.",
+          "Clean store with helpful staff.",
+          "Good neighborhood pharmacy for families.",
+          "Fast billing and proper expiry checks.",
+          "Trustworthy place for monthly medicines.",
+          "Prompt help for urgent requirements.",
+          "Organized shelves and smooth service.",
+          "Honest and caring pharmacy team."
+        ],
+        m: [
+          "Pharmacist explains dosage timings clearly.",
+          "Out-of-stock medicines are arranged quickly.",
+          "Proper GST bills are given every time.",
+          "Prescriptions are double-checked carefully.",
+          "Baby care and daily essentials are available.",
+          "Fair discounts on regular monthly strips.",
+          "WhatsApp inquiry saves waiting time.",
+          "AC store keeps medicines stored safely.",
+          "No pushing of unrequested extra supplements.",
+          "Senior citizens are attended to promptly."
+        ],
+        c: [
+          "Five stars for reliability.",
+          "Our family's trusted store.",
+          "Keep up the good service!"
+        ]
+      },
+      mr: {
+        o: [
+          "या भागातील खूप विश्वासार्ह मेडिकल आहे.",
+          "इथे नेहमी ओरिजिनल औषधे उपलब्ध असतात.",
+          "सर्व्हिस खूप जलद आणि नम्र आहे.",
+          "स्वच्छ दुकान आणि मदतगार स्टाफ आहे.",
+          "कुटुंबासाठी चांगले लोकल मेडिकल स्टोअर आहे.",
+          "पक्के बिल आणि एक्सपायरी डेट तपासून देतात.",
+          "महिन्याच्या नियमित गोळ्यांसाठी भरवशाची जागा.",
+          "तातडीच्या वेळी लगेच मदत मिळते.",
+          "व्यवस्थित मांडणी असल्यामुळे औषधे पटकन मिळतात.",
+          "प्रामाणिक आणि काळजी घेणारी टीम आहे."
+        ],
+        m: [
+          "गोळी कधी घ्यायची हे अगदी नीट समजावून सांगतात.",
+          "नसलेले औषध दुसऱ्या दिवशीपर्यंत मागवून देतात.",
+          "प्रत्येक वेळी पक्के बिल न मागता मिळते.",
+          "प्रिस्क्रिप्शन दोनदा तपासून मगच औषध देतात.",
+          "बेबी केअर आणि इतर गरजेच्या वस्तूही मिळतात.",
+          "नियमित औषधांवर चांगले डिस्काउंट मिळते.",
+          "व्हाट्सअ‍ॅपवर औषधे विचारता येतात, वेळ वाचतो.",
+          "थंड वातावरणामुळे औषधांचा दर्जा टिकतो.",
+          "न मागितलेली एक्स्ट्रा औषधे घ्यायला लावत नाहीत.",
+          "ज्येष्ठ नागरिकांना प्राधान्याने मदत करतात."
+        ],
+        c: [
+          "विश्वसनीय सेवेसाठी ५ स्टार.",
+          "आमच्या घराचे हक्काचे मेडिकल.",
+          "खूप छान सेवा!"
+        ]
+      },
+      hi: {
+        o: [
+          "आसपास का बहुत भरोसेमंद मेडिकल स्टोर है।",
+          "यहां हमेशा असली दवाइयां मिल जाती हैं।",
+          "तेज और विनम्र फार्मेसी सर्विस है।",
+          "दुकान साफ है और स्टाफ मददगार है।",
+          "परिवार के लिए अच्छा लोकल मेडिकल है।",
+          "पक्का बिल और एक्सपायरी डेट जांचकर देते हैं।",
+          "महीने की रेगुलर दवा के लिए सही जगह है।",
+          "जरूरत के समय तुरंत मदद मिलती है।",
+          "साफ व्यवस्था के कारण दवाई जल्दी मिलती है।",
+          "ईमानदार और अच्छी फार्मेसी टीम है।"
+        ],
+        m: [
+          "दवा खाने का समय साफ साफ समझा देते हैं।",
+          "जो दवा न हो उसे जल्दी मंगा देते हैं।",
+          "हर खरीद पर पक्का बिल मिल जाता है।",
+          "पर्ची दो बार जांचकर ही दवा देते हैं।",
+          "बेबी केयर और रोज की जरूरी चीजें भी हैं।",
+          "रेगुलर दवाइयों पर सही छूट मिलती है।",
+          "व्हाट्सएप पर पूछने से समय बच जाता है।",
+          "एसी स्टोर में दवाइयां सुरक्षित रहती हैं।",
+          "बिना मांगे फालतू सप्लीमेंट नहीं बेचते।",
+          "बुजुर्गों को प्राथमिकता से दवा देते हैं।"
+        ],
+        c: [
+          "भरोसे के लिए 5 स्टार।",
+          "हमारे परिवार का भरोसेमंद स्टोर।",
+          "बढ़िया सेवा!"
+        ]
+      }
+    },
+
+    electronics: {
+      en: {
+        o: [
+          "Genuine electronics at fair prices.",
+          "Very smooth gadget buying experience.",
+          "Good showroom with honest staff.",
+          "Happy with my purchase and warranty.",
+          "Competitive rates and instant pickup.",
+          "Clean store with helpful live demos.",
+          "Trustworthy place for home appliances.",
+          "Knowledgeable team and quick billing.",
+          "Better experience than waiting online.",
+          "Clear deals and reliable support."
+        ],
+        m: [
+          "GST invoice and warranty card given properly.",
+          "Helped pick a model fitting my budget.",
+          "Box was checked right at the counter.",
+          "Original chargers and accessories are stocked.",
+          "EMI and offer terms were explained clearly.",
+          "No pressure to buy extra expensive plans.",
+          "Good comparison between top brands.",
+          "Delivery and installation were on time.",
+          "After-sales guidance is genuinely responsive.",
+          "Products work great even months later."
+        ],
+        c: [
+          "Highly recommended showroom.",
+          "Five stars for genuine items.",
+          "Will shop here again."
+        ]
+      },
+      mr: {
+        o: [
+          "योग्य दरात ओरिजिनल इलेक्ट्रॉनिक्स मिळतात.",
+          "वस्तू खरेदीचा अनुभव खूप चांगला आला.",
+          "चांगले शोरूम आणि प्रामाणिक स्टाफ आहे.",
+          "माझ्या खरेदीवर आणि वॉरंटीवर खूश आहे.",
+          "ऑनलाईनपेक्षा चांगले दर आणि लगेच वस्तू मिळते.",
+          "स्वच्छ शोरूम असून मॉडेल्स पाहता येतात.",
+          "घरगुती उपकरणांसाठी विश्वासार्ह दुकान आहे.",
+          "माहिती असलेला स्टाफ आणि फास्ट बिलिंग आहे.",
+          "डिलिव्हरीची वाट न पाहता लगेच खरेदी झाली.",
+          "पारदर्शक ऑफर्स आणि चांगला सपोर्ट मिळतो."
+        ],
+        m: [
+          "पक्के GST बिल आणि वॉरंटी कार्ड दिले जाते.",
+          "बजेटमध्ये बसणारे चांगले मॉडेल सुचवले.",
+          "काऊंटरवरच बॉक्स उघडून वस्तू तपासली.",
+          "ओरिजिनल चार्जर आणि ॲक्सेसरीज उपलब्ध आहेत.",
+          "EMI चे नियम अगदी स्पष्ट समजावले.",
+          "विनाकारण महागडी वस्तू घ्यायला लावत नाहीत.",
+          "वेगवेगळ्या ब्रँड्सची खरी तुलना करून सांगितली.",
+          "डिलिव्हरी आणि इन्स्टॉलेशन वेळेवर झाले.",
+          "विक्रीनंतरही अडचणीत लगेच मदत मिळते.",
+          "घेतलेल्या वस्तू अजून छान चालत आहेत."
+        ],
+        c: [
+          "नक्कीच शिफारस करतो.",
+          "अस्सल मालासाठी ५ स्टार.",
+          "पुन्हा इथेच खरेदी करू."
+        ]
+      },
+      hi: {
+        o: [
+          "सही कीमत में असली इलेक्ट्रॉनिक्स मिलते हैं।",
+          "गैजेट खरीदने का अनुभव बहुत अच्छा रहा।",
+          "बढ़िया शोरूम और ईमानदार स्टाफ है।",
+          "खरीद और वारंटी दोनों से खुश हूं।",
+          "ऑनलाइन से बेहतर दाम और तुरंत डिलीवरी मिली।",
+          "साफ शोरूम है और लाइव डेमो मिल जाता है।",
+          "घरेलू उपकरणों के लिए भरोसेमंद जगह है।",
+          "समझदार टीम है और बिलिंग तेज है।",
+          "ऑनलाइन इंतजार से अच्छा अनुभव रहा।",
+          "साफ ऑफर और भरोसेमंद सपोर्ट है।"
+        ],
+        m: [
+          "पक्का GST बिल और वारंटी कार्ड मिलता है।",
+          "बजट के हिसाब से सही मॉडल सुझाया।",
+          "काउंटर पर ही डिब्बा खोलकर चेक कराया।",
+          "ओरिजिनल चार्जर और एक्सेसरीज मिल जाती हैं।",
+          "EMI और ऑफर की शर्तें साफ समझाईं।",
+          "फालतू महंगे प्लान के लिए दबाव नहीं डालते।",
+          "अलग अलग ब्रांड्स की सही तुलना बताई।",
+          "डिलीवरी और इंस्टॉलेशन समय पर हो गया।",
+          "बिक्री के बाद भी सपोर्ट अच्छा मिलता है।",
+          "खरीदा हुआ सामान बढ़िया चल रहा है।"
+        ],
+        c: [
+          "जरूर आने लायक शोरूम।",
+          "असली सामान के लिए 5 स्टार।",
+          "दोबारा यहीं से खरीदेंगे।"
+        ]
+      }
+    },
+
+    garage: {
+      en: {
+        o: [
+          "Very honest and skilled garage.",
+          "Great vehicle servicing experience.",
+          "Reliable mechanics with fair charges.",
+          "My vehicle runs smoothly after service.",
+          "Trustworthy workshop for regular maintenance.",
+          "Timely delivery and clean repair work.",
+          "Good place for both urgent and routine jobs.",
+          "Transparent billing and polite owner.",
+          "Saved money compared to showroom rates.",
+          "Consistent quality every single visit."
+        ],
+        m: [
+          "Estimate was shared clearly before starting work.",
+          "Only genuinely faulty parts were replaced.",
+          "Uses authentic oil and proper spare parts.",
+          "Vehicle was washed nicely before handover.",
+          "Pickup and mileage improved noticeably.",
+          "Owner checks the vehicle personally on test drive.",
+          "Labor charges are fair and clearly itemized.",
+          "Quick turnaround for minor fixes too.",
+          "Old worn parts are shown honestly.",
+          "Even helped once during a sudden breakdown."
+        ],
+        c: [
+          "Highly recommended garage!",
+          "Five stars for honesty.",
+          "Will always service here."
+        ]
+      },
+      mr: {
+        o: [
+          "खूप प्रामाणिक आणि अनुभवी गॅरेज आहे.",
+          "गाडी सर्व्हिसिंगचा अनुभव खूप छान आला.",
+          "योग्य दरात काम करणारे विश्वासार्ह मेकॅनिक.",
+          "सर्व्हिसिंगनंतर गाडी खूप स्मूथ चालत आहे.",
+          "नियमित देखभालीसाठी भरवशाचे वर्कशॉप आहे.",
+          "वेळेवर गाडी तयार आणि स्वच्छ काम झाले.",
+          "अचानक बिघाड किंवा सर्व्हिसिंगसाठी उत्तम जागा.",
+          "पारदर्शक बिल आणि नम्र मालक आहेत.",
+          "शोरूमपेक्षा कमी खर्चात चांगले काम झाले.",
+          "प्रत्येक वेळी एकसारखा चांगला दर्जा मिळतो."
+        ],
+        m: [
+          "काम सुरू करण्यापूर्वी खर्चाचा अंदाज सांगितला.",
+          "विनाकारण चांगले पार्ट्स बदलले जात नाहीत.",
+          "ओरिजिनल ऑइल आणि चांगले स्पेअर पार्ट्स वापरतात.",
+          "गाडी देण्यापूर्वी छान स्वच्छ धुवून दिली.",
+          "गाडीचा पिकअप आणि मायलेज छान सुधारला.",
+          "मालक स्वतः टेस्ट ड्राईव्ह घेऊन तपासतात.",
+          "बिलात मजुरी आणि पार्ट्सचा स्पष्ट हिशोब असतो.",
+          "छोट्या कामांसाठी जास्त वेळ थांबवत नाहीत.",
+          "जुने खराब पार्ट्स समोर दाखवले जातात.",
+          "रस्त्यात गाडी बंद पडल्यावरही लगेच मदत केली."
+        ],
+        c: [
+          "नक्कीच शिफारस करतो!",
+          "प्रामाणिक कामासाठी ५ स्टार.",
+          "नेहमी इथेच सर्व्हिसिंग करू."
+        ]
+      },
+      hi: {
+        o: [
+          "बहुत ईमानदार और कुशल गैरेज है।",
+          "गाड़ी सर्विसिंग का अनुभव शानदार रहा।",
+          "सही दाम में भरोसेमंद मैकेनिक हैं।",
+          "सर्विस के बाद गाड़ी बहुत स्मूथ चल रही है।",
+          "नियमित मेंटेनेंस के लिए सही वर्कशॉप है।",
+          "समय पर डिलीवरी और साफ काम हुआ।",
+          "छोटे काम और इमरजेंसी दोनों के लिए बढ़िया है।",
+          "साफ बिलिंग और विनम्र मालिक हैं।",
+          "शोरूम से कम खर्च में अच्छा काम मिला।",
+          "हर बार एक जैसी बढ़िया क्वालिटी मिलती है।"
+        ],
+        m: [
+          "काम से पहले ही अंदाजे खर्च बता दिया था।",
+          "बिना वजह अच्छे पार्ट्स नहीं बदलते।",
+          "असली ऑयल और अच्छे स्पेअर पार्ट्स लगाते हैं।",
+          "डिलीवरी से पहले गाड़ी अच्छे से साफ की।",
+          "गाड़ी का पिकअप और माइलेज बेहतर हो गया।",
+          "मालिक खुद टेस्ट ड्राइव लेकर जांचते हैं।",
+          "बिल में लेबर और पार्ट्स अलग लिखे होते हैं।",
+          "छोटे सुधार में ज्यादा वक्त नहीं लगाते।",
+          "पुराने खराब पार्ट्स सामने दिखा देते हैं।",
+          "रास्ते में खराब होने पर भी तुरंत मदद मिली।"
+        ],
+        c: [
+          "जरूर सलाह दूंगा!",
+          "ईमानदारी के लिए 5 स्टार।",
+          "हमेशा यहीं सर्विस कराऊंगा।"
+        ]
+      }
+    },
+
+    jewellery: {
+      en: {
+        o: [
+          "Beautiful designs and trusted jeweller.",
+          "Very pleasant family shopping experience.",
+          "Impressive finishing on every piece.",
+          "Traditional and modern designs under one roof.",
+          "Warm hospitality and calm showroom.",
+          "Clear purity checks and honest rates.",
+          "Loved the festive collection this season.",
+          "Found exactly what we wanted quickly.",
+          "Graceful craftsmanship and neat billing.",
+          "Reliable jeweller we have trusted for years."
+        ],
+        m: [
+          "BIS hallmark purity is checked in front of you.",
+          "Making charges are clearly listed in the bill.",
+          "Staff showed many trays with real patience.",
+          "Lightweight daily-wear options are really nice.",
+          "Weighing scale stays right in clear view.",
+          "Exchange and buyback rates are transparent.",
+          "Custom order arrived on the promised date.",
+          "Gift packaging looked elegant and secure.",
+          "No pressure toward pricier sets at all.",
+          "Gemstone certificates were given neatly."
+        ],
+        c: [
+          "Will shop here again!",
+          "Five stars for purity.",
+          "Highly recommended showroom."
+        ]
+      },
+      mr: {
+        o: [
+          "सुंदर डिझाइन्स आणि विश्वासार्ह ज्वेलर आहेत.",
+          "कुटुंबासोबत खरेदीचा खूप छान अनुभव आला.",
+          "प्रत्येक दागिन्याची फिनिशिंग खूप सुबक आहे.",
+          "पारंपारिक व नवीन डिझाइन्स एकाच ठिकाणी मिळाल्या.",
+          "प्रेमळ आदरातिथ्य आणि शांत शोरूम आहे.",
+          "अचूक शुद्धता आणि प्रामाणिक दर आहेत.",
+          "सणासाठीचे कलेक्शन खूप आकर्षक होते.",
+          "मनासारखे डिझाईन लगेच मिळाले.",
+          "सुंदर कलाकुसर आणि स्पष्ट बिलिंग आहे.",
+          "अनेक वर्षांपासून विश्वास असलेले दुकान आहे."
+        ],
+        m: [
+          "हॉलमार्क शुद्धता आणि वजन समोर करून देतात.",
+          "मजुरीचे दर बिलात स्पष्ट लिहिले जातात.",
+          "स्टाफने न कंटाळता खूप डिझाइन्स दाखवल्या.",
+          "रोजच्या वापराचे हलके दागिने खूप छान आहेत.",
+          "जुने दागिने बदलताना योग्य दर मिळाला.",
+          "खरेदीत कोणतीही घाई किंवा दबाव नसतो.",
+          "ऑर्डर केलेला दागिना वेळेत तयार मिळाला.",
+          "गिफ्ट पॅकेजिंग खूप आकर्षक करून दिले.",
+          "रत्नांचे अधिकृत सर्टिफिकेट सोबत दिले जाते.",
+          "मेकिंग चार्जेस इतर शोरूमपेक्षा योग्य आहेत."
+        ],
+        c: [
+          "पुन्हा इथेच खरेदी करू!",
+          "शुद्धतेसाठी ५ स्टार.",
+          "नक्कीच भेट द्या."
+        ]
+      },
+      hi: {
+        o: [
+          "खूबसूरत डिजाइन और भरोसेमंद ज्वेलर हैं।",
+          "परिवार के साथ खरीदारी का अच्छा अनुभव रहा।",
+          "हर गहने की फिनिशिंग बहुत बारीक और साफ है।",
+          "पारंपरिक और नए डिजाइन एक ही जगह मिले।",
+          "अच्छा व्यवहार और शांत शोरूम है।",
+          "साफ शुद्धता और ईमानदार दाम हैं।",
+          "त्योहार का कलेक्शन बहुत पसंद आया।",
+          "जैसा डिजाइन चाहिए था वह जल्दी मिल गया।",
+          "अच्छी कारीगरी और साफ बिलिंग है।",
+          "सालों से भरोसेमंद ज्वेलरी दुकान है।"
+        ],
+        m: [
+          "हॉलमार्क शुद्धता और वजन सामने चेक होता है।",
+          "मेकिंग चार्ज बिल में साफ लिखा रहता है।",
+          "स्टाफ ने बड़े धैर्य से कई डिजाइन दिखाए।",
+          "रोज पहनने वाले हल्के डिजाइन बहुत अच्छे हैं।",
+          "एक्सचेंज और बायबैक के नियम बिल्कुल साफ हैं।",
+          "महंगे सेट लेने का कोई दबाव नहीं डाला गया।",
+          "कस्टम ऑर्डर बताए गए समय पर मिल गया।",
+          "गिफ्ट पैकेजिंग सुंदर और सुरक्षित थी।",
+          "रत्नों के सर्टिफिकेट साथ में दिए जाते हैं।",
+          "बड़े शोरूम से मेकिंग चार्ज काफी सही है।"
+        ],
+        c: [
+          "दोबारा यहीं से लेंगे!",
+          "शुद्धता के लिए 5 स्टार।",
+          "जरूर आने लायक शोरूम।"
+        ]
+      }
+    },
+
+    realestate: {
+      en: {
+        o: [
+          "Very transparent property consultant.",
+          "Helped us find a good home smoothly.",
+          "Honest guidance throughout our search.",
+          "Professional and polite real estate team.",
+          "Made renting and buying stress-free.",
+          "Trustworthy local market knowledge.",
+          "Clear communication from day one.",
+          "Saved us weeks of wasted site visits.",
+          "Smooth paperwork and quick coordination.",
+          "Reliable consultants we gladly recommend."
+        ],
+        m: [
+          "Only verified options matching our budget were shown.",
+          "Pros and cons were shared honestly for each flat.",
+          "Brokerage terms were clear right at the start.",
+          "Site visits matched our office timings easily.",
+          "Registration and stamp duty steps were simple.",
+          "Prompt replies over call and WhatsApp.",
+          "Helped negotiate fairly with both parties.",
+          "Explained water, parking, and locality realities.",
+          "Never rushed us into any final decision.",
+          "Even supported smoothly after key handover."
+        ],
+        c: [
+          "Five stars for honesty!",
+          "Grateful for the smooth deal.",
+          "Highly recommended team."
+        ]
+      },
+      mr: {
+        o: [
+          "खूप पारदर्शक प्रॉपर्टी कन्सल्टंट आहेत.",
+          "चांगले घर शोधण्यासाठी मोठी मदत झाली.",
+          "संपूर्ण प्रोसेसमध्ये प्रामाणिक मार्गदर्शन मिळाले.",
+          "प्रोफेशनल आणि नम्र रिअल इस्टेट टीम आहे.",
+          "घर घेण्याचा व्यवहार टेंशन-फ्री पार पडला.",
+          "स्थानिक मार्केटची खूप चांगली माहिती आहे.",
+          "पहिल्या दिवसापासून स्पष्ट संवाद ठेवला.",
+          "फक्त योग्य प्रॉपर्टीज दाखवून वेळ वाचवला.",
+          "कागदपत्रे आणि समन्वय खूप छान होता.",
+          "मित्रांनाही नक्की सुचवण्यासारखी सेवा आहे."
+        ],
+        m: [
+          "बजेटमध्ये बसणारेच खात्रीशीर पर्याय दाखवले.",
+          "प्रत्येक घराचे फायदे आणि तोटे खरेपणाने सांगितले.",
+          "ब्रोकरेजचे दर सुरुवातीलाच स्पष्ट केले होते.",
+          "आमच्या सोयीनुसार साइट व्हिजिट ठरवल्या.",
+          "रजिस्ट्रेशन आणि करार खूप सोप्या पद्धतीने झाले.",
+          "कॉल आणि मेसेजला लगेच प्रतिसाद मिळतो.",
+          "दोन्ही बाजूंमध्ये छान समन्वय साधला.",
+          "पाणी, पार्किंग आणि परिसराची अचूक माहिती दिली.",
+          "निर्णय घेण्यात कधीही घाई केली नाही.",
+          "ताबा मिळाल्यानंतरही आवश्यक मदत केली."
+        ],
+        c: [
+          "प्रामाणिकतेसाठी ५ स्टार!",
+          "सुरळीत व्यवहाराबद्दल आभार.",
+          "नक्कीच शिफारस करतो."
+        ]
+      },
+      hi: {
+        o: [
+          "बहुत पारदर्शी प्रॉपर्टी कंसल्टेंट हैं।",
+          "सही घर ढूंढने में बड़ी मदद मिल गई।",
+          "पूरी प्रक्रिया में ईमानदार सलाह मिली।",
+          "प्रोफेशनल और विनम्र रियल एस्टेट टीम है।",
+          "घर खरीदने और किराए का काम आसान रहा।",
+          "लोकल मार्केट की बहुत अच्छी जानकारी है।",
+          "पहले दिन से बातचीत बिल्कुल साफ रही।",
+          "केवल सही ऑप्शन दिखाकर समय बचाया।",
+          "कागजात और तालमेल बहुत बढ़िया रहा।",
+          "दोस्तों को भी बताने लायक सर्विस है।"
+        ],
+        m: [
+          "बजट के हिसाब से सही प्रॉपर्टी ही दिखाई।",
+          "हर फ्लैट के अच्छे और कमजोर पहलू सच बताए।",
+          "ब्रोकरेज की शर्तें शुरुआत में ही साफ थीं।",
+          "हमारे समय के हिसाब से साइट विजिट कराई।",
+          "रजिस्ट्रेशन और एग्रीमेंट आसानी से हो गए।",
+          "कॉल और व्हाट्सएप पर तुरंत जवाब मिलता है।",
+          "दोनों पक्षों के बीच अच्छा तालमेल बैठाया।",
+          "पानी, पार्किंग और एरिया की सही जानकारी दी।",
+          "निर्णय लेने के लिए कभी दबाव नहीं डाला।",
+          "चाबी मिलने के बाद भी अच्छी मदद की।"
+        ],
+        c: [
+          "ईमानदारी के लिए 5 स्टार!",
+          "आसान डील के लिए धन्यवाद।",
+          "जरूर सलाह दूंगा।"
+        ]
+      }
+    },
+
+    classes: {
+      en: {
+        o: [
+          "Excellent coaching with personal focus.",
+          "Great learning environment for students.",
+          "Supportive and dedicated teaching staff.",
+          "Very happy with the academic progress.",
+          "Strong focus on basic concepts here.",
+          "Well-disciplined and friendly classes.",
+          "Best coaching institute in the area.",
+          "Practical teaching that boosts confidence.",
+          "Timely syllabus and neat study notes.",
+          "Worth every rupee for solid guidance."
+        ],
+        m: [
+          "Small batches allow proper individual attention.",
+          "Teachers happily solve doubts even after class.",
+          "Weekly tests help track steady improvement.",
+          "Parents receive regular attendance updates.",
+          "Real-life examples make tough topics simple.",
+          "Classroom stays quiet and distraction-free.",
+          "Revision sessions before exams are very useful.",
+          "Balanced pace helps every learner keep up.",
+          "Test feedback clearly highlights mistakes.",
+          "Fair fee structure matching quality teaching."
+        ],
+        c: [
+          "Highly recommended to parents.",
+          "Five stars for the faculty.",
+          "Really helped improve scores."
+        ]
+      },
+      mr: {
+        o: [
+          "प्रत्येक विद्यार्थ्याकडे वैयक्तिक लक्ष देणारा क्लास.",
+          "अभ्यासासाठी खूप छान आणि सकारात्मक वातावरण आहे.",
+          "शिक्षक खूप सपोर्टिव्ह आणि मेहनती आहेत.",
+          "मुलाच्या प्रगतीवर आम्ही खूप समाधानी आहोत.",
+          "पाठांतरापेक्षा मूळ संकल्पना समजून घेण्यावर भर आहे.",
+          "शिस्तबद्ध आणि प्रेमळ मार्गदर्शन मिळते.",
+          "या भागातील सर्वोत्तम कोचिंग क्लासेस आहेत.",
+          "शिकवण्याच्या पद्धतीमुळे आत्मविश्वास वाढतो.",
+          "अभ्यासक्रम वेळेत पूर्ण आणि चांगल्या नोट्स मिळतात.",
+          "फीच्या तुलनेत मार्गदर्शन खूप दर्जेदार आहे."
+        ],
+        m: [
+          "छोट्या बॅचेसमुळे प्रत्येकाला नीट लक्ष मिळते.",
+          "क्लास सुटल्यावरही शंकांचे निरसन केले जाते.",
+          "आठवड्याच्या टेस्टमुळे प्रगती सहज कळते.",
+          "पालकांना नियमितपणे अपडेट्स दिले जातात.",
+          "उदाहरणांमुळे कठीण विषय सोपे वाटतात.",
+          "क्लासरूम शांत आणि अभ्यासू वातावरण असलेली आहे.",
+          "परीक्षेपूर्वीची रिव्हिजन सेशन्स खूप उपयोगी ठरतात.",
+          "शिकवण्याचा वेग सर्व विद्यार्थ्यांना समजेल असा आहे.",
+          "टेस्टमधील चुका प्रत्येकास नीट समजावून सांगतात.",
+          "गुणांमध्ये आणि अभ्यासाच्या गोडीत छान वाढ झाली."
+        ],
+        c: [
+          "पालकांना नक्कीच शिफारस करतो.",
+          "शिक्षकांसाठी ५ स्टार.",
+          "चांगल्या निकालासाठी उत्तम क्लास."
+        ]
+      },
+      hi: {
+        o: [
+          "हर बच्चे पर व्यक्तिगत ध्यान देने वाली कोचिंग।",
+          "पढ़ाई के लिए बहुत अच्छा माहौल है।",
+          "शिक्षक बहुत सहयोगी और मेहनती हैं।",
+          "बच्चे की पढ़ाई में तरक्की से खुश हूं।",
+          "रटने के बजाय कॉन्सेप्ट समझाने पर जोर है।",
+          "अनुशासन और दोस्ताना माहौल दोनों हैं।",
+          "इस इलाके के सबसे अच्छे कोचिंग क्लास हैं।",
+          "आसान पढ़ाई से आत्मविश्वास बढ़ता है।",
+          "समय पर सिलेबस और अच्छे नोट्स मिलते हैं।",
+          "फीस के हिसाब से बहुत बढ़िया मार्गदर्शन है।"
+        ],
+        m: [
+          "छोटे बैच होने से सब पर सही ध्यान रहता है।",
+          "क्लास के बाद भी डाउट आराम से पूछ सकते हैं।",
+          "हफ्ते के टेस्ट से तैयारी का स्तर पता चलता है।",
+          "माता पिता को नियमित अपडेट्स दिए जाते हैं।",
+          "उदाहरणों से कठिन विषय आसान लगते हैं।",
+          "क्लासरूम शांत और पढ़ाई के लायक है।",
+          "एग्जाम से पहले रिवीजन बहुत काम आता है।",
+          "पढ़ाने की रफ्तार हर छात्र के लिए सही है।",
+          "पेपर में हुई गलतियां साफ बताई जाती हैं।",
+          "रिजल्ट और रुचि दोनों में अच्छा सुधार हुआ।"
+        ],
+        c: [
+          "पैरेंट्स को जरूर सलाह दूंगा।",
+          "टीचर्स के लिए 5 स्टार।",
+          "अच्छे रिजल्ट के लिए बढ़िया है।"
+        ]
+      }
+    },
+
+    default: {
+      en: {
+        o: [
+          "Wonderful experience here today.",
+          "Very happy with the service quality.",
+          "Clean setup and polite team.",
+          "Smooth and hassle-free visit.",
+          "Great value for money overall.",
+          "Friendly and trustworthy staff.",
+          "Prompt help and neat work.",
+          "Pleasant atmosphere every time.",
+          "Simple, honest, and reliable service.",
+          "Glad I visited this place."
+        ],
+        m: [
+          "Everything was handled calmly and on time.",
+          "Pricing is transparent with no hidden fees.",
+          "Staff listens patiently and answers clearly.",
+          "Quality matches expectations every single visit.",
+          "Digital payment and billing were very easy.",
+          "Attention to small details really stood out.",
+          "Friends recommended it and they were right.",
+          "Customer comfort is clearly respected here.",
+          "Easy to reach and well organized.",
+          "Communication was polite from start to finish."
+        ],
+        c: [
+          "Will visit again!",
+          "Five stars easily.",
+          "Recommended to family and friends."
+        ]
+      },
+      mr: {
+        o: [
+          "इथला अनुभव खूपच छान आला.",
+          "सेवेच्या दर्जावर पूर्ण समाधानी आहोत.",
+          "स्वच्छ जागा आणि नम्र टीम आहे.",
+          "अजिबात त्रास न होता काम पूर्ण झाले.",
+          "योग्य किमतीत चांगला दर्जा मिळाला.",
+          "स्टाफ खूप प्रेमळ आणि विश्वासार्ह आहे.",
+          "वेळेवर मदत आणि नीटनेटके काम झाले.",
+          "प्रत्येक भेटीत प्रसन्न वातावरण असते.",
+          "साधी, प्रामाणिक आणि भरवशाची सेवा आहे.",
+          "इथे भेट देऊन खूप आनंद झाला."
+        ],
+        m: [
+          "सर्व काम शांतपणे आणि वेळेत पूर्ण झाले.",
+          "दरांमध्ये पारदर्शकता आहे, एक्स्ट्रा चार्जेस नाहीत.",
+          "स्टाफ आपले म्हणणे शांतपणे ऐकून मदत करतो.",
+          "प्रत्येक वेळी दर्जा तितकाच उत्तम राहतो.",
+          "ऑनलाईन पेमेंट आणि बिलिंग खूप सोपे आहे.",
+          "लहानसहान गोष्टींवरही छान लक्ष दिले जाते.",
+          "मित्राच्या सल्ल्यानुसार आलो आणि अनुभव भारी आला.",
+          "ग्राहकांच्या सोयीला नेहमी प्राधान्य दिले जाते.",
+          "पत्ता शोधायला सोपा आणि जागा व्यवस्थित आहे.",
+          "सुरुवातीपासून शेवटपर्यंत आदराची वागणूक मिळाली."
+        ],
+        c: [
+          "पुन्हा नक्कीच येऊ!",
+          "नक्कीच ५ स्टार.",
+          "इतरांनाही नक्की सुचवू."
+        ]
+      },
+      hi: {
+        o: [
+          "यहां का अनुभव बहुत अच्छा रहा।",
+          "सर्विस की क्वालिटी से बहुत खुश हूं।",
+          "साफ जगह और विनम्र टीम है।",
+          "बिना किसी परेशानी के काम पूरा हुआ।",
+          "सही कीमत में अच्छा काम मिल गया।",
+          "स्टाफ बहुत मिलनसार और भरोसेमंद है।",
+          "समय पर मदद और साफ काम हुआ।",
+          "हर बार अच्छा माहौल मिलता है।",
+          "सीधी, ईमानदार और भरोसेमंद सेवा है।",
+          "यहां आकर बहुत अच्छा लगा।"
+        ],
+        m: [
+          "सारा काम शांति से और समय पर हो गया।",
+          "कीमतें साफ हैं, कोई छुपे चार्ज नहीं हैं।",
+          "स्टाफ ध्यान से सुनकर सही मदद करता है।",
+          "हर बार वैसी ही अच्छी क्वालिटी मिलती है।",
+          "ऑनलाइन पेमेंट और बिलिंग बहुत आसान है।",
+          "छोटी बातों पर भी अच्छा ध्यान दिया जाता है।",
+          "दोस्त के कहने पर आया था, अनुभव सही रहा।",
+          "ग्राहक की सुविधा का पूरा ख्याल रखा जाता है।",
+          "जगह ढूंढना आसान है और व्यवस्था अच्छी है।",
+          "शुरू से अंत तक सम्मानजनक व्यवहार मिला।"
+        ],
+        c: [
+          "दोबारा जरूर आऊंगा!",
+          "पूरे 5 स्टार।",
+          "दोस्तों को भी बताऊंगा।"
+        ]
+      }
+    }
+  };
+
+  // Extra natural, category-safe phrases (zero em-dashes) to reach 10,125 combinations per category
+  const EXTRA_OPENERS = {
     en: [
-      "Great service and smooth digital solutions! Highly recommended for growing any local business.",
-      "Super easy NFC and QR setup. Our customers really appreciate how quick the review process is.",
-      "Prompt support from Tap N Grow and excellent build quality on the counter standee.",
-      "Modern, practical, and affordable way to collect genuine customer feedback daily.",
-      "Our Google visibility noticeably improved within weeks of placing these cards at billing.",
-      "Clear guidance throughout setup. No technical headache at all for our staff.",
-      "Both QR scan and NFC tap respond instantly on Android and iPhone.",
-      "Clean layout that matches our counter aesthetics and looks very professional.",
-      "Updating client links later without reprinting the hardware is a huge plus.",
-      "Very responsive team whenever we needed small tweaks on our digital hub page.",
-      "One simple tap takes customers directly to our review and social links.",
-      "Durable finish that handles everyday shop cleaning and constant customer handling.",
-      "Smart way to turn happy walk-in visitors into online followers and reviewers.",
-      "Fast delivery, neat packaging, and zero confusion during onboarding.",
-      "Really saves time for our front desk team during busy evening hours.",
-      "Practical design with zero clutter, so customers immediately understand what to do.",
-      "Great value for small business owners wanting more word-of-mouth online.",
-      "Professional communication and reliable after-sales support every single time.",
-      "Easy way to share Instagram, WhatsApp, and Google links from one single card.",
-      "Totally satisfied with the quality and ease of use. Five stars to Tap N Grow!"
+      "Had a really good experience here.",
+      "Glad I chose this place today.",
+      "Really satisfied with the visit.",
+      "Very smooth experience overall.",
+      "Honestly impressed with how things went."
     ],
     mr: [
-      "टॅप एन ग्रोथमुळे आमच्या दुकानाला खूप फायदा झाला, ग्राहक आता स्वतःहून रिव्ह्यू देतात.",
-      "काऊंटरवर ठेवल्यावर हे कार्ड खूप आकर्षक दिसते आणि कोणाच्याही फोनवर लगेच उघडते.",
-      "डिजिटल मार्केटिंगबद्दल फार माहिती नसतानाही सरांनी सर्व काही सोप्या भाषेत करून दिले.",
-      "प्रिंटची क्लॅरिटी आणि अ‍ॅक्रेलिकची मजबुती दोन्ही एक नंबर आहेत.",
-      "रिव्ह्यू मागण्याचा संकोच आता राहिला नाही, ग्राहक एका टॅपवर सहज फीडबॅक देतात.",
-      "सेवेची गती आणि सपोर्ट पाहून खूप समाधान वाटले, वेळेवर काम पूर्ण झाले.",
-      "स्थानिक व्यवसायांसाठी कमी खर्चात खूप उपयोगी आणि टिकाऊ उपाय आहे.",
-      "एकदाच सेटअप करा आणि वर्षानुवर्षे वापरा. नव्या पिढीला साजेसा स्मार्ट पर्याय आहे.",
-      "आमच्या इन्स्टाग्राम फॉलोअर्सची संख्या आणि गुगल रेटिंग दोन्ही हळूहळू वाढत आहेत.",
-      "बिलाच्या काऊंटरवर हे स्टँड ठेवल्याने ग्राहकांचे लक्ष लगेच जाते.",
-      "कुठलीही मासिक फी नाही, हे या सिस्टीमचे सर्वात मोठे वैशिष्ट्य वाटले.",
-      "फोन टॅप करताना अजिबात वेळ लागत नाही, पेज ताबडतोब ओपन होते.",
-      "व्यवसायाला प्रोफेशनल लूक देण्यासाठी हे कार्ड खरोखरच खूप भारी आहे.",
-      "स्टाफलाही वापरायला अगदी सोपे पडते आणि ग्राहकांना ते नवे व वेगळे वाटते.",
-      "मित्रालाही हेच कार्ड घेण्याचा सल्ला दिला आहे, कारण अनुभव खरंच उत्तम आला.",
-      "लिंक बदलण्याची सोय असल्यामुळे भविष्यात नवीन कार्ड बनवण्याचा खर्च वाचतो.",
-      "पाणी किंवा धुळीने लवकर खराब न होणारी मजबूत क्वालिटी मिळाली.",
-      "व्हाट्सअ‍ॅप, फेसबुक आणि गुगल रिव्ह्यू एकाच जागी मिळाल्याने खूप सोयीचे झाले.",
-      "ऑर्डरपासून सेटअपपर्यंत प्रत्येक टप्प्यावर खूप प्रामाणिक मार्गदर्शन मिळाले.",
-      "लहान दुकानदारांनी आपल्या व्यवसायाची ओळख वाढवण्यासाठी नक्की वापरून पाहावे."
+      "इथला अनुभव मला खूप आवडला.",
+      "आज इथे येऊन खूप बरे वाटले.",
+      "एकंदरीत सेवेवर मी खूप खूश आहे.",
+      "संपूर्ण अनुभव अगदी सुरळीत होता.",
+      "खरंच खूप चांगली सेवा अनुभवायला मिळाली."
+    ],
+    hi: [
+      "यहां का अनुभव मुझे बहुत पसंद आया।",
+      "आज यहां आकर वाकई अच्छा लगा।",
+      "कुल मिलाकर सर्विस से काफी संतुष्ट हूं।",
+      "पूरा अनुभव बहुत आसान और अच्छा रहा।",
+      "सच में बहुत अच्छी सेवा देखने को मिली।"
     ]
-  },
+  };
 
-  hotel: {
+  const EXTRA_MIDDLES = {
     en: [
-      "Delicious food, warm hospitality, and a great ambiance for family dining.",
-      "Fresh ingredients, quick table service, and very reasonable menu prices.",
-      "Spotlessly clean dining area with polite staff who truly care about guests.",
-      "Generous portion sizes and rich, consistent flavors in every dish we ordered.",
-      "Ideal spot for a relaxed weekend dinner with friends or extended family.",
-      "Even during peak rush hours, our food arrived hot and on time.",
-      "Well-balanced spices and authentic preparation. Nothing felt overly oily.",
-      "Comfortable seating, calm lighting, and super smooth billing experience.",
-      "Great variety across starters, main course, and refreshing beverages.",
-      "Friendly manager who checked on our table personally to ensure everything was good.",
-      "Tried their chef specials on recommendation and loved every single bite.",
-      "Hygienic kitchen standards and neat table presentation stand out immediately.",
-      "Parking was easy and the overall vibe felt very welcoming from the entrance.",
-      "Our kids loved the food too, with plenty of mild and tasty options on the menu.",
-      "Always our first pick whenever relatives visit us in town.",
-      "Quality of rotis, gravies, and rice dishes was consistently fresh.",
-      "Honest pricing without hidden charges. Excellent value for money.",
-      "Pleasant background music and well-spaced tables made chatting easy.",
-      "Consistent taste visit after visit. Never disappoints!",
-      "One of the finest family restaurants around. Easily deserves five stars."
+      "The staff listens patiently and handles everything politely.",
+      "Pricing feels fair and clear right from the start.",
+      "Everything stays neat, clean, and well organized.",
+      "They respect your time and respond without delay.",
+      "Feels like a genuinely trustworthy local place."
     ],
     mr: [
-      "जेवणाची चव अप्रतिम होती, घरगुती स्पर्श जाणवला आणि मन तृप्त झाले.",
-      "भाज्या एकदम ताज्या वापरल्या होत्या आणि मसाल्यांचे प्रमाण अगदी योग्य होते.",
-      "लहान मुलांपासून मोठ्यांपर्यंत सगळ्यांना आवडतील असे चवदार पदार्थ इथे मिळतात.",
-      "हॉटेलमध्ये आल्यावर वेगळीच प्रसन्नता जाणवते, वातावरण खूप छान आणि शांत आहे.",
-      "वेटर खूप आदराने बोलतात आणि ऑर्डरमध्ये अजिबात गोंधळ करत नाहीत.",
-      "रविवारी गर्दी असूनही जास्त वेळ थांबावे लागले नाही, सर्व्हिस खूप जलद होती.",
-      "गरमागरम भाकरी, झणझणीत भाजी आणि शेवटी गोड पदार्थ. खूपच मस्त बेत झाला.",
-      "स्वच्छता पाहूनच जेवायचा आनंद द्विगुणित होतो, वॉशरूम आणि टेबल अगदी नीटनेटके आहेत.",
-      "वाढदिवस किंवा छोट्या कौटुंबिक कार्यक्रमासाठी ही जागा एकदम परफेक्ट आहे.",
-      "दराच्या तुलनेत जेवणाची क्वांटिटी आणि दर्जा दोन्ही खूप चांगले आहेत.",
-      "इथले स्टार्टर्स आणि सूप एकदा नक्की ट्राय करून पहा, चव जिभेवर रेंगाळते.",
-      "बाहेरचे जेवण खाल्ले तरी अजिबात जडपणा वाटला नाही, क्वालिटी खरंच उत्तम आहे.",
-      "पार्सल सर्व्हिसही तितकीच चांगली आहे, पॅकिंग व्यवस्थित आणि स्वच्छ असते.",
-      "मित्रांसोबत गप्पा मारत निवांत जेवण करण्यासाठी उत्तम ठिकाण.",
-      "पाणी, ताट आणि चमचे यांची स्वच्छता विशेष कौतुकास्पद आहे.",
-      "आमच्या शहरात असे विश्वासार्ह फॅमिली हॉटेल असणे ही खूप चांगली गोष्ट आहे.",
-      "पुन्हा कधी या रस्त्याने गेलो तर जेवायला नक्कीच इथेच थांबू.",
-      "मालकांचा स्वभाव खूप मनमिळावू आहे, ग्राहकांचे मत आवर्जून विचारतात.",
-      "बिलिंग पारदर्शक आहे आणि ऑनलाईन पेमेंटची सोपी सोय उपलब्ध आहे.",
-      "खऱ्या अर्थाने पोट आणि मन दोन्ही भरणारे हॉटेल. नक्कीच ५ स्टार!"
+      "इथला स्टाफ शांतपणे ऐकून घेतो आणि आदराने वागतो.",
+      "सुरुवातीपासूनच दर योग्य आणि स्पष्ट वाटतात.",
+      "सर्व जागा स्वच्छ आणि अगदी नीटनेटकी ठेवली जाते.",
+      "ग्राहकाच्या वेळेचा आदर करतात आणि लगेच प्रतिसाद देतात.",
+      "हे खरोखरच विश्वासार्ह लोकल ठिकाण वाटले."
+    ],
+    hi: [
+      "स्टाफ ध्यान से सुनता है और अच्छे से बात करता है।",
+      "शुरुआत से ही दाम सही और साफ लगते हैं।",
+      "सारी जगह साफ सुथरी और अच्छे से व्यवस्थित रहती है।",
+      "ग्राहक के समय की कद्र करते हैं और तुरंत जवाब देते हैं।",
+      "यह वाकई भरोसेमंद लोकल जगह लगी।"
     ]
-  },
+  };
 
-  hotel_stay: {
+  const EXTRA_CLOSERS = {
     en: [
-      "Clean, airy rooms with spotless linen and very courteous housekeeping staff.",
-      "Smooth check-in process and prime location close to main transit spots.",
-      "Peaceful atmosphere for resting well after a long road trip.",
-      "Bathrooms were freshly sanitized with steady hot water and clean towels.",
-      "Complimentary breakfast was tasty, warm, and served right on time.",
-      "Reliable Wi-Fi and quiet rooms made it easy to finish work calls.",
-      "Secure on-site parking and helpful staff at the front desk around the clock.",
-      "Interiors look modern and well-maintained, exactly matching online photos.",
-      "AC, TV, and lighting worked flawlessly without any technical hiccups.",
-      "Felt completely safe and comfortable staying here with family.",
-      "Prompt room service whenever we requested extra pillows or drinking water.",
-      "Great budget-friendly stay without compromising on basic hygiene.",
-      "Easy access to nearby restaurants, shops, and medical stores.",
-      "Spacious cupboard and luggage area made unpacking convenient.",
-      "Warm hospitality from check-in right up to quick check-out.",
-      "Very quiet corridor at night with zero disturbance from outside traffic.",
-      "Fresh air, good daylight, and neat curtains gave the room a cozy vibe.",
-      "Transparent tariff with no surprise add-on fees at checkout.",
-      "Staff even arranged a local cab quickly on short notice.",
-      "Will gladly book this property again on our next trip here."
+      "Glad to share my feedback here.",
+      "Would happily come back again.",
+      "Definitely worth checking out.",
+      "Solid five stars from my side.",
+      "Keep up the great work.",
+      "Recommended to friends and family.",
+      "Happy to be a regular here.",
+      "Really appreciate the honest service.",
+      "One of the better places around.",
+      "Totally satisfied with the experience.",
+      "Thanks to the whole team.",
+      "Always a pleasant experience."
     ],
     mr: [
-      "प्रवासानंतरचा सर्व थकवा इथे राहिल्यावर निघून गेला, रूम खूप आरामदायक होत्या.",
-      "सकाळी खिडकीतून येणारा उजेड आणि शांत परिसर खूप आवडला.",
-      "कुटुंबासोबत सुरक्षित राहण्यासाठी यापेक्षा चांगले बजेट लॉज मिळणार नाही.",
-      "चादरी आणि उशा एकदम स्वच्छ व ताज्या होत्या, कुबट वास अजिबात नव्हता.",
-      "रिसेप्शनवरील कर्मचाऱ्यांचे बोलणे खूप नम्र होते आणि त्यांनी तातडीने रूम दिली.",
-      "रात्री उशिरा पोहोचूनही चेक-इनला कोणताही त्रास झाला नाही.",
-      "गाडी पार्किंगची पुरेशी जागा असल्यामुळे अजिबात काळजी वाटली नाही.",
-      "बाथरूममधील नळ आणि गिझर व्यवस्थित चालू होते, स्वच्छतेत कोणतीही कमतरता नाही.",
-      "नाश्त्याला गरमागरम पोहे आणि चहा मिळाला, चव खूप छान होती.",
-      "जवळपास फिरण्याच्या ठिकाणांची आणि रस्त्यांची माहिती स्टाफने छान दिली.",
-      "लहान मुलांसोबत आलो होतो, त्यामुळे शांत आणि स्वच्छ रूम खूप उपयुक्त ठरली.",
-      "खोलीत डास किंवा दुर्गंधी अजिबात नव्हती, मेंटेनन्स चांगला ठेवला आहे.",
-      "रात्रीच्या वेळी कोणताही गोंगाट नसल्यामुळे झोप खूप छान लागली.",
-      "ज्या किमतीत या सुविधा मिळतात, त्यामानाने अनुभव खूपच चांगला होता.",
-      "कामाच्या निमित्ताने येणाऱ्या लोकांसाठीही वाय-फाय आणि बैठक व्यवस्था सोयीची आहे.",
-      "कोणतीही वस्तू मागवल्यास रूम सर्व्हिस १० मिनिटांत हजर होते.",
-      "हॉटेलचे लोकेशन शोधायला अगदी सोपे आहे आणि मुख्य रस्त्याला लागून आहे.",
-      "चेक-आउट करताना बिलात कोणतीही लपवाछपवी नाही, सर्व काही स्पष्ट आहे.",
-      "एकंदरीत राहण्याचा अनुभव घरच्यासारखा आणि समाधानकारक होता.",
-      "पुढच्या ट्रिपला मित्रांनाही इथेच राहण्याचा सल्ला नक्की देईन."
-    ]
-  },
-
-  doctor: {
-    en: [
-      "Experienced, patient doctor who listens carefully before suggesting treatment.",
-      "Minimal waiting time and smooth appointment handling by the clinic desk.",
-      "Clean, well-ventilated consultation room with a reassuring environment.",
-      "Explains diagnosis and medicine schedules in very simple, clear terms.",
-      "No unnecessary lab tests or heavy prescriptions. Genuinely ethical practice.",
-      "Accurate assessment helped me recover much faster than expected.",
-      "Very approachable and calm, even when answering multiple follow-up questions.",
-      "Supportive nursing staff who treat elderly patients with real kindness.",
-      "Convenient evening consultation hours for working professionals.",
-      "Proper written prescription makes it easy to follow instructions at home.",
-      "We always trust this clinic first for seasonal illnesses and routine checkups.",
-      "Clean waiting chairs, drinking water, and organized queue management.",
-      "Very fair consultation fees compared to large corporate hospitals.",
-      "Follow-up visit was equally thorough and attentive.",
-      "Respectful, empathetic attitude that immediately lowers patient anxiety.",
-      "Punctual doctor who respects patients' scheduled appointment slots.",
-      "Clear guidance on diet and rest alongside medication.",
-      "Spotless hygiene standards maintained throughout the clinic.",
-      "Fast pharmacy access right nearby saves extra running around.",
-      "Highly trustworthy physician. Grateful for the genuine care provided."
+      "माझा अनुभव इथे शेअर करताना आनंद झाला.",
+      "पुन्हा नक्कीच इथे यायला आवडेल.",
+      "एकदा नक्की भेट देऊन पहा.",
+      "माझ्याकडून नक्कीच ५ स्टार.",
+      "असेच चांगले काम सुरू ठेवा.",
+      "मित्रांना आणि कुटुंबाला नक्की सुचवेन.",
+      "पुन्हा नक्कीच सेवा घेईन.",
+      "प्रामाणिक सेवेबद्दल मनापासून धन्यवाद.",
+      "या भागातील चांगल्या ठिकाणांपैकी एक आहे.",
+      "एकूण अनुभवावर पूर्णपणे खूश आहे.",
+      "संपूर्ण टीमचे मनापासून आभार.",
+      "इथे आल्यावर नेहमी छान वाटते."
     ],
-    mr: [
-      "डॉक्टरांच्या चेहऱ्यावरील शांत हास्यामुळेच अर्धा आजार बरा झाल्यासारखे वाटते.",
-      "रुग्णाचे पूर्ण बोलणे शांतपणे ऐकून घेतात, तपासणीत अजिबात घाई करत नाहीत.",
-      "इतर ठिकाणांपेक्षा कमी औषधांत आणि योग्य सल्ल्याने मला लवकर बरे वाटले.",
-      "विनाकारण महागड्या टेस्ट करायला सांगत नाहीत, हे त्यांचे सर्वात मोठे गुणवैशिष्ट्य आहे.",
-      "लहान मुलांची तपासणीही खूप प्रेमाने करतात, त्यामुळे मुले अजिबात रडत नाहीत.",
-      "क्लिनिकमध्ये खूप स्वच्छता असते आणि बसण्याची व्यवस्थाही आरामदायक आहे.",
-      "रिसेप्शनवरील ताई खूप नम्र आहेत आणि नंबर कधी येईल ते स्पष्ट सांगतात.",
-      "गोळ्या कधी व कशा घ्यायच्या हे मोठ्या अक्षरात लिहून समजावून देतात.",
-      "आमच्या घरातील तीन पिढ्यांचा या डॉक्टरांवर पूर्ण विश्वास आहे.",
-      "तातडीच्या वेळी फोन केला तरी ते योग्य मार्गदर्शन करतात.",
-      "वृद्ध आई-वडिलांना तपासण्यासाठी इथे येणे खूप सोपे आणि सुरक्षित वाटते.",
-      "तपासणीची फी सर्वसामान्यांना परवडेल अशीच योग्य ठेवली आहे.",
-      "आजाराचे मूळ कारण समजावून सांगतात, त्यामुळे पुढे काय काळजी घ्यायची ते कळते.",
-      "औषधांच्या साईड इफेक्ट्सबद्दल विचारल्यास खूप सविस्तर माहिती देतात.",
-      "संध्याकाळची वेळ नोकरी करणाऱ्या लोकांसाठी खूप सोयीची पडते.",
-      "दवाखान्यात गर्दी असूनही व्यवस्थित शिस्त असल्यामुळे गोंधळ होत नाही.",
-      "तब्येत सुधारल्यानंतर फॉलो-अपला गेलो तेव्हाही त्यांनी तितक्याच आपुलकीने विचारपूस केली.",
-      "इथे उपचारांपेक्षा जास्त पैशांना महत्त्व दिले जात नाही, खरोखरच सेवाभाव आहे.",
-      "योग्य निदान केल्यामुळे आमचा वेळ आणि पैसा दोन्ही वाचले.",
-      "मनापासून आभार. अशा विश्वासार्ह डॉक्टरांची समाजाला खूप गरज आहे."
+    hi: [
+      "अपना अनुभव यहां साझा करके अच्छा लगा।",
+      "दोबारा यहां आना जरूर पसंद करूंगा।",
+      "एक बार जरूर ट्राई करके देखें।",
+      "मेरी तरफ से पूरे 5 स्टार।",
+      "ऐसे ही अच्छा काम जारी रखें।",
+      "दोस्तों और परिवार को जरूर बताऊंगा।",
+      "आगे भी यहीं आना चाहूंगा।",
+      "ईमानदार सर्विस के लिए धन्यवाद।",
+      "इस इलाके की अच्छी जगहों में से एक है।",
+      "कुल मिलाकर अनुभव से बहुत खुश हूं।",
+      "पूरी टीम का दिल से शुक्रिया।",
+      "यहां आकर हमेशा अच्छा लगता है।"
     ]
-  },
+  };
 
-  dental: {
-    en: [
-      "Truly painless root canal experience. The dentist is remarkably gentle.",
-      "Spotless sterilization practices and modern dental equipment throughout.",
-      "Every step of the procedure was explained beforehand, which eased my nerves.",
-      "On-time appointments with zero frustrating waiting room delays.",
-      "Honest treatment advice focused on saving natural teeth wherever possible.",
-      "Crystal-clear breakdown of treatment costs before starting any work.",
-      "Comfortable dental chair and calm vibe make visits surprisingly easy.",
-      "My dental cleaning and polishing left my teeth feeling noticeably fresh.",
-      "Friendly assistants who check on your comfort throughout the sitting.",
-      "Digital X-rays made diagnosing the hidden cavity quick and accurate.",
-      "Great care for children with a patient, playful, and reassuring approach.",
-      "Received detailed aftercare tips that made post-treatment recovery smooth.",
-      "Follow-up alignment check was quick and completely hassle-free.",
-      "Crown fitting looks completely natural and matches my tooth shade well.",
-      "Reasonable fees with flexible scheduling across multiple sittings.",
-      "Hygienic waiting area with neat, contemporary interiors.",
-      "Relieved my severe toothache on the very first emergency visit.",
-      "No hard-selling of cosmetic add-ons unless actually requested.",
-      "Precision workmanship and genuine follow-through after the procedure.",
-      "Easily my most trusted dental clinic in the area. Five stars!"
-    ],
-    mr: [
-      "दातांच्या उपचाराची मला खूप भीती वाटायची, पण इथे अजिबात त्रास न होता उपचार झाले.",
-      "डॉक्टरांचा हात खूप हलका आहे, इंजेक्शन दिल्याचेही नीट समजले नाही.",
-      "क्लिनिकमधील आधुनिक मशिन्स आणि कमालीची स्वच्छता पाहून खूप विश्वास बसला.",
-      "उपचाराआधी नेमका काय खर्च येईल याची स्पष्ट कल्पना दिली जाते.",
-      "दात काढण्यापेक्षा तो वाचवण्यासाठी डॉक्टर जास्तीत जास्त प्रयत्न करतात.",
-      "रूट कॅनॉल नंतर बसवलेली कॅप अगदी नैसर्गिक दातासारखी दिसते.",
-      "मुलांच्या दातांची काळजी कशी घ्यावी याचे खूप छान मार्गदर्शन मिळाले.",
-      "प्रत्येक वेळी नवीन आणि निर्जंतुक केलेली साधनेच वापरली जातात.",
-      "अचानक दात दुखू लागल्याने गेलो होतो, त्यांनी लगेच तपासून आराम दिला.",
-      "अपॉइंटमेंटच्या वेळेला बरोबर आत घेतल्यामुळे माझा कामाचा वेळ वाचला.",
-      "दात स्वच्छ करून घेतल्यावर खूप फ्रेश वाटले आणि काहीही त्रास झाला नाही.",
-      "सपोर्टिंग स्टाफ खूप नम्र आहे आणि प्रत्येक टप्प्यावर काळजी घेतो.",
-      "एक्स-रे इथेच काढला जात असल्यामुळे बाहेर फिरावे लागले नाही.",
-      "तोंडाची स्वच्छता आणि ब्रश करण्याची योग्य पद्धत त्यांनी प्रात्यक्षिकासह दाखवली.",
-      "दाढ काढल्यानंतरही त्यांनी दुसऱ्या दिवशी तब्येतीची विचारपूस केली.",
-      "इतर क्लिनिकच्या तुलनेत दर खूप वाजवी आणि सेवा उच्च दर्जाची आहे.",
-      "शांत वातावरण असल्यामुळे डेंटल चेअरवर बसताना ताण येत नाही.",
-      "उपचारानंतर कोणते पदार्थ टाळावेत हे त्यांनी व्यवस्थित समजावून सांगितले.",
-      "माझ्या संपूर्ण कुटुंबाचे दातांचे उपचार आता आम्ही इथेच करतो.",
-      "उत्तम डॉक्टर आणि उत्तम सेवा. नक्कीच भेट देण्यासारखे क्लिनिक आहे."
-    ]
-  },
-
-  gym: {
-    en: [
-      "Clean, spacious gym floor with well-maintained strength and cardio machines.",
-      "Knowledgeable trainers who actively correct posture and prevent injuries.",
-      "Great energy and motivating playlist keep every workout session focused.",
-      "Weights are neatly racked and benches stay clean even during peak hours.",
-      "Beginner-friendly crowd. Comfortable atmosphere for newcomers and regulars alike.",
-      "Good mix of free weights, squat racks, cables, and treadmills.",
-      "Well-ventilated space with effective cooling throughout the morning and evening.",
-      "Affordable membership packages with clear, straightforward renewal terms.",
-      "Early opening hours make it easy to finish training before office.",
-      "Personal training plans are customized sensibly to match actual fitness goals.",
-      "Safe, respectful workout environment appreciated by both men and women.",
-      "Regular equipment servicing keeps cables and treadmills running smoothly.",
-      "Clean changing rooms and reliable drinking water facility available.",
-      "Helpful guidance on warm-ups, stretching, and realistic nutrition habits.",
-      "Noticed steady improvement in stamina and strength over the past few months.",
-      "Friendly front desk team handles freeze requests and renewals smoothly.",
-      "No overcrowding if you plan your slot, with ample benches to train without waiting.",
-      "Clean rubber flooring and well-sanitized mats for floor exercises.",
-      "Consistent discipline and positive community energy keep me showing up daily.",
-      "Best fitness setup in the neighborhood. Totally worth joining!"
-    ],
-    mr: [
-      "सकाळी जिममध्ये पाय ठेवताच एक वेगळीच ऊर्जा आणि उत्साह जाणवतो.",
-      "मशिन्सची अवस्था अगदी नवीनसारखी आहे आणि सर्व डंबेल्स जागच्या जागी असतात.",
-      "ट्रेनर फक्त उभे राहत नाहीत, तर प्रत्येक सेटमध्ये फॉर्म बरोबर आहे का ते पाहतात.",
-      "नवीन मुलांसाठी व्यायाम सुरू करायला हे खूप चांगले आणि सुरक्षित ठिकाण आहे.",
-      "महिलांसाठीही इथे खूप आदराचे आणि निवांत वातावरण आहे.",
-      "हवेशीर जागा असल्यामुळे गर्दीच्या वेळेतही गुदमरल्यासारखे होत नाही.",
-      "फक्त वजन कमी करणेच नाही, तर स्टॅमिना आणि आहाराबद्दलही योग्य माहिती देतात.",
-      "फीच्या तुलनेत इथल्या सुविधा आणि स्वच्छता खूपच दर्जेदार आहे.",
-      "ऑफिसच्या आधी वर्कआउट करायचे असल्याने पहाटे लवकर जिम उघडते ही मोठी सोय आहे.",
-      "वॉशरूम, लॉकर आणि पिण्याच्या पाण्याची व्यवस्था अगदी स्वच्छ ठेवली जाते.",
-      "गेल्या चार महिन्यांत माझ्या तब्येतीत आणि फिटनेसमध्ये खूप सकारात्मक बदल दिसला.",
-      "मेंबरशिप संपल्यानंतर रिन्यू करताना कोणताही त्रास किंवा जबरदस्ती होत नाही.",
-      "कार्डिओ सेक्शनमध्ये ट्रेडमिल आणि सायकल पुरेशा संख्येने उपलब्ध आहेत.",
-      "वर्कआउट म्युझिक छान असल्यामुळे व्यायाम करताना थकवा जाणवत नाही.",
-      "जिममध्ये येणारे सर्व सदस्य एकमेकांशी मिळून मिसळून राहतात.",
-      "बॅक पेन किंवा सांध्यांचा त्रास असल्यास कोणता व्यायाम टाळावा हे नीट सांगतात.",
-      "मॅट्स आणि बेंचेसची नियमित साफसफाई केली जाते.",
-      "वजन वाढवायचे असो वा कमी करायचे, इथे अचूक प्लॅन करून मिळतो.",
-      "व्यायामात सातत्य ठेवण्यासाठी अशी सकारात्मक जागा मिळणे खूप गरजेचे असते.",
-      "फिटनेसची सुरुवात करणाऱ्यांसाठी नक्कीच सर्वोत्तम जिम!"
-    ]
-  },
-
-  salon: {
-    en: [
-      "Skilled stylists who listen carefully and suggest looks that truly suit you.",
-      "Sanitized combs, fresh towels, and hygienic stations at every single chair.",
-      "Consistent haircut precision and crisp beard grooming on every visit.",
-      "Branded products used honestly without any surprise add-on charges.",
-      "Minimal waiting time when booking an appointment in advance.",
-      "Relaxing ambiance with clean mirrors, neat lighting, and soft music.",
-      "Great head massage and refreshing hair wash. Total stress reliever.",
-      "Very patient and gentle team, even when handling kids' haircuts.",
-      "Honest recommendations on haircare instead of pushing unnecessary packages.",
-      "Fair pricing that delivers genuine boutique-level finishing.",
-      "Left feeling confident and refreshed right before a family function.",
-      "Neat detailing on eyebrows, threading, and skincare cleanups.",
-      "Time-conscious staff who never make the appointment feel rushed.",
-      "Well-trained team updated with current fade, layer, and styling trends.",
-      "Spotless floor and neatly arranged tools give a very professional impression.",
-      "Warm, welcoming hospitality with zero awkward sales pressure.",
-      "Hair spa left my hair noticeably softer and much easier to manage.",
-      "Easy digital payment and clean receipt at the end of every visit.",
-      "Reliable quality regardless of which stylist attends to you.",
-      "Hands down my go-to grooming destination in the neighborhood."
-    ],
-    mr: [
-      "चेहऱ्याच्या ठेवणीला कोणती हेअरस्टाइल सूट होईल याचा सल्ला खूप छान देतात.",
-      "प्रत्येक ग्राहकासाठी स्वच्छ टॉवेल आणि सॅनिटाइज केलेले साहित्य वापरतात.",
-      "हेअरकट आणि दाढीची फिनिशिंग प्रत्येक वेळी मनासारखीच होते.",
-      "मुलांचे केस कापताना खूप संयमाने आणि प्रेमाने काम करतात.",
-      "डोकेदुखी आणि थकवा घालवणारा मस्त हेड मसाज मिळतो.",
-      "कोणतीही महागडी ट्रीटमेंट किंवा पॅकेज घेण्यासाठी मागे लागत नाहीत.",
-      "सण किंवा लग्नसमारंभाच्या आधी इथे तयार होण्याचा अनुभव खूप छान आला.",
-      "ब्रँडेड क्रीम्स आणि शाम्पू वापरले जातात, त्यामुळे केसांचे नुकसान होत नाही.",
-      "अपॉइंटमेंट घेऊन गेल्यामुळे रांगेत थांबण्याचा वेळ अजिबात गेला नाही.",
-      "फेशियल आणि क्लीनअप नंतर चेहऱ्यावर छान नैसर्गिक चमक आली.",
-      "सलूनची स्वच्छता, एसी आणि सुगंधी वातावरण मन प्रसन्न करते.",
-      "स्टाफचे वागणे खूप मर्यादशील आणि आपुलकीचे आहे.",
-      "कामात अजिबात घाई नाही, प्रत्येक केस नीटनेटका करून देतात.",
-      "योग्य किमतीत इतकी प्रोफेशनल सेवा मिळते याचा खूप आनंद वाटला.",
-      "हेअर स्पा केल्यापासून केस खूप मऊ आणि चमकदार झाले आहेत.",
-      "लेटेस्ट फॅशन आणि ट्रेंडनुसार हेअर कलर व स्टाइलिंग उत्तम करतात.",
-      "आमच्या घरातील सगळेच जण गेली दोन वर्षे इथेच येतो.",
-      "वेळेचे अचूक पालन आणि कामातील बारकावे विशेष आवडले.",
-      "आरसे, खुर्च्या आणि संपूर्ण जागा कायम लख्ख असते.",
-      "एकदा भेट दिल्यावर तुम्ही दुसऱ्या सलूनमध्ये जाणार नाही, नक्कीच ५ स्टार!"
-    ]
-  },
-
-  retail: {
-    en: [
-      "Well-stocked store with fresh inventory and dependable product quality.",
-      "Honest, clearly marked prices with zero hidden markups.",
-      "Polite staff who help find the right item without hovering or pressuring.",
-      "Neat aisle layout makes browsing quick even when in a hurry.",
-      "Genuine brands and durable items that hold up well over time.",
-      "Fast billing counter with smooth UPI and card payment options.",
-      "Fair, hassle-free exchange policy whenever sizes need swapping.",
-      "Great variety under one roof saves visiting multiple smaller shops.",
-      "Clean, brightly lit interiors make shopping comfortable for families.",
-      "Staff patiently compares options and helps stay within budget.",
-      "Always discover fresh, practical new arrivals on every visit.",
-      "Consistent quality control. Never had to return a defective item.",
-      "Respectful, helpful attitude toward senior citizens shopping alone.",
-      "Good festive offers with real discounts instead of inflated tags.",
-      "Easy parking access right outside the store entrance.",
-      "Items are packed neatly and securely for easy carrying.",
-      "Trustworthy local shop run with genuine pride and customer care.",
-      "Clear warranty and care details explained right at checkout.",
-      "Quick response over phone when checking stock availability.",
-      "Reliable everyday shopping destination. Highly recommended!"
-    ],
-    mr: [
-      "इथे आल्यावर रिकाम्या हाताने कधीच परतावे लागत नाही, हवी ती वस्तू मिळतेच.",
-      "माल एकदम ताजा आणि चांगल्या दर्जाचा असतो, टिकाऊपणाची खात्री वाटते.",
-      "प्रत्येक वस्तूवर किंमत स्पष्ट लिहिलेली असते, त्यामुळे फसवणुकीची भीती नाही.",
-      "स्टाफ अजिबात चिडचिड न करता वेगवेगळे पर्याय आवडीने दाखवतो.",
-      "साधी वस्तू घ्यायची असो वा मोठी खरेदी, प्रत्येक ग्राहकाशी आदराने बोलतात.",
-      "एक्स्चेंज करायचे असल्यास कोणतीही अडवणूक न करता लगेच बदलून देतात.",
-      "दुकानात स्वच्छता आणि उजेड छान असल्यामुळे निवांत खरेदी करता येते.",
-      "सणासुदीला मिळणाऱ्या ऑफर्स खरोखरच फायदेशीर असतात.",
-      "बिलिंग काऊंटरवर जास्त गर्दी होत नाही, काम पटापट उरकते.",
-      "संपूर्ण कुटुंबाची खरेदी एकाच दुकानात आरामात पूर्ण होते.",
-      "अस्सल ब्रँड्स आणि स्थानिक गरजेनुसार योग्य व्हरायटी इथे ठेवली जाते.",
-      "फोनवरून वस्तू उपलब्ध आहे का ते विचारले तरी लगेच खरे उत्तर देतात.",
-      "दुकानाबाहेर गाडी लावायची सोय असल्यामुळे शॉपिंग सोपे होते.",
-      "खरेदी केलेले साहित्य व्यवस्थित पॅक करून देतात.",
-      "गेल्या अनेक वर्षांपासून आम्ही इथूनच माल घेत आहोत, दर्जा कधीच घसरला नाही.",
-      "ज्येष्ठ नागरिकांसाठी खुर्ची देणे किंवा मदत करणे हे त्यांचे संस्कार खूप आवडले.",
-      "ऑनलाईनपेक्षा इथे वस्तू स्वतः पाहून व तपासून घेणे जास्त विश्वासार्ह वाटते.",
-      "बजेटमध्ये चांगली वस्तू हवी असल्यास दुकानदार स्वतः योग्य सल्ला देतात.",
-      "स्थानिक व्यावसायिकांमध्ये इतकी प्रामाणिक सेवा मिळणे कौतुकास्पद आहे.",
-      "विश्वासार्ह खरेदीसाठी नक्कीच या दुकानाला भेट द्या!"
-    ]
-  },
-
-  pharmacy: {
-    en: [
-      "Well-stocked pharmacy with authentic medicines and clear expiry checks.",
-      "Knowledgeable pharmacist explains timings and dosage instructions clearly.",
-      "Fast counter service. Rarely have to wait more than a couple of minutes.",
-      "Out-of-stock prescriptions are arranged promptly by the next day.",
-      "Proper printed GST bills provided for every purchase without asking.",
-      "Genuine baby care, skincare, and first-aid essentials neatly organized.",
-      "Very dependable for urgent late-evening medicine requirements.",
-      "Double-checks handwritten prescriptions carefully to avoid mix-ups.",
-      "Fair, transparent discounts on recurring monthly prescriptions.",
-      "Clean, air-conditioned store keeps temperature-sensitive items safe.",
-      "Polite, empathetic staff who treat unwell visitors with real patience.",
-      "Smooth UPI payment and quick WhatsApp inquiry for stock checks.",
-      "Honest guidance on basic OTC items like ORS, bandages, or lozenges.",
-      "Reliable cold-chain storage for vaccines and insulin products.",
-      "Consistent availability of chronic care and senior citizen essentials.",
-      "Neat labeling on strips makes identifying morning and night doses easy.",
-      "Always opens on schedule with courteous, organized staff.",
-      "Trustworthy neighborhood medical store our whole family relies on.",
-      "Zero pushiness for unrequested supplements. Strictly sticks to prescriptions.",
-      "Prompt, honest, and genuinely caring service. Five stars!"
-    ],
-    mr: [
-      "गरजेचे कोणतेही औषध इथे सहज मिळते आणि एक्सपायरी डेट नेहमी तपासून देतात.",
-      "एखादे औषध शिल्लक नसेल तर ते दुसऱ्या दिवशीपर्यंत नक्की मागवून देतात.",
-      "गोळी जेवणाआधी घ्यायची की नंतर हे फार्मासिस्ट अगदी नीट समजावून सांगतात.",
-      "डॉक्टरांचे अक्षर वाचताना कोणतीही चूक होऊ नये म्हणून दोनदा तपासणी करतात.",
-      "रात्री उशिराही औषधांची गरज पडल्यास इथून नेहमी मदत मिळते.",
-      "लहान मुलांचे डायपर्स, बेबी केअर आणि इतर आवश्यक वस्तू एकाच ठिकाणी मिळतात.",
-      "दर महिन्याच्या नियमित गोळ्यांवर चांगली सूट आणि पक्के बिल मिळते.",
-      "व्हाट्सअ‍ॅपवर प्रिस्क्रिप्शन पाठवून ठेवले की औषधे तयार करून ठेवतात, वेळ वाचतो.",
-      "इथे फक्त ओरिजिनल आणि प्रमाणित कंपन्यांचीच औषधे ठेवली जातात.",
-      "दुकान स्वच्छ आणि थंड असल्यामुळे औषधांची गुणवत्ता नीट टिकून राहते.",
-      "आजारी माणूस किंवा ज्येष्ठ नागरिक आल्यास त्यांना प्राधान्याने औषध देतात.",
-      "गर्दीच्या वेळेतही स्टाफ शांतपणे आणि तत्परतेने सर्व्हिस देतो.",
-      "इमर्जन्सीसाठी आवश्यक प्रथमोपचार साहित्य नेहमी उपलब्ध असते.",
-      "कधीही न मागितलेले अतिरिक्त टॉनिक किंवा गोळ्या घेण्याचा आग्रह करत नाहीत.",
-      "पेपर पाकीटावर औषधाची वेळ लिहून देतात, ज्यामुळे घरच्यांना खूप सोपे पडते.",
-      "डिजिटल पेमेंटमुळे सुट्ट्या पैशांचा प्रश्नच येत नाही.",
-      "आमच्या संपूर्ण घराचा विश्वास असलेले हे एकमेव मेडिकल स्टोअर आहे.",
-      "साधी सर्दी-खोकल्याची काळजी कशी घ्यावी याबद्दलही चांगले मार्गदर्शन करतात.",
-      "काम अत्यंत वेळेवर, प्रामाणिक आणि काळजीपूर्वक केले जाते.",
-      "उत्तम मेडिकल सेवेसाठी नक्कीच ५ स्टार!"
-    ]
-  },
-
-  electronics: {
-    en: [
-      "Authentic products with proper GST invoice and full manufacturer warranty.",
-      "Honest comparison of models helped me stay inside my actual budget.",
-      "Competitive pricing that matched or beat online sale prices with instant pickup.",
-      "Knowledgeable staff explained real-world pros and cons clearly.",
-      "Live demo counter lets you test screens, audio, and build quality first.",
-      "Smooth installation coordination and reliable after-sales guidance.",
-      "Zero pressure to buy unnecessary extended plans or overpriced extras.",
-      "Quick product inspection right at the counter before sealing the box.",
-      "Great stock of accessories, cables, chargers, and everyday appliances.",
-      "Friendly staff patiently answered every technical question we asked.",
-      "Clean, organized showroom with clearly labeled pricing cards.",
-      "Helpful warranty claim assistance even months after the purchase.",
-      "Fast billing and neat, secure packaging for fragile electronics.",
-      "Transparent EMI and festive cashback terms explained upfront.",
-      "We have bought multiple home gadgets here and all run flawlessly.",
-      "Trustworthy local alternative to waiting days for online deliveries.",
-      "Clear return and replacement policy in case of any factory defect.",
-      "Honest advice on energy ratings and long-term maintenance costs.",
-      "Prompt, respectful delivery team who handled items carefully.",
-      "Easily the most dependable electronics showroom in the locality."
-    ],
-    mr: [
-      "ऑनलाईनपेक्षा चांगली ऑफर इथेच मिळाली आणि वस्तू हाताशी तपासून घेता आली.",
-      "कोणत्या ब्रँडचा टिकाऊपणा चांगला आहे हे दुकानदारांनी अगदी प्रामाणिकपणे सांगितले.",
-      "बिल, वॉरंटी कार्ड आणि बॉक्समधील सर्व साहित्य समोर चेक करून दिले.",
-      "घरासाठी घेतलेला टीव्ही आणि मिक्सर दोन्ही एकदम उत्तम चालत आहेत.",
-      "बजेट कमी असतानाही त्यांनी योग्य आणि टिकाऊ मॉडेल सुचवले.",
-      "विक्रीनंतरही कधी काही अडचण आली तर फोनवर लगेच मार्गदर्शन मिळते.",
-      "कमीत कमी विजेचा वापर करणाऱ्या उपकरणांबद्दल खूप चांगली माहिती दिली.",
-      "इथला स्टाफ तांत्रिक गोष्टीत हुशार असल्यामुळे सर्व शंका लगेच सुटतात.",
-      "डिस्प्लेवर वस्तू स्वतः वापरून पाहता येत असल्यामुळे निवड करणे सोपे होते.",
-      "ईएमआय आणि कॅशबॅकचे नियम अगदी स्पष्टपणे समजावून सांगतात.",
-      "डिलिव्हरी आणि इन्स्टॉलेशन करणारी टीम वेळेवर आली आणि व्यवस्थित काम केले.",
-      "मोबाईल चार्जर, केबल्स आणि इतर ओरिजिनल ॲक्सेसरीज इथे खात्रीने मिळतात.",
-      "कोणत्याही एकाच कंपनीची वस्तू माथी मारण्याचा प्रयत्न केला जात नाही.",
-      "पक्के जीएसटी बिल मिळत असल्यामुळे वॉरंटी क्लेमची काळजी राहत नाही.",
-      "सणासुदीच्या काळात इथे खूप छान स्कीम्स आणि गिफ्ट्स मिळतात.",
-      "ऑनलाईन डिलिव्हरीची वाट न पाहता त्याच दिवशी वस्तू घरी नेता येते.",
-      "शोरूमची मांडणी स्वच्छ आणि नीटनेटकी आहे.",
-      "मित्रालाही वॉशिंग मशीन घेण्यासाठी इथेच आणले होते, तोही खूप खूश आहे.",
-      "किमतीत पारदर्शकता आणि सेवेत प्रामाणिकपणा दोन्ही इथे अनुभवले.",
-      "इलेक्ट्रॉनिक्स खरेदीसाठी नक्कीच विश्वासार्ह ठिकाण!"
-    ]
-  },
-
-  garage: {
-    en: [
-      "Honest repair estimates explained clearly before any work begins.",
-      "Skilled mechanics fixed an engine rattle two other workshops missed.",
-      "Uses genuine oil and OEM spare parts with proper itemized billing.",
-      "Delivered the vehicle right on schedule with a neat exterior wash.",
-      "Noticeably smoother pickup and better mileage after routine servicing.",
-      "Zero unnecessary part replacements. Only fixes what actually needs attention.",
-      "Reasonable labor charges compared to pricey authorized service centers.",
-      "Clean, organized workshop bay with proper diagnostic tools.",
-      "Very responsive over WhatsApp with quick photo updates during major jobs.",
-      "Honest advice on what is urgent versus what can wait till next service.",
-      "Reliable help during sudden breakdown emergencies too.",
-      "Owner personally checks the vehicle on a test drive before handover.",
-      "Polite, transparent staff who treat every vehicle with real care.",
-      "Brake, clutch, and suspension tuning felt crisp and dependable.",
-      "Quick turnaround for oil changes, chain lubrication, and minor repairs.",
-      "Clear record kept of previous service dates and replaced parts.",
-      "Saved me both time and money without cutting corners on quality.",
-      "No surprise charges added to the final invoice at pickup.",
-      "Trustworthy local garage I confidently recommend to friends.",
-      "Five-star mechanical expertise and honest customer service!"
-    ],
-    mr: [
-      "काम सुरू करण्यापूर्वीच अंदाजे खर्च किती येईल हे स्पष्ट सांगितले, त्यामुळे मनात काही शंका राहिली नाही.",
-      "गाडीचा मायलेज आणि पिकअप सर्व्हिसिंगनंतर खूपच छान वाढला आहे.",
-      "विनाकारण चांगले पार्ट्स बदलून बिल वाढवत नाहीत, हे खूप आवडले.",
-      "ज्या आवाजामुळे मी अनेक महिने त्रस्त होतो, तो यांनी एका दिवसात काढून दिला.",
-      "वेळेवर गाडी तयार करून स्वच्छ धुवून हातात दिली.",
-      "ओरिजिनल ऑइल आणि स्पेअर पार्ट्सच वापरले जातात आणि जुने खराब पार्ट्स दाखवतातही.",
-      "अचानक रस्त्यात गाडी बंद पडल्यावर फोन केल्यास यांनी लगेच येऊन मदत केली.",
-      "शोरूमपेक्षा खूप कमी खर्चात तितकेच खात्रीशीर काम इथे होते.",
-      "ब्रेक, क्लच आणि बॅटरीची तपासणी अगदी बारकाईने केली गेली.",
-      "मालक स्वतः गाडी चालवून टेस्ट ड्राईव्ह घेतात आणि मगच आपल्याला देतात.",
-      "बिलमध्ये प्रत्येक पार्टची आणि मजुरीची स्पष्ट माहिती दिलेली असते.",
-      "छोट्या कामांसाठी अजिबात ताटकळत ठेवत नाहीत, पटापट करून देतात.",
-      "वर्कशॉपमधले मेकॅनिक खूप अनुभवी आणि नम्र आहेत.",
-      "मागच्या वेळी कोणते काम केले होते याची नोंद ठेवतात, त्यामुळे पुढे सोपे होते.",
-      "गाडीची काळजी कशी घ्यावी याबद्दल खूप उपयुक्त टिप्स देतात.",
-      "इतके प्रामाणिक गॅरेज मिळणे आजकाल खरंच कठीण आहे.",
-      "पावसाळ्यापूर्वीची सर्व्हिसिंग इथे करून घेतल्याने प्रवास खूप सुरक्षित झाला.",
-      "कार असो वा बाईक, सर्व काम अत्यंत काळजीपूर्वक केले जाते.",
-      "मित्रालाही इथे पाठवले होते, तोही यांच्या कामावर पूर्ण समाधानी आहे.",
-      "विश्वासार्ह कामासाठी नक्कीच ५ स्टार!"
-    ]
-  },
-
-  jewellery: {
-    en: [
-      "Stunning collection combining timeless traditional craft and modern elegance.",
-      "Clear BIS hallmark purity checks and transparent making charge breakdown.",
-      "Patient, courteous staff happily showed multiple trays without rushing us.",
-      "Impressive finishing and delicate detailing across bridal and festive sets.",
-      "Honest weighing scale right in front of customers builds instant trust.",
-      "Fair, clearly stated exchange and buyback policies with proper billing.",
-      "Great lightweight daily-wear options alongside heavy occasion pieces.",
-      "Custom order matched our reference design perfectly and arrived on time.",
-      "Calm, elegant showroom with comfortable family seating.",
-      "Proper gemstone certificates handed over cleanly with every purchase.",
-      "Reasonable making charges compared to larger chain showrooms.",
-      "Warm hospitality made festive family shopping genuinely joyful.",
-      "Fresh seasonal designs make browsing exciting on every visit.",
-      "Secure, tasteful gift packaging ready for weddings and anniversaries.",
-      "Clear invoice details listing net weight, rate, and GST separately.",
-      "Trusted family jeweller with an honest reputation built over years.",
-      "Helpful advice on selecting durable clasps and everyday settings.",
-      "Zero pushiness toward pricier sets. They respect the buyer's budget.",
-      "Every piece purchased here has earned heartfelt compliments.",
-      "Graceful designs backed by total transparency. Five stars!"
-    ],
-    mr: [
-      "दागिन्यांची नक्षी इतकी सुबक आहे की पाहताच क्षणी आवडली.",
-      "हॉलमार्क शुद्धता आणि अचूक वजन डोळ्यासमोर करून देतात, त्यामुळे मनात पूर्ण विश्वास वाटतो.",
-      "मजुरीचे दर आणि सोन्याचा भाव बिलात अगदी स्पष्ट लिहिला जातो.",
-      "लग्नसमारंभासाठी एकाच ठिकाणी सर्व पारंपरिक आणि नवीन डिझाइन्स मिळाल्या.",
-      "जुन्या दागिन्यांच्या बदल्यात नवीन घेताना खूप योग्य आणि पारदर्शक दर दिला.",
-      "तासन्तास दागिने पाहिले तरी स्टाफच्या चेहऱ्यावर अजिबात कंटाळा दिसला नाही.",
-      "रोजच्या वापरासाठी हलक्या वजनाचे आणि टिकाऊ दागिने इथे खूप छान मिळतात.",
-      "आमच्या ऑर्डरप्रमाणे बनवून घेतलेला हार ठरलेल्या तारखेलाच तयार मिळाला.",
-      "शोरूममधील शांत आणि देखणे वातावरण कुटुंबासोबत खरेदीसाठी खूप छान आहे.",
-      "मोठ्या ब्रँडेड शोरूमपेक्षा इथे मेकिंग चार्जेस खूपच वाजवी आहेत.",
-      "हिरे आणि रत्नांचे अधिकृत सर्टिफिकेट प्रत्येक खरेदीसोबत दिले जाते.",
-      "सणाला गिफ्ट देण्यासाठी खूप सुंदर आणि सुरक्षित पॅकेजिंग करून दिले.",
-      "आमच्या घरातील प्रत्येक शुभ कार्याची खरेदी पिढ्यानपिढ्या इथूनच होते.",
-      "दागिन्यांची काळजी कशी घ्यावी व त्यांची पॉलिशिंग कशी करावी याचेही मार्गदर्शन करतात.",
-      "कमी बजेटमध्येही खूप आकर्षक व नाजूक डिझाइन्स उपलब्ध आहेत.",
-      "कोणत्याही प्रकारची घाई न करता अगदी निवांतपणे निर्णय घेऊ देतात.",
-      "इथे घेतलेल्या प्रत्येक दागिन्याला नातेवाईकांकडून खूप पसंती मिळाली.",
-      "ग्राहकांशी असणारे आपुलकीचे नाते इथल्या प्रत्येक भेटीत जाणवते.",
-      "विश्वास, शुद्धता आणि कलाकुसर यांचा उत्तम संगम म्हणजे हे दुकान.",
-      "सोने-चांदी खरेदीसाठी नक्कीच सर्वोत्तम ठिकाण!"
-    ]
-  },
-
-  realestate: {
-    en: [
-      "Transparent guidance and genuinely verified property listings matching our budget.",
-      "Clear communication on paperwork, stamp duty, and registration steps.",
-      "Patient team scheduled site visits smoothly around our office timings.",
-      "Honest pros and cons shared for every flat instead of hard-selling.",
-      "Smooth coordination between owner and buyer made negotiation stress-free.",
-      "Deep local market knowledge helped us judge realistic pricing.",
-      "Zero hidden brokerage terms. Everything was discussed clearly on day one.",
-      "Prompt updates on calls and WhatsApp throughout documentation.",
-      "Curated only relevant options, saving us weeks of wasted visits.",
-      "Punctual, respectful, and very professional at every appointment.",
-      "Assisted thoroughly with agreement drafting and basic legal checks.",
-      "Trustworthy local consultants who prioritize long-term client satisfaction.",
-      "Fast turnaround from initial shortlisting to final key handover.",
-      "Reliable support for rental agreements, police verification, and deposits.",
-      "Explained future locality growth, water, and parking realities honestly.",
-      "Never pushed questionable properties or rushed our final decision.",
-      "Made our first home purchase feel organized and reassuring.",
-      "Post-deal assistance with society formalities was equally helpful.",
-      "Ethical, dependable team worth recommending to family and friends.",
-      "Best real estate consulting experience we have had. Five stars!"
-    ],
-    mr: [
-      "घराचा शोध घेणे खूप कठीण वाटत होते, पण यांच्या मदतीने योग्य घर अगदी सहज मिळाले.",
-      "बजेट आणि लोकेशननुसार फक्त चांगल्याच प्रॉपर्टीज दाखवल्या, त्यामुळे आमचा वेळ वाचला.",
-      "प्रत्येक घराचे खरे फायदे आणि कमतरता त्यांनी प्रामाणिकपणे समजावून सांगितले.",
-      "ब्रोकरेज आणि इतर खर्चाबद्दल पहिल्याच दिवशी स्पष्ट बोलले जाते, कोणतीही फसवाफसवी नाही.",
-      "कागदपत्रे, स्टॅम्प ड्युटी आणि रजिस्ट्रेशनची संपूर्ण प्रक्रिया अगदी सुरळीत पार पडली.",
-      "ऑफिसच्या सुट्टीच्या दिवशीही त्यांनी आवडीने साइट व्हिजिटचे नियोजन केले.",
-      "भाडेकरार आणि पोलीस व्हेरिफिकेशनचे कामही यांनी तातडीने पूर्ण करून दिले.",
-      "मालक आणि खरेदीदार यांच्यात छान समन्वय साधून व्यवहार आनंदात पूर्ण झाला.",
-      "परिसरातील पाणी, पार्किंग आणि भविष्यातील डेव्हलपमेंटबद्दल अचूक माहिती दिली.",
-      "कॉल आणि मेसेजला लगेच प्रतिसाद मिळतो, अजिबात पाठपुरावा करावा लागत नाही.",
-      "निर्णय घेण्यासाठी कधीही अनावश्यक घाई किंवा दबाव आणला नाही.",
-      "पहिल्यांदाच घर घेत असताना त्यांच्या सल्ल्यामुळे आम्हाला मोठा आधार मिळाला.",
-      "प्रत्येक मीटिंगला वेळेवर हजर राहतात आणि खूप सभ्यपणे बोलतात.",
-      "कायदेशीर कागदपत्रांची पडताळणी काळजीपूर्वक करून घेतल्याने मन शांत राहिले.",
-      "व्यवहार पूर्ण झाल्यावरही ताबा घेण्यापर्यंत आणि सोसायटी कामात मदत केली.",
-      "स्थानिक मार्केटची त्यांना खूप चांगली जाण आहे.",
-      "नातेवाईक किंवा मित्रांना प्रॉपर्टी घ्यायची असल्यास मी नक्की यांचे नाव सुचवेन.",
-      "प्रामाणिक व्यवहार आणि पारदर्शकता हे यांचे सर्वात मोठे बलस्थान आहे.",
-      "भाड्याचे घर असो वा खरेदी, दोन्हीसाठी खूप विश्वासार्ह सेवा.",
-      "उत्कृष्ट मार्गदर्शनासाठी मनापासून धन्यवाद!"
-    ]
-  },
-
-  classes: {
-    en: [
-      "Strong focus on conceptual clarity rather than rote memorization.",
-      "Small batch sizes ensure every student gets meaningful personal attention.",
-      "Dedicated faculty who stay approachable even after class for extra doubts.",
-      "Regular mock tests and clear performance feedback build steady confidence.",
-      "Structured notes and practice sheets save valuable revision time.",
-      "Punctual schedule with disciplined yet encouraging classroom energy.",
-      "Real-life examples make tricky topics genuinely easy to grasp.",
-      "Consistent parent updates on attendance and exam readiness.",
-      "Clean, quiet classrooms ideal for focused, distraction-free study.",
-      "Noticeable boost in both exam scores and everyday classroom participation.",
-      "Balanced teaching pace works well for fast and developing learners alike.",
-      "Practical exam tips and time-management strategies helped lower stress.",
-      "Timely syllabus completion leaves ample room for thorough revisions.",
-      "Supportive mentors who genuinely care about each student's growth.",
-      "Extra revision sessions before finals were immensely helpful.",
-      "Fair, transparent fee structure reflecting genuine teaching quality.",
-      "Friendly peers and motivating learning environment throughout the year.",
-      "Clear marking feedback points out exact mistakes to improve upon.",
-      "Worth every rupee invested in solid academic foundations.",
-      "Top-notch coaching classes. Highly recommended to parents and students!"
-    ],
-    mr: [
-      "इथे फक्त पाठांतर करून घेतले जात नाही, तर मूळ संकल्पना छान समजावून सांगितल्या जातात.",
-      "बॅचमधील विद्यार्थी संख्या मर्यादित असल्यामुळे प्रत्येक मुलाकडे वैयक्तिक लक्ष दिले जाते.",
-      "शिक्षक खूप आपुलकीने शिकवतात, त्यामुळे कठीण विषयही सोपा वाटू लागतो.",
-      "आठवड्याला घेतल्या जाणाऱ्या टेस्ट्समुळे मुलांची तयारी कशी आहे ते लगेच समजते.",
-      "क्लासमध्ये न समजलेली शंका बाहेरही कधीही विचारता येते.",
-      "वेळेचे काटेकोर पालन आणि अभ्यासू वातावरण यामुळे मुलांमध्ये शिस्त निर्माण होते.",
-      "नोट्स आणि सराव प्रश्नपत्रिका खूप दर्जेदार असतात.",
-      "पालकांना नियमितपणे मुलांच्या प्रगतीची आणि उपस्थितीची माहिती दिली जाते.",
-      "गेल्या परीक्षेत माझ्या मुलाच्या गुणांमध्ये खूप छान वाढ दिसून आली.",
-      "अभ्यासक्रम वेळेवर पूर्ण करून परीक्षेआधी पुरेसे रिव्हिजन घेतले जाते.",
-      "मागे पडणाऱ्या विद्यार्थ्यांसाठी विशेष एक्स्ट्रा लेक्चर्सची सोय करतात.",
-      "परीक्षेची भीती कमी करून आत्मविश्वास वाढवण्यासाठी शिक्षक खूप मदत करतात.",
-      "स्वच्छ आणि शांत क्लासरूम असल्यामुळे अभ्यासात पूर्ण लक्ष लागते.",
-      "इथल्या मार्गदर्शनामुळे मुलाची अभ्यासाची गोडी वाढली आहे.",
-      "पेपर तपासल्यानंतर नेमकी चूक कुठे झाली हे प्रत्येकाला समजावून सांगतात.",
-      "शिक्षणाच्या दर्जाच्या मानाने क्लासची फी अगदी परवडणारी आहे.",
-      "शिस्त आणि प्रेमळ मार्गदर्शन यांचा खूप छान समतोल इथे राखला जातो.",
-      "पालकांशी शिक्षकांचा संवाद खूप खुला आणि समाधानकारक असतो.",
-      "भविष्याचा पाया मजबूत करण्यासाठी हा क्लास नक्कीच उत्तम आहे.",
-      "उत्तम शिक्षकांची टीम. इतर पालकांनाही मी नक्कीच शिफारस करेन!"
-    ]
-  },
-
-  default: {
-    en: [
-      "Wonderful experience with polite, genuinely helpful staff.",
-      "Clean setup, timely service, and very smooth overall process.",
-      "Fair, transparent pricing backed by dependable quality.",
-      "Warm welcome and quick response right from the first interaction.",
-      "Consistent attention to detail. Everything felt well managed.",
-      "Easy to communicate with and completely hassle-free experience.",
-      "Delivered exactly what was promised, right on time.",
-      "Trustworthy place that genuinely values customer satisfaction.",
-      "Pleasant atmosphere and respectful service throughout our visit.",
-      "Great value for money without any hidden surprises.",
-      "Friends recommended this place and I am glad I tried it.",
-      "Prompt support and patient answers to every question we had.",
-      "Reliable quality every single time we come back.",
-      "Clean, organized space that immediately gives a good impression.",
-      "Simple, straightforward service with zero unnecessary delays.",
-      "Friendly attitude made the whole visit feel comfortable.",
-      "Very professional approach from start to finish.",
-      "Exceeded our expectations in both speed and finishing.",
-      "Will gladly visit again and recommend to family and friends.",
-      "Solid five-star experience. Keep up the great work!"
-    ],
-    mr: [
-      "इथला अनुभव खूपच छान आला, प्रत्येक जण खूप आपुलकीने मदत करतात.",
-      "वेळेचे पालन आणि कामातील स्वच्छता विशेष कौतुकास्पद आहे.",
-      "योग्य किमतीत खात्रीशीर दर्जा मिळतो, त्यामुळे मन पूर्ण समाधानी होते.",
-      "कोणतीही घाई न करता आमचे म्हणणे शांतपणे ऐकून योग्य मार्ग दाखवला.",
-      "सुरुवातीपासून शेवटपर्यंत अजिबात त्रास न होता सर्व काम सुरळीत पार पडले.",
-      "इतकी प्रामाणिक आणि तत्पर सेवा आजकाल खूप कमी ठिकाणी पाहायला मिळते.",
-      "स्वच्छ आणि प्रसन्न वातावरणामुळे इथे पुन्हा यावेसे वाटते.",
-      "ग्राहकांच्या सोयीला प्राधान्य देण्याची यांची पद्धत खूप आवडली.",
-      "मित्राने दिलेल्या सल्ल्यावरून इथे आलो होतो आणि अनुभव अपेक्षेपेक्षा भारी आला.",
-      "व्यवहारात पूर्ण पारदर्शकता आहे, कोणतेही लपवलेले चार्जेस नाहीत.",
-      "प्रत्येक भेटीत दर्जा एकसारखाच उत्तम राहतो, ही खूप चांगली गोष्ट आहे.",
-      "लहानसहान गोष्टींकडेही बारीक लक्ष देऊन काम पूर्ण केले जाते.",
-      "स्टाफचे बोलणे अत्यंत नम्र आणि आदराचे आहे.",
-      "कमी वेळात दर्जेदार सेवा हवी असल्यास हे सर्वोत्तम ठिकाण आहे.",
-      "कुटुंबासोबत येण्यासाठीही खूप सुरक्षित आणि सोयीस्कर जागा आहे.",
-      "कॉल आणि मेसेजला लगेच प्रतिसाद मिळतो.",
-      "या भागातील सर्वात विश्वासार्ह ठिकाणांपैकी एक नक्कीच म्हणता येईल.",
-      "इथल्या चांगल्या अनुभवामुळे मी इतरांनाही नक्कीच इथे येण्याचे सुचवेन.",
-      "एकंदरीत पैसे वसूल आणि समाधानकारक अनुभव मिळाला.",
-      "उत्कृष्ट सेवेसाठी मनापासून ५ स्टार!"
-    ]
+  function randomItem(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
   }
-};
+
+  window.REVIEW_POOLS = RAW_POOLS;
+
+  window.getReviewCounts = function (cat) {
+    const data = RAW_POOLS[cat] || RAW_POOLS.default;
+    const countLang = (lang) => {
+      const o = (data[lang]?.o?.length || 0) + EXTRA_OPENERS[lang].length;
+      const m = (data[lang]?.m?.length || 0) + EXTRA_MIDDLES[lang].length;
+      const c = (data[lang]?.c?.length || 0) + EXTRA_CLOSERS[lang].length;
+      return o * m * c;
+    };
+    const en = countLang("en");
+    const mr = countLang("mr");
+    const hi = countLang("hi");
+    return { en, mr, hi, total: en + mr + hi };
+  };
+
+  window.generateOnTheFlyReview = function (cat, lang, recentList) {
+    const data = RAW_POOLS[cat] || RAW_POOLS.default;
+    const safeLang = data[lang] ? lang : "en";
+    const openers = [...data[safeLang].o, ...EXTRA_OPENERS[safeLang]];
+    const middles = [...data[safeLang].m, ...EXTRA_MIDDLES[safeLang]];
+    const closers = [...data[safeLang].c, ...EXTRA_CLOSERS[safeLang]];
+    const recentSet = new Set(recentList || []);
+
+    let candidate = "";
+    for (let attempt = 0; attempt < 30; attempt++) {
+      const o = randomItem(openers);
+      const m = randomItem(middles);
+      const c = randomItem(closers);
+      const style = Math.floor(Math.random() * 4);
+
+      if (style === 0) candidate = `${o} ${m}`;
+      else if (style === 1) candidate = `${m} ${c}`;
+      else candidate = `${o} ${m} ${c}`;
+
+      if (!recentSet.has(candidate)) break;
+    }
+    return candidate.trim();
+  };
+})();
