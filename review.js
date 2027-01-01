@@ -1,4 +1,5 @@
 // Tap N Grow - On-the-Fly Review Engine (10,125+ combinations per category)
+// Categories: agency, hotel, hotel_stay, cafe, fastfood, doctor, dental, gym, salon, retail, pharmacy, electronics, garage, jewellery, realestate, classes, default
 // 3 languages (English, Marathi, Hindi), zero em-dashes, natural human tone
 
 (function () {
@@ -287,6 +288,198 @@
           "अगली बार भी यहीं रुकेंगे।",
           "फैमिली ट्रिप के लिए बढ़िया है।",
           "पूरे 5 स्टार!"
+        ]
+      }
+    },
+
+    cafe: {
+      en: {
+        o: [
+          "Cozy cafe with a really nice vibe.",
+          "Loved the coffee and calm ambiance here.",
+          "Great spot to relax with friends.",
+          "Had a wonderful evening at this cafe.",
+          "Best coffee hangout in the neighborhood.",
+          "Warm seating and great music inside.",
+          "Really enjoyed the drinks and light bites.",
+          "Super chill place for casual meetups.",
+          "Nice decor and friendly cafe team.",
+          "My new favorite coffee spot nearby."
+        ],
+        m: [
+          "Both hot and cold coffees tasted fresh and rich.",
+          "Snacks, pastries, and sandwiches were served warm.",
+          "The seating is comfortable without feeling crowded.",
+          "Music stays pleasant so chatting is easy.",
+          "Baristas are polite and quick with orders.",
+          "Menu prices are fair for the quality served.",
+          "Tables and counter are kept very neat and clean.",
+          "Good lighting and aesthetic interiors all around.",
+          "Quick service even during the evening rush.",
+          "Easy digital payment and smooth takeaway packing."
+        ],
+        c: [
+          "Will definitely drop by again!",
+          "Perfect hangout spot for friends.",
+          "Five stars for coffee and vibe."
+        ]
+      },
+      mr: {
+        o: [
+          "खूप छान आणि शांत वातावरण असलेले कॅफे आहे.",
+          "इथली कॉफी आणि म्युझिक दोन्ही खूप आवडले.",
+          "मित्रांसोबत गप्पा मारायला मस्त जागा आहे.",
+          "संध्याकाळी निवांत वेळ घालवण्यासाठी उत्तम कॅफे.",
+          "या भागातील माझे आवडते कॉफी स्पॉट आहे.",
+          "इंटिरिअर खूप आकर्षक आणि आरामदायक आहे.",
+          "इथले ड्रिंक्स आणि स्नॅक्स खरंच खूप चविष्ट होते.",
+          "छोट्या भेटीगाठींसाठी अगदी मस्त ठिकाण आहे.",
+          "वातावरण प्रसन्न असल्यामुळे पुन्हा यावेसे वाटते.",
+          "कॉफीप्रेमींसाठी नक्कीच भेट देण्यासारखे कॅफे."
+        ],
+        m: [
+          "कोल्ड कॉफी आणि हॉट कॉफी दोन्ही एकदम ताज्या व कडक होत्या.",
+          "सँडविच, पेस्ट्री आणि स्नॅक्स गरमागरम सर्व्ह केले गेले.",
+          "बसण्याची जागा आरामदायक असून अजिबात गर्दी वाटत नाही.",
+          "हलके म्युझिक असल्यामुळे मित्रांशी गप्पा मारता येतात.",
+          "स्टाफ खूप नम्र आहे आणि ऑर्डर लवकर देतो.",
+          "मेनूचे दर क्वालिटीनुसार अगदी योग्य आहेत.",
+          "कॅफेमधील टेबल आणि काऊंटर नेहमी स्वच्छ असतात.",
+          "फोटो काढायला आणि वेळ घालवायला खूप छान लूक आहे.",
+          "संध्याकाळच्या गर्दीतही सर्व्हिस चांगली आणि जलद होती.",
+          "ऑनलाईन पेमेंट सोपे आहे आणि पार्सल पॅकिंगही छान असते."
+        ],
+        c: [
+          "लवकरच पुन्हा नक्की येऊ!",
+          "मित्रांसोबत नक्की भेट द्या.",
+          "कॉफी आणि वाईबसाठी ५ स्टार!"
+        ]
+      },
+      hi: {
+        o: [
+          "बहुत अच्छा और शांत माहौल वाला कैफे है।",
+          "यहां की कॉफी और वाइब दोनों दिल को भा गए।",
+          "दोस्तों के साथ चिल करने के लिए बढ़िया जगह है।",
+          "शाम को आराम से बैठने के लिए शानदार कैफे है।",
+          "आसपास में मेरा सबसे पसंदीदा कॉफी स्पॉट है।",
+          "सीटिंग आरामदायक है और डेकोरेशन प्यारा है।",
+          "ड्रिंक्स और स्नैक्स दोनों का स्वाद बढ़िया था।",
+          "दोस्तों से मिलने के लिए परफेक्ट कैफे है।",
+          "माहौल अच्छा होने से काफी रिलैक्स लगा।",
+          "कॉफी लवर्स के लिए जरूर आने लायक जगह है।"
+        ],
+        m: [
+          "कोल्ड कॉफी और हॉट कॉफी दोनों ताजी और टेस्टी थीं।",
+          "सैंडविच, पेस्ट्री और स्नैक्स गरमागरम मिले।",
+          "बैठने की जगह खुली है और भीड़भाड़ नहीं लगती।",
+          "हल्का म्यूजिक होने से आराम से बात हो जाती है।",
+          "स्टाफ विनम्र है और ऑर्डर जल्दी तैयार करता है।",
+          "क्वालिटी के हिसाब से मेन्यू के दाम बिल्कुल सही हैं।",
+          "टेबल और काउंटर हमेशा साफ सुथरे रहते हैं।",
+          "लाइटिंग और इंटीरियर वाकई खूबसूरत है।",
+          "शाम के समय भी सर्विस तेज और बढ़िया रही।",
+          "ऑनलाइन पेमेंट आसान है और टेकअवे पैकिंग अच्छी है।"
+        ],
+        c: [
+          "जल्द ही दोबारा जरूर आएंगे!",
+          "दोस्तों के साथ जरूर विजिट करें।",
+          "कॉफी और वाइब के लिए 5 स्टार!"
+        ]
+      }
+    },
+
+    fastfood: {
+      en: {
+        o: [
+          "Tasty fast food served piping hot.",
+          "Quick bites and really great flavors.",
+          "Loved the snacks and quick service here.",
+          "Best spot nearby for evening cravings.",
+          "Freshly made food at pocket-friendly rates.",
+          "Really enjoyed our quick meal today.",
+          "Crispy, fresh, and totally satisfying food.",
+          "My regular go-to place for quick snacks.",
+          "Awesome taste without a long wait.",
+          "Great fast food joint with polite staff."
+        ],
+        m: [
+          "Every order is prepared fresh right in front of you.",
+          "Burgers, fries, and rolls tasted crisp and flavorful.",
+          "Service is super fast even during evening rush.",
+          "Prices are very affordable for daily visits.",
+          "Hygiene at the counter is maintained nicely.",
+          "Chutneys and sauces add a great kick to every bite.",
+          "Takeaway packing is neat and keeps food warm.",
+          "Portion size is filling and good value for money.",
+          "Staff handles quick custom spice requests politely.",
+          "Digital UPI payment makes checkout effortless."
+        ],
+        c: [
+          "Definitely coming back for more!",
+          "Five stars for taste and speed.",
+          "Must try for evening snacks!"
+        ]
+      },
+      mr: {
+        o: [
+          "गरमागरम आणि खूप चविष्ट फास्ट फूड मिळते.",
+          "छोट्या भुकेसाठी आणि स्नॅक्ससाठी मस्त जागा आहे.",
+          "इथली चव आणि फास्ट सर्व्हिस दोन्ही खूप आवडले.",
+          "संध्याकाळच्या नाश्त्यासाठी या भागातील सर्वोत्तम ठिकाण.",
+          "कमी किमतीत एकदम ताजे आणि मस्त पदार्थ मिळतात.",
+          "आजचे स्नॅक्स खाऊन मन एकदम तृप्त झाले.",
+          "कुरकुरीत आणि ताजे खाणे इथे नेहमी मिळते.",
+          "माझी नेहमीची आवडती फास्ट फूड जागा आहे.",
+          "जास्त वेळ न थांबता मस्त चविष्ट खाणे मिळाले.",
+          "छान चव आणि नम्र स्टाफ असलेले स्नॅक्स सेंटर."
+        ],
+        m: [
+          "प्रत्येक ऑर्डर समोरच एकदम ताजी बनवून दिली जाते.",
+          "बर्गर, फ्राईज, सँडविच आणि रोल्स खूपच टेस्टी होते.",
+          "संध्याकाळच्या गर्दीतही ऑर्डर खूप लवकर मिळते.",
+          "दर खूप परवडणारे असल्यामुळे रोज येणे सहज शक्य आहे.",
+          "काऊंटरवर स्वच्छतेची चांगली काळजी घेतली जाते.",
+          "चटणी आणि सॉसमुळे पदार्थांची चव अजून वाढते.",
+          "पार्सल पॅकिंग व्यवस्थित असल्यामुळे खाणे गरम राहते.",
+          "एका प्लेटची क्वांटिटी पोटभर आणि पैसा वसूल आहे.",
+          "कमी किंवा जास्त तिखट आवडीनुसार करून देतात.",
+          "ऑनलाईन UPI पेमेंटमुळे बिल देणे एकदम सोपे होते."
+        ],
+        c: [
+          "पुन्हा नक्कीच खायला येऊ!",
+          "चव आणि वेग यासाठी ५ स्टार.",
+          "संध्याकाळच्या स्नॅक्ससाठी नक्की ट्राय करा!"
+        ]
+      },
+      hi: {
+        o: [
+          "गरमागरम और बहुत स्वादिष्ट फास्ट फूड मिलता है।",
+          "हल्की भूख और स्नैक्स के लिए शानदार जगह है।",
+          "यहां का स्वाद और तेज सर्विस दोनों पसंद आए।",
+          "शाम के नाश्ते के लिए आसपास का बेस्ट स्पॉट है।",
+          "कम कीमत में ताजा और बढ़िया खाना मिल जाता है।",
+          "आज का फास्ट फूड खाकर मजा आ गया।",
+          "क्रिस्पी, फ्रेश और लाजवाब टेस्ट मिलता है।",
+          "मेरी रेगुलर पसंदीदा स्नैक्स शॉप है।",
+          "बिना ज्यादा इंतजार के अच्छा खाना मिल गया।",
+          "बढ़िया स्वाद और अच्छे स्टाफ वाला फूड ज्वाइंट।"
+        ],
+        m: [
+          "हर ऑर्डर सामने बिल्कुल ताजा बनाया जाता है।",
+          "बर्गर, फ्राइज और रोल्स काफी टेस्टी और क्रिस्पी थे।",
+          "शाम की भीड़ में भी ऑर्डर जल्दी मिल जाता है।",
+          "कीमत काफी किफायती है, बार बार आ सकते हैं।",
+          "काउंटर पर साफ सफाई का अच्छे से ध्यान रखते हैं।",
+          "चटनी और सॉस से हर डिश का स्वाद दोगुना हो जाता है।",
+          "टेकअवे पैकिंग साफ है और खाना गरम रहता है।",
+          "क्वांटिटी अच्छी है और पूरा पैसा वसूल है।",
+          "कम या ज्यादा तीखा अपनी पसंद से बनवा सकते हैं।",
+          "UPI पेमेंट से बिल देना बहुत आसान है।"
+        ],
+        c: [
+          "दोबारा जरूर खाने आएंगे!",
+          "टेस्ट और स्पीड के लिए 5 स्टार।",
+          "शाम के स्नैक्स के लिए जरूर ट्राई करें!"
         ]
       }
     },
