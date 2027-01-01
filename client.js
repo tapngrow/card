@@ -1,5 +1,5 @@
 // Supported categories: agency, hotel, hotel_stay, doctor, dental, gym, salon, retail, pharmacy, electronics, garage, jewellery, realestate, classes
-// Supported themes: clean, dark, warm
+// Supported themes: auto, clean, dark, warm, emerald, royal, rose, ocean, gold, sunset, forest, lavender, crimson
 
 const CLIENTS = {
   // 1. DEFAULT BRAND (Opens automatically on https://tapngrow.github.io/card/)
@@ -8,7 +8,8 @@ const CLIENTS = {
     slug: "",
     tagline: "Smart NFC & QR Review Cards • Digital Growth Solutions",
     category: "agency",
-    theme: "clean",
+    theme: "auto",
+    phone: "+919876543210",
     googleReviewUrl: "https://g.page/r/YOUR_TAPNGROW_GOOGLE_LINK/review",
     instagram: "https://instagram.com/tapngrow",
     facebook: "https://facebook.com/tapngrow",
@@ -24,7 +25,8 @@ const CLIENTS = {
     slug: "shree-hotel",
     tagline: "Authentic Veg & Non-Veg • Family Dining",
     category: "hotel",
-    theme: "warm",
+    theme: "auto",
+    phone: "+919800000001",
     googleReviewUrl: "https://g.page/r/SHREE_HOTEL_GOOGLE_LINK/review",
     instagram: "https://instagram.com/shreefamilyrestaurant",
     facebook: "https://facebook.com/shreefamilyrestaurant",
@@ -38,7 +40,8 @@ const CLIENTS = {
     slug: "iron-gym",
     tagline: "Strength • Cardio • Personal Training",
     category: "gym",
-    theme: "dark",
+    theme: "auto",
+    phone: "+919800000002",
     googleReviewUrl: "https://g.page/r/IRON_GYM_GOOGLE_LINK/review",
     instagram: "https://instagram.com/ironcorefitness",
     facebook: "https://facebook.com/ironcorefitness",
@@ -52,7 +55,8 @@ const CLIENTS = {
     slug: "next-client",
     tagline: "Business Tagline Here",
     category: "retail",
-    theme: "clean",
+    theme: "auto",
+    phone: "",
     googleReviewUrl: "",
     instagram: "",
     facebook: "",
