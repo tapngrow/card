@@ -1,5 +1,5 @@
-// Supported categories: agency, hotel, hotel_stay, doctor, dental, gym, salon, retail, pharmacy, electronics, garage, jewellery, realestate, classes
-// Supported themes: auto, clean, dark, warm, emerald, royal, rose, ocean, gold, sunset, forest, lavender, crimson
+// Supported categories: agency, hotel, hotel_stay, cafe, fastfood, doctor, dental, gym, salon, retail, pharmacy, electronics, garage, jewellery, realestate, classes
+// Supported themes (25 light gradients + auto): auto, clean, dark, warm, emerald, royal, rose, ocean, gold, sunset, sage, lavender, coral, mocha, navy, charcoal, mint, peach, bronze, aqua, slate, sky, berry, olive, sand, aurora
 
 const CLIENTS = {
   // 1. DEFAULT BRAND (Opens automatically on https://tapngrow.github.io/card/)
@@ -34,7 +34,7 @@ const CLIENTS = {
     whatsappGroup: ""
   },
 
-  // 3. CARD #101 (Example)
+  // 3. CARD #101 (Gym Example)
   "101": {
     name: "Iron Core Fitness",
     slug: "iron-gym",
@@ -49,8 +49,25 @@ const CLIENTS = {
     whatsappGroup: ""
   },
 
-  // 4. CARD #102 (पुढील नवीन क्लायंटसाठी कॉपी करून वापरा)
+  // 4. CARD #102 (Cafe Sample)
+  // QR/NFC link: https://tapngrow.github.io/card/?id=102
+  // Browser shows: https://tapngrow.github.io/card/?id=brew-bite-cafe
   "102": {
+    name: "Brew & Bite Cafe",
+    slug: "brew-bite-cafe",
+    tagline: "Coffee • Cold Beverages • Fresh Snacks",
+    category: "cafe",
+    theme: "auto",
+    phone: "+919800000003",
+    googleReviewUrl: "https://g.page/r/BREW_BITE_CAFE_GOOGLE_LINK/review",
+    instagram: "https://instagram.com/brewandbitecafe",
+    facebook: "https://facebook.com/brewandbitecafe",
+    whatsapp: "https://wa.me/919800000003",
+    whatsappGroup: ""
+  },
+
+  // 5. CARD #103 (पुढील नवीन क्लायंटसाठी कॉपी करून वापरा)
+  "103": {
     name: "Your Next Client Name",
     slug: "next-client",
     tagline: "Business Tagline Here",
