@@ -1,6 +1,6 @@
 // Tap N Grow - On-the-Fly Review Engine (10,125+ combinations per category)
-// Categories: agency, hotel, hotel_stay, cafe, fastfood, doctor, dental, gym, salon, retail, pharmacy, electronics, garage, jewellery, realestate, classes, default
 // 3 languages (English, Marathi, Hindi), zero em-dashes, natural human tone
+// Categories: agency, hotel, hotel_stay, cafe, fastfood, doctor, dental, dermatologist, pediatrician, gynecologist, orthopedic, eye_clinic, ent, physiotherapy, cardiology, ayurveda, homeopathy, gym, salon, retail, pharmacy, electronics, garage, jewellery, realestate, classes, default
 
 (function () {
   const RAW_POOLS = {
@@ -672,6 +672,966 @@
           "जरूर सलाह दूंगा।",
           "सफाई के लिए 5 स्टार!",
           "नतीजे से बहुत खुश हूं।"
+        ]
+      }
+    },
+
+    dermatologist: {
+      en: {
+        o: [
+          "Very knowledgeable and polite skin specialist.",
+          "Great experience at this dermatology clinic.",
+          "Clean and modern skin and hair clinic.",
+          "Saw real improvement in my skin within weeks.",
+          "Honest skincare advice without pushy products.",
+          "Trustworthy dermatologist for skin and hair care.",
+          "Felt heard and well guided during my visit.",
+          "Gentle treatment and calm clinic atmosphere.",
+          "Very satisfied with my hair fall consultation.",
+          "Clear skin routine explained in simple steps."
+        ],
+        m: [
+          "Explains the root cause before starting creams or sessions.",
+          "Does not push expensive cosmetic packages unnecessarily.",
+          "Prescribed routine fits nicely into daily habits.",
+          "Clinic maintains high hygiene in treatment rooms.",
+          "Staff follows up politely after procedures.",
+          "Fees and medicine costs feel fair and clear.",
+          "Appointments run smoothly without long waiting.",
+          "Good results on acne, pigmentation, and dandruff concerns.",
+          "Checks skin type carefully before suggesting anything.",
+          "Follow-up adjustments were thoughtful and effective."
+        ],
+        c: [
+          "Highly recommended for skin care.",
+          "Five stars for honest guidance.",
+          "Very happy with the visible results."
+        ]
+      },
+      mr: {
+        o: [
+          "खूप अनुभवी आणि नम्र त्वचारोग तज्ज्ञ आहेत.",
+          "या स्किन क्लिनिकमधील अनुभव खूपच छान आला.",
+          "स्वच्छ आणि आधुनिक स्किन व हेअर क्लिनिक आहे.",
+          "काही आठवड्यांतच त्वचेमध्ये चांगला फरक दिसला.",
+          "विनाकारण महागडे प्रॉडक्ट्स न सांगता योग्य सल्ला देतात.",
+          "त्वचा आणि केसांच्या समस्यांसाठी विश्वासार्ह डॉक्टर.",
+          "माझी समस्या शांतपणे ऐकून योग्य उपचार दिले.",
+          "उपचार सौम्य असून क्लिनिकचे वातावरण शांत आहे.",
+          "केस गळतीवरील मार्गदर्शनावर खूप समाधानी आहे.",
+          "रोजची स्किन केअर अगदी सोप्या भाषेत समजावली."
+        ],
+        m: [
+          "उपचार सुरू करण्याआधी मूळ कारण नीट समजावून सांगतात.",
+          "अनावश्यक महागडे कॉस्मेटिक पॅकेज घेण्याचा आग्रह करत नाहीत.",
+          "दिलेले रुटीन रोजच्या कामात पाळायला अगदी सोपे आहे.",
+          "ट्रीटमेंट रूम्समध्ये खूप चांगली स्वच्छता ठेवली जाते.",
+          "उपचारानंतर स्टाफ आपुलकीने विचारपूस करतो.",
+          "फी आणि औषधांचा खर्च अगदी योग्य वाटतो.",
+          "अपॉइंटमेंटमुळे जास्त वेळ थांबावे लागत नाही.",
+          "पिंपल्स, डाग आणि कोंड्याच्या त्रासावर छान गुण आला.",
+          "त्वचेचा प्रकार पाहूनच सुरक्षित औषधे सुचवतात.",
+          "फॉलो-अपवेळी आवश्यक ते योग्य बदल करतात."
+        ],
+        c: [
+          "त्वचेच्या उपचारासाठी नक्की शिफारस करतो.",
+          "प्रामाणिक सल्ल्यासाठी ५ स्टार.",
+          "चांगल्या निकालाबद्दल खूप धन्यवाद."
+        ]
+      },
+      hi: {
+        o: [
+          "बहुत अनुभवी और विनम्र स्किन स्पेशलिस्ट हैं।",
+          "इस डर्मेटोलॉजी क्लिनिक का अनुभव बहुत अच्छा रहा।",
+          "साफ सुथरा और आधुनिक स्किन और हेयर क्लिनिक है।",
+          "कुछ ही हफ्तों में त्वचा में साफ सुधार दिखने लगा।",
+          "महंगे प्रोडक्ट्स थोपे बिना ईमानदार सलाह देते हैं।",
+          "स्किन और हेयर के लिए भरोसेमंद डॉक्टर हैं।",
+          "पूरी बात ध्यान से सुनकर सही इलाज दिया गया।",
+          "इलाज आरामदायक है और माहौल शांत है।",
+          "हेयर फॉल के कंसल्टेशन से बहुत संतुष्ट हूं।",
+          "स्किन रूटीन बहुत आसान भाषा में समझाया गया।"
+        ],
+        m: [
+          "इलाज से पहले समस्या की असली वजह समझा देते हैं।",
+          "बेवजह महंगे कॉस्मेटिक पैकेज लेने का दबाव नहीं डालते।",
+          "बताया गया रूटीन रोज की जिंदगी में आसान लगता है।",
+          "ट्रीटमेंट रूम में सफाई का पूरा ख्याल रखते हैं।",
+          "प्रोसीजर के बाद स्टाफ ध्यान से फॉलो-अप लेता है।",
+          "फीस और दवाइयों का खर्च बिल्कुल सही लगता है।",
+          "अपॉइंटमेंट के कारण ज्यादा इंतजार नहीं करना पड़ा।",
+          "एक्ने, दाग और डैंड्रफ में काफी अच्छा फायदा मिला।",
+          "स्किन टाइप देखकर ही सुरक्षित दवा लिखते हैं।",
+          "फॉलो-अप विजिट में सही बदलाव करके ध्यान रखते हैं।"
+        ],
+        c: [
+          "स्किन और हेयर के लिए जरूर आएं।",
+          "ईमानदार सलाह के लिए 5 स्टार।",
+          "अच्छे रिजल्ट से बहुत खुश हूं।"
+        ]
+      }
+    },
+
+    pediatrician: {
+      en: {
+        o: [
+          "Wonderful and gentle pediatrician for kids.",
+          "Our child felt completely comfortable here.",
+          "Very patient and caring child specialist.",
+          "Trustworthy clinic for vaccinations and checkups.",
+          "Clean, kid-friendly clinic with polite staff.",
+          "Reassuring doctor who calms anxious parents.",
+          "Always our first choice for our child's health.",
+          "Kind behavior and accurate diagnosis every time.",
+          "Smooth vaccination visit with zero stress.",
+          "Great child care clinic in the neighborhood."
+        ],
+        m: [
+          "Handles crying or nervous little ones with real warmth.",
+          "Explains fever, diet, and dosage clearly to parents.",
+          "Does not prescribe heavy antibiotics unnecessarily.",
+          "Vaccination schedule is tracked neatly and accurately.",
+          "Clinic stays spotless and safe for small children.",
+          "Answers parent questions patiently without rushing.",
+          "Support staff is gentle during weight and height checks.",
+          "Waiting area feels welcoming for families.",
+          "Consultation fees are very reasonable.",
+          "Quick recovery thanks to simple, effective medicines."
+        ],
+        c: [
+          "Highly recommended to all parents.",
+          "Five stars for gentle child care.",
+          "Grateful for the support!"
+        ]
+      },
+      mr: {
+        o: [
+          "लहान मुलांसाठी खूप प्रेमळ आणि अनुभवी डॉक्टर आहेत.",
+          "आमचे मूल डॉक्टरांजवळ अजिबात घाबरले नाही.",
+          "खूप शांत आणि काळजी घेणारे बालरोग तज्ज्ञ आहेत.",
+          "लसीकरण आणि तपासणीसाठी विश्वासार्ह क्लिनिक.",
+          "स्वच्छ, मुलांसाठी सुरक्षित वातावरण आणि नम्र स्टाफ.",
+          "घाबरलेल्या पालकांना खूप धीर देऊन समजावून सांगतात.",
+          "मुलांच्या तब्येतीसाठी आमची नेहमीची पहिली पसंती.",
+          "आपुलकीचे वागणे आणि अचूक निदान प्रत्येक वेळी मिळते.",
+          "लसीकरणाची भेट अगदी सहज आणि तणावमुक्त झाली.",
+          "या भागातील मुलांसाठी उत्तम क्लिनिक आहे."
+        ],
+        m: [
+          "रडणाऱ्या किंवा घाबरलेल्या मुलांना खूप प्रेमाने सांभाळतात.",
+          "ताप, आहार आणि गोळ्यांचे प्रमाण सोप्या भाषेत सांगतात.",
+          "विनाकारण जड अँटिबायोटिक्स देणे टाळतात.",
+          "लसीकरणाचे वेळापत्रक अगदी व्यवस्थित जतन केले जाते.",
+          "लहान मुलांसाठी क्लिनिक नेहमी स्वच्छ व सुरक्षित ठेवतात.",
+          "पालकांच्या सर्व शंका न कंटाळता दूर करतात.",
+          "वजन व उंची तपासताना स्टाफ खूप काळजी घेतो.",
+          "कुटुंबासाठी बसण्याची व्यवस्था छान आणि आरामदायक आहे.",
+          "कन्सल्टेशन फी सर्व पालकांना परवडणारी आहे.",
+          "योग्य आणि सौम्य औषधांमुळे मूल लवकर बरे झाले."
+        ],
+        c: [
+          "सर्व पालकांना नक्की शिफारस करतो.",
+          "मुलांच्या काळजीसाठी ५ स्टार.",
+          "मनापासून धन्यवाद!"
+        ]
+      },
+      hi: {
+        o: [
+          "बच्चों के लिए बहुत ही प्यारे और अनुभवी डॉक्टर हैं।",
+          "हमारा बच्चा यहां बिल्कुल आराम से और बिना डरे बैठा।",
+          "बहुत शांत स्वभाव के और केयरिंग चाइल्ड स्पेशलिस्ट हैं।",
+          "वैक्सीनेशन और रूटीन चेकअप के लिए भरोसेमंद क्लिनिक।",
+          "साफ सुथरा, बच्चों के लायक माहौल और विनम्र स्टाफ।",
+          "परेशान माता पिता को बड़े प्यार से समझाते हैं।",
+          "बच्चों की सेहत के लिए हमारी हमेशा पहली पसंद।",
+          "अच्छा व्यवहार और हर बार सटीक जांच मिलती है।",
+          "वैक्सीनेशन विजिट बहुत आसानी से और बिना तनाव के हुई।",
+          "इस इलाके में बच्चों के लिए सबसे अच्छा क्लिनिक।"
+        ],
+        m: [
+          "रोते या घबराते बच्चों को बहुत प्यार से संभालते हैं।",
+          "बुखार, खानपान और दवा की मात्रा आसान भाषा में बताते हैं।",
+          "जरूरत न हो तो भारी एंटीबायोटिक बिल्कुल नहीं लिखते।",
+          "टीकाकरण का रिकॉर्ड बहुत सही से रखा जाता है।",
+          "क्लिनिक बच्चों के लिए साफ और सुरक्षित रहता है।",
+          "बिना जल्दीबाजी के माता पिता के हर सवाल का जवाब देते हैं।",
+          "वजन और हाइट चेक करते समय स्टाफ बहुत नरमी से पेश आता है।",
+          "परिवार के बैठने की जगह अच्छी और साफ है।",
+          "फीस काफी सही और वाजिब है।",
+          "सही और हल्की दवा से बच्चा जल्दी ठीक हो गया।"
+        ],
+        c: [
+          "सभी पैरेंट्स को जरूर सलाह दूंगा।",
+          "बच्चों की अच्छी केयर के लिए 5 स्टार।",
+          "दिल से धन्यवाद!"
+        ]
+      }
+    },
+
+    gynecologist: {
+      en: {
+        o: [
+          "Very supportive and compassionate gynecologist.",
+          "Felt completely safe and respected here.",
+          "Clean, private, and welcoming women's clinic.",
+          "Calm doctor who listens without rushing.",
+          "Excellent care throughout our pregnancy journey.",
+          "Honest guidance with genuine empathy.",
+          "Trustworthy specialist for women's health.",
+          "Kind nursing staff and peaceful clinic.",
+          "Clear answers for every small concern.",
+          "Very comfortable and reassuring consultation."
+        ],
+        m: [
+          "Explains reports and options in simple, reassuring words.",
+          "Privacy and dignity are respected at every step.",
+          "Avoids unnecessary scans or extra medications.",
+          "Supports normal wellness and healthy routines first.",
+          "Staff stays polite and helpful on every follow-up.",
+          "Waiting area is clean, quiet, and comfortable.",
+          "Appointment timings help avoid long waits.",
+          "Available patiently for urgent doubts when needed.",
+          "Fees are transparent and fair for families.",
+          "Felt genuinely cared for during every visit."
+        ],
+        c: [
+          "Highly recommended clinic for women.",
+          "Five stars for warmth and care.",
+          "Truly grateful to the doctor."
+        ]
+      },
+      mr: {
+        o: [
+          "खूप समजूतदार आणि प्रेमळ स्त्रीरोग तज्ज्ञ आहेत.",
+          "इथे खूप सुरक्षित आणि आदराचे वातावरण वाटले.",
+          "स्वच्छ, खाजगी आणि प्रसन्न महिला क्लिनिक आहे.",
+          "घाई न करता पूर्ण म्हणणे शांतपणे ऐकून घेतात.",
+          "गरोदरपणातील संपूर्ण प्रवासात उत्तम मार्गदर्शन मिळाले.",
+          "प्रामाणिक सल्ला आणि आपुलकीची वागणूक मिळते.",
+          "महिलांच्या आरोग्यासाठी अत्यंत विश्वासार्ह डॉक्टर.",
+          "नर्सिंग स्टाफ खूप प्रेमळ असून वातावरण शांत आहे.",
+          "प्रत्येक लहान शंकेचे अगदी स्पष्ट उत्तर मिळते.",
+          "तपासणीदरम्यान खूप धीर आणि समाधान वाटले."
+        ],
+        m: [
+          "रिपोर्ट्स आणि पुढील पर्याय सोप्या भाषेत समजावतात.",
+          "प्रत्येक टप्प्यावर रुग्णाच्या गोपनीयतेची काळजी घेतात.",
+          "विनाकारण अनावश्यक स्कॅन किंवा औषधे सांगत नाहीत.",
+          "चांगला आहार आणि नैसर्गिक काळजीवर भर देतात.",
+          "प्रत्येक फॉलो-अपवेळी स्टाफ आपुलकीने मदत करतो.",
+          "वेटिंग एरिया स्वच्छ, शांत आणि आरामदायक असतो.",
+          "अपॉइंटमेंटमुळे जास्त वेळ थांबावे लागत नाही.",
+          "गरजेच्या वेळी तातडीच्या शंकेसाठीही सहकार्य करतात.",
+          "फी आणि उपचाराचा खर्च अगदी पारदर्शक आहे.",
+          "प्रत्येक भेटीत घरच्यासारखी काळजी घेतल्याचे जाणवते."
+        ],
+        c: [
+          "महिलांसाठी नक्कीच शिफारस करतो.",
+          "प्रेमळ सेवेसाठी ५ स्टार.",
+          "डॉक्टरांचे मनापासून आभार."
+        ]
+      },
+      hi: {
+        o: [
+          "बहुत ही सपोर्टिव और समझदार गायनेकोलॉजिस्ट हैं।",
+          "यहां बहुत सुरक्षित और सम्मानजनक माहौल महसूस हुआ।",
+          "साफ, प्राइवेट और अच्छा वुमेंस क्लिनिक है।",
+          "बिना जल्दीबाजी के हर बात शांत होकर सुनती हैं।",
+          "प्रेग्नेंसी के पूरे सफर में बेहतरीन देखभाल मिली।",
+          "ईमानदार सलाह और बहुत अपनापन मिलता है।",
+          "महिलाओं की सेहत के लिए भरोसेमंद स्पेशलिस्ट हैं।",
+          "नर्सिंग स्टाफ बहुत विनम्र है और क्लिनिक शांत है।",
+          "हर छोटी चिंता का साफ और सही जवाब मिलता है।",
+          "कंसल्टेशन के दौरान बहुत सुकून और भरोसा मिला।"
+        ],
+        m: [
+          "रिपोर्ट्स और इलाज के ऑप्शन आसान भाषा में समझाती हैं।",
+          "हर कदम पर प्राइवेसी और सम्मान का ध्यान रखा जाता है।",
+          "बेवजह के टेस्ट या फालतू दवाइयां नहीं लिखतीं।",
+          "अच्छी डाइट और सेहतमंद रूटीन पर जोर देती हैं।",
+          "हर फॉलो-अप में स्टाफ प्यार से मदद करता है।",
+          "वेटिंग एरिया साफ, शांत और आरामदायक रहता है।",
+          "अपॉइंटमेंट से ज्यादा देर इंतजार नहीं करना पड़ता।",
+          "जरूरत पड़ने पर जरूरी सवालों में तुरंत मदद मिलती है।",
+          "फीस साफ और परिवार के बजट में सही है।",
+          "हर विजिट पर अपनापन और अच्छी देखभाल महसूस होती है।"
+        ],
+        c: [
+          "महिलाओं के लिए जरूर सलाह दूंगी।",
+          "अच्छी केयर के लिए 5 स्टार।",
+          "डॉक्टर का दिल से धन्यवाद।"
+        ]
+      }
+    },
+
+    orthopedic: {
+      en: {
+        o: [
+          "Very skilled and honest orthopedic doctor.",
+          "Got real relief from my back and joint pain.",
+          "Clean orthopedic clinic with helpful staff.",
+          "Trustworthy specialist for bone and joint care.",
+          "Clear explanation of X-rays and recovery plan.",
+          "No rushing into surgery, practical care first.",
+          "Great experience during my injury follow-up.",
+          "Kind behavior with elderly patients too.",
+          "Smooth appointment and neat clinic setup.",
+          "Feeling much more mobile after treatment."
+        ],
+        m: [
+          "Shows X-rays clearly and explains the actual issue.",
+          "Suggests simple exercises along with medicines.",
+          "Avoids unnecessary surgery unless truly required.",
+          "Staff helps elderly patients walk in comfortably.",
+          "Follow-up guidance keeps recovery on track.",
+          "Reasonable specialist fees and clear advice.",
+          "Waiting area has comfortable seating for pain relief.",
+          "Accurate diagnosis for knee, shoulder, and spine issues.",
+          "Treats sports injuries with practical rehab steps.",
+          "Quick and organized clinic flow."
+        ],
+        c: [
+          "Highly recommended for joint care.",
+          "Five stars for honest advice.",
+          "Moving pain-free again!"
+        ]
+      },
+      mr: {
+        o: [
+          "खूप अनुभवी आणि प्रामाणिक ऑर्थोपेडिक डॉक्टर आहेत.",
+          "माझ्या पाठदुखी आणि सांधेदुखीवर खूप चांगला आराम मिळाला.",
+          "स्वच्छ क्लिनिक आणि मदतगार स्टाफ आहे.",
+          "हाडे व सांध्यांच्या उपचारांसाठी विश्वासार्ह डॉक्टर.",
+          "एक्स-रे आणि उपचाराचा प्लॅन अगदी स्पष्ट समजावतात.",
+          "घाईने ऑपरेशन न सांगता आधी योग्य उपचार करतात.",
+          "दुखापतीनंतरच्या फॉलो-अपचा अनुभव खूप छान आला.",
+          "ज्येष्ठ नागरिकांशी खूप आदराने आणि काळजीने वागतात.",
+          "अपॉइंटमेंट आणि क्लिनिकचे नियोजन खूप चांगले आहे.",
+          "उपचारानंतर आता हालचाल खूप सहज होत आहे."
+        ],
+        m: [
+          "एक्स-रे दाखवून नक्की काय त्रास आहे ते समजावून सांगतात.",
+          "औषधांसोबतच साधे व्यायामही करायला सांगतात.",
+          "अगदी गरज असेल तरच शस्त्रक्रियेचा सल्ला देतात.",
+          "वयोवृद्ध रुग्णांना आत येण्यास स्टाफ लगेच मदत करतो.",
+          "फॉलो-अपवेळी प्रगती नीट तपासून पुढचा सल्ला देतात.",
+          "स्पेशालिस्ट असूनही फी खूप योग्य आहे.",
+          "बसण्याची जागा दुखणाऱ्या रुग्णांसाठी आरामदायक आहे.",
+          "गुडघा, खांदा आणि कंबरदुखीचे अचूक निदान करतात.",
+          "स्पोर्ट्स इंज्युरीसाठी चांगले मार्गदर्शन मिळते.",
+          "कमी वेटिंग टाइम आणि व्यवस्थित सेवा आहे."
+        ],
+        c: [
+          "सांधेदुखीसाठी नक्की शिफारस करतो.",
+          "प्रामाणिक मार्गदर्शनासाठी ५ स्टार.",
+          "आता त्रास बराच कमी झाला आहे!"
+        ]
+      },
+      hi: {
+        o: [
+          "बहुत कुशल और ईमानदार ऑर्थोपेडिक डॉक्टर हैं।",
+          "कमर और जोड़ों के दर्द में बहुत अच्छा आराम मिला।",
+          "साफ क्लिनिक और मददगार स्टाफ है।",
+          "हड्डी और जोड़ों के इलाज के लिए भरोसेमंद डॉक्टर।",
+          "एक्स-रे और रिकवरी प्लान बहुत साफ समझाते हैं।",
+          "बेवजह सर्जरी की जल्दबाजी नहीं करते, सही इलाज देते हैं।",
+          "चोट के बाद फॉलो-अप में बहुत अच्छा अनुभव रहा।",
+          "बुजुर्ग मरीजों के साथ बहुत अच्छे से पेश आते हैं।",
+          "अपॉइंटमेंट और क्लिनिक व्यवस्था बढ़िया है।",
+          "इलाज के बाद अब चलने फिरने में बहुत आराम है।"
+        ],
+        m: [
+          "एक्स-रे दिखाकर असली दिक्कत आसान भाषा में बताते हैं।",
+          "दवा के साथ हल्की एक्सरसाइज भी जरूर सुझाते हैं।",
+          "सिर्फ जरूरी होने पर ही ऑपरेशन की सलाह देते हैं।",
+          "बुजुर्ग मरीजों को अंदर लाने में स्टाफ मदद करता है।",
+          "फॉलो-अप में सुधार देखकर आगे का रूटीन बताते हैं।",
+          "स्पेशलिस्ट की फीस बिल्कुल वाजिब है।",
+          "दर्द वाले मरीजों के लिए आरामदायक बैठने की जगह है।",
+          "घुटने, कंधे और रीढ़ की दिक्कत की सही जांच होती है।",
+          "स्पोर्ट्स इंजरी के लिए सही रिहैब सलाह मिलती है।",
+          "कम इंतजार और व्यवस्थित क्लिनिक है।"
+        ],
+        c: [
+          "जोड़ों के दर्द के लिए जरूर दिखाएं।",
+          "ईमानदार सलाह के लिए 5 स्टार।",
+          "दर्द में काफी राहत मिली!"
+        ]
+      }
+    },
+
+    eye_clinic: {
+      en: {
+        o: [
+          "Thorough eye checkup with modern machines.",
+          "Very polite and experienced eye specialist.",
+          "Clean, bright, and well-organized eye clinic.",
+          "Happy with my vision test and prescription.",
+          "Trustworthy clinic for the whole family's eyes.",
+          "Smooth checkup with minimal waiting time.",
+          "Honest advice on glasses and eye care.",
+          "Gentle care for elderly patients and kids.",
+          "Accurate power testing and clear guidance.",
+          "Great experience from desk to doctor."
+        ],
+        m: [
+          "Every eye test result was explained simply.",
+          "Digital eye strain tips were genuinely useful.",
+          "Does not rush the final glasses power check.",
+          "Cataract and retina doubts were answered patiently.",
+          "Equipment looks updated and carefully maintained.",
+          "Staff guides you kindly from one room to another.",
+          "No pressure to buy expensive lenses at the counter.",
+          "Consultation fees feel fair and transparent.",
+          "Comfortable waiting area with easy access.",
+          "New glasses felt super clear right from day one."
+        ],
+        c: [
+          "Highly recommended eye clinic.",
+          "Five stars for accurate testing.",
+          "Very happy with the clear vision."
+        ]
+      },
+      mr: {
+        o: [
+          "आधुनिक मशिन्सनी डोळ्यांची अगदी अचूक तपासणी झाली.",
+          "खूप नम्र आणि अनुभवी नेत्ररोग तज्ज्ञ आहेत.",
+          "स्वच्छ आणि व्यवस्थित डोळ्यांचे क्लिनिक आहे.",
+          "नंबर तपासणी आणि चष्म्याच्या सल्ल्यावर खूश आहे.",
+          "संपूर्ण कुटुंबाच्या डोळ्यांसाठी विश्वासार्ह क्लिनिक.",
+          "कमी वेळात अगदी शांतपणे तपासणी पूर्ण झाली.",
+          "चष्मा आणि डोळ्यांच्या काळजीबद्दल प्रामाणिक सल्ला मिळाला.",
+          "ज्येष्ठ नागरिक आणि लहान मुलांची विशेष काळजी घेतात.",
+          "अचूक नंबर काढला जातो आणि स्पष्ट माहिती देतात.",
+          "रिसेप्शनपासून डॉक्टरांपर्यंत खूप छान अनुभव आला."
+        ],
+        m: [
+          "प्रत्येक टेस्टचा रिपोर्ट सोप्या भाषेत समजावून सांगतात.",
+          "मोबाईल व लॅपटॉप वापरणाऱ्यांसाठी उपयुक्त टिप्स दिल्या.",
+          "डोळ्यांचा नंबर काढताना अजिबात घाई करत नाहीत.",
+          "मोतीबिंदू आणि पडद्याबद्दलच्या शंका शांतपणे दूर करतात.",
+          "सर्व तपासणी उपकरणे आधुनिक व स्वच्छ आहेत.",
+          "स्टाफ प्रत्येक खोलीत आपुलकीने मार्गदर्शन करतो.",
+          "महागड्या लेन्स घेण्यासाठी कोणताही दबाव नसतो.",
+          "तपासणीची फी अगदी योग्य आणि पारदर्शक आहे.",
+          "बसण्याची जागा आरामदायक आणि हवेशीर आहे.",
+          "नवीन चष्मा पहिल्या दिवसापासून एकदम स्पष्ट दिसत आहे."
+        ],
+        c: [
+          "डोळ्यांच्या तपासणीसाठी नक्की भेट द्या.",
+          "अचूक तपासणीसाठी ५ स्टार.",
+          "खूप समाधानी आहोत."
+        ]
+      },
+      hi: {
+        o: [
+          "आधुनिक मशीनों से आंखों की बहुत सटीक जांच हुई।",
+          "बहुत विनम्र और अनुभवी आई स्पेशलिस्ट हैं।",
+          "साफ सुथरा और अच्छे से व्यवस्थित आई क्लिनिक है।",
+          "विजन टेस्ट और चश्मे के नंबर से बहुत खुश हूं।",
+          "पूरे परिवार की आंखों के लिए भरोसेमंद क्लिनिक।",
+          "कम इंतजार में आराम से पूरा चेकअप हो गया।",
+          "चश्मे और आंखों की देखभाल पर ईमानदार सलाह मिली।",
+          "बुजुर्गों और बच्चों की बहुत अच्छे से केयर होती है।",
+          "नंबर बिल्कुल सही निकलता है और साफ जानकारी मिलती है।",
+          "रिसेप्शन से डॉक्टर तक बहुत अच्छा अनुभव रहा।"
+        ],
+        m: [
+          "हर जांच की रिपोर्ट बहुत आसान भाषा में समझाते हैं।",
+          "स्क्रीन टाइम से आंखों के बचाव के अच्छे टिप्स दिए।",
+          "चश्मे का नंबर जांचते समय बिल्कुल जल्दी नहीं करते।",
+          "मोतियाबिंद और रेटिना से जुड़े हर सवाल का जवाब मिला।",
+          "सारी मशीनें नई और साफ सुथरी रहती हैं।",
+          "स्टाफ हर टेस्ट में प्यार से गाइड करता है।",
+          "महंगे लेंस खरीदने का कोई दबाव नहीं डाला जाता।",
+          "कंसल्टेशन फीस बिल्कुल सही और साफ है।",
+          "वेटिंग एरिया साफ और आरामदायक है।",
+          "नया चश्मा पहले ही दिन से बिल्कुल साफ दिख रहा है।"
+        ],
+        c: [
+          "आंखों के चेकअप के लिए जरूर आएं।",
+          "सही जांच के लिए 5 स्टार।",
+          "बहुत अच्छा अनुभव रहा।"
+        ]
+      }
+    },
+
+    ent: {
+      en: {
+        o: [
+          "Very effective and polite ENT specialist.",
+          "Quick relief from my sinus and throat issue.",
+          "Clean ENT clinic with modern checkup tools.",
+          "Honest diagnosis and clear guidance.",
+          "Comfortable visit with minimal waiting.",
+          "Trustworthy specialist for ear, nose, and throat.",
+          "Patiently listened to my hearing concern.",
+          "Good clinic for both adults and children.",
+          "Simple medicines that worked fast.",
+          "Calm and respectful consultation experience."
+        ],
+        m: [
+          "Explains ear and throat issues clearly before treating.",
+          "Avoids unnecessary procedures and heavy doses.",
+          "Tools are kept clean and properly sanitized.",
+          "Ear cleaning was gentle and completely painless.",
+          "Follow-up instructions were easy to understand.",
+          "Desk staff manages appointments politely.",
+          "Fees are fair and clearly communicated.",
+          "Helpful tips shared for seasonal allergies.",
+          "Quick relief from recurring cold and ear pain.",
+          "Neat seating area with calm ambiance."
+        ],
+        c: [
+          "Highly recommended ENT clinic.",
+          "Five stars for clear diagnosis.",
+          "Feeling much better now!"
+        ]
+      },
+      mr: {
+        o: [
+          "खूप अनुभवी आणि नम्र कान-नाक-घसा तज्ज्ञ आहेत.",
+          "सायनस आणि घसादुखीवर लगेच छान आराम मिळाला.",
+          "स्वच्छ आणि आधुनिक उपकरणे असलेले ENT क्लिनिक.",
+          "अचूक निदान आणि अगदी स्पष्ट मार्गदर्शन मिळाले.",
+          "कमी वेटिंग टाइममुळे भेट अगदी सहज झाली.",
+          "कान, नाक व घशाच्या त्रासासाठी विश्वासार्ह डॉक्टर.",
+          "ऐकण्याच्या समस्येबद्दल शांतपणे ऐकून तपासणी केली.",
+          "लहान मुले आणि मोठे दोघांसाठी उत्तम क्लिनिक.",
+          "साध्या पण गुणकारी औषधांनी लवकर बरे वाटले.",
+          "तपासणीचा अनुभव खूप शांत आणि आदराचा होता."
+        ],
+        m: [
+          "उपचार सुरू करण्याआधी त्रासाचे कारण नीट सांगतात.",
+          "विनाकारण मोठे उपचार किंवा जड डोस देत नाहीत.",
+          "तपासणीची सर्व साधने स्वच्छ व निर्जंतुक असतात.",
+          "कान साफ करताना अजिबात त्रास झाला नाही.",
+          "औषधांबद्दल आणि काळजीबद्दल स्पष्ट माहिती देतात.",
+          "रिसेप्शन स्टाफ अपॉइंटमेंट व्यवस्थित सांभाळतो.",
+          "फी योग्य आणि सर्वसामान्यांना परवडणारी आहे.",
+          "हवामान बदलातील अ‍ॅलर्जीसाठी चांगल्या टिप्स दिल्या.",
+          "वारंवार होणारी सर्दी आणि कानदुखीवर छान गुण आला.",
+          "बसण्याची जागा स्वच्छ आणि शांत असते."
+        ],
+        c: [
+          "ENT उपचारासाठी नक्की शिफारस करतो.",
+          "अचूक निदानासाठी ५ स्टार.",
+          "आता खूप बरे वाटत आहे!"
+        ]
+      },
+      hi: {
+        o: [
+          "बहुत अच्छे और विनम्र ENT स्पेशलिस्ट हैं।",
+          "साइनस और गले की दिक्कत में जल्दी आराम मिल गया।",
+          "साफ क्लिनिक और आधुनिक जांच उपकरण हैं।",
+          "सही जांच और साफ मार्गदर्शन मिला।",
+          "कम इंतजार में आराम से विजिट पूरी हुई।",
+          "कान, नाक और गले के लिए भरोसेमंद डॉक्टर हैं।",
+          "सुनने की समस्या को ध्यान से सुनकर जांच की गई।",
+          "बड़ों और बच्चों दोनों के लिए अच्छा क्लिनिक है।",
+          "हल्की और सही दवाओं से जल्दी राहत मिली।",
+          "बहुत शांत और सम्मानजनक अनुभव रहा।"
+        ],
+        m: [
+          "इलाज से पहले दिक्कत की वजह साफ बताते हैं।",
+          "फालतू प्रोसीजर या भारी दवाइयां नहीं देते।",
+          "सारे औजार साफ और सैनिटाइज्ड रहते हैं।",
+          "कान की सफाई बहुत आराम से और बिना दर्द के हुई।",
+          "आगे की देखभाल बहुत आसान भाषा में समझाते हैं।",
+          "रिसेप्शन स्टाफ अपॉइंटमेंट अच्छे से संभालता है।",
+          "फीस सही और वाजिब है।",
+          "मौसमी एलर्जी से बचने के अच्छे टिप्स दिए।",
+          "बार बार होने वाले जुकाम और कान दर्द में आराम मिला।",
+          "वेटिंग एरिया साफ और शांत रहता है।"
+        ],
+        c: [
+          "ENT इलाज के लिए जरूर आएं।",
+          "सही जांच के लिए 5 स्टार।",
+          "अब काफी बेहतर महसूस हो रहा है!"
+        ]
+      }
+    },
+
+    physiotherapy: {
+      en: {
+        o: [
+          "Excellent physiotherapy clinic with real results.",
+          "Got huge relief from my stiff neck and back.",
+          "Very supportive and skilled physiotherapist.",
+          "Clean, spacious, and calming rehab center.",
+          "Personal attention during every single session.",
+          "Noticeable improvement after just a few visits.",
+          "Great place for post-injury recovery.",
+          "Encouraging team that keeps you motivated.",
+          "Honest session plans without extra push.",
+          "Best physiotherapy care in the area."
+        ],
+        m: [
+          "Exercises are demonstrated step by step clearly.",
+          "Focuses on posture and long-term strength.",
+          "Machines and therapy beds are kept spotless.",
+          "Home exercise chart is simple to follow daily.",
+          "Appointments start right on time every day.",
+          "Helps nicely with frozen shoulder and knee pain.",
+          "Gentle pace adjusted to your pain comfort level.",
+          "Reasonable per-session and package charges.",
+          "Tracks mobility progress closely each week.",
+          "Warm and respectful care for senior citizens."
+        ],
+        c: [
+          "Highly recommended for recovery.",
+          "Five stars for personal attention.",
+          "Back to normal movement happily!"
+        ]
+      },
+      mr: {
+        o: [
+          "खूप चांगला परिणाम देणारे फिजिओथेरपी क्लिनिक आहे.",
+          "मान आणि कंबरदुखीमध्ये खूप मोठा आराम मिळाला.",
+          "खूप कुशल आणि सपोर्टिव्ह फिजिओथेरपिस्ट आहेत.",
+          "स्वच्छ, मोकळे आणि सकारात्मक वातावरण असलेले सेंटर.",
+          "प्रत्येक सेशनमध्ये वैयक्तिक लक्ष दिले जाते.",
+          "काही सेशन्समध्येच खूप चांगला फरक जाणवला.",
+          "दुखापतीनंतर लवकर बरे होण्यासाठी उत्तम ठिकाण.",
+          "टीम खूप प्रोत्साहन देते आणि काळजी घेते.",
+          "विनाकारण जास्तीचे सेशन्स न सांगता प्रामाणिक सल्ला देतात.",
+          "या भागातील सर्वोत्तम फिजिओथेरपी सेंटर आहे."
+        ],
+        m: [
+          "प्रत्येक व्यायाम स्वतः करून दाखवून शिकवतात.",
+          "योग्य पोश्चर आणि दीर्घकालीन मजबुतीवर भर देतात.",
+          "मशिन्स आणि थेरपी बेड्स नेहमी स्वच्छ असतात.",
+          "घरी करण्याचे व्यायाम अगदी सोपे व स्पष्ट असतात.",
+          "सेशन दररोज वेळेवर सुरू होते.",
+          "फ्रोजन शोल्डर आणि गुडघेदुखीवर खूप छान गुण आला.",
+          "दुखण्यानुसार व्यायामाची गती योग्य ठेवतात.",
+          "फी आणि पॅकेजचे दर खूप योग्य आहेत.",
+          "दर आठवड्याला प्रगतीची नीट नोंद ठेवतात.",
+          "ज्येष्ठ नागरिकांशी खूप प्रेमाने वागतात."
+        ],
+        c: [
+          "लवकर बरे होण्यासाठी नक्की शिफारस करतो.",
+          "वैयक्तिक लक्षासाठी ५ स्टार.",
+          "आता पुन्हा सहज हालचाल होत आहे!"
+        ]
+      },
+      hi: {
+        o: [
+          "बहुत ही असरदार फिजियोथेरेपी क्लिनिक है।",
+          "गर्दन और कमर दर्द में बहुत बड़ा आराम मिला।",
+          "बहुत कुशल और सपोर्टिव फिजियोथेरेपिस्ट हैं।",
+          "साफ, खुला और शांत माहौल वाला रिहैब सेंटर है।",
+          "हर सेशन में पूरा व्यक्तिगत ध्यान दिया जाता है।",
+          "कुछ ही सेशन में साफ सुधार दिखने लगा।",
+          "चोट के बाद रिकवरी के लिए बहुत बढ़िया जगह है।",
+          "टीम बहुत हौसला बढ़ाती है और अच्छे से गाइड करती है।",
+          "बेवजह ज्यादा सेशन नहीं बताते, ईमानदार सलाह देते हैं।",
+          "इस इलाके का सबसे अच्छा फिजियोथेरेपी सेंटर।"
+        ],
+        m: [
+          "हर एक्सरसाइज को सामने करके अच्छे से सिखाते हैं।",
+          "सही पोश्चर और लंबी मजबूती पर ध्यान देते हैं।",
+          "मशीनें और थेरेपी बेड बिल्कुल साफ रहते हैं।",
+          "घर की एक्सरसाइज का चार्ट समझना बहुत आसान है।",
+          "हर दिन समय पर सेशन शुरू हो जाता है।",
+          "फ्रोजन शोल्डर और घुटने के दर्द में बढ़िया फायदा हुआ।",
+          "दर्द के हिसाब से आरामदायक रफ्तार रखते हैं।",
+          "सेशन और पैकेज की फीस बिल्कुल सही है।",
+          "हर हफ्ते सुधार को अच्छे से ट्रैक करते हैं।",
+          "बुजुर्गों के साथ बहुत सम्मान से पेश आते हैं।"
+        ],
+        c: [
+          "रिकवरी के लिए जरूर सलाह दूंगा।",
+          "व्यक्तिगत ध्यान के लिए 5 स्टार।",
+          "अब फिर से आराम से काम हो रहा है!"
+        ]
+      }
+    },
+
+    cardiology: {
+      en: {
+        o: [
+          "Very reassuring and experienced cardiologist.",
+          "Clean heart clinic with calm, helpful staff.",
+          "Honest advice without creating unnecessary fear.",
+          "Trustworthy heart specialist for our family.",
+          "Thorough checkup and clear explanation.",
+          "Felt completely safe during the consultation.",
+          "Good attention to blood pressure and heart care.",
+          "Well-organized diagnostic and report process.",
+          "Respectful behavior with patients and family.",
+          "Grateful for the thoughtful cardiac guidance."
+        ],
+        m: [
+          "Explains ECG and test reports in simple language.",
+          "Focuses on prevention instead of unnecessary procedures.",
+          "Shares practical diet, walking, and lifestyle tips.",
+          "Staff treats senior citizens with gentle patience.",
+          "Waiting area stays calm and comfortable.",
+          "Clear medication schedule written neatly.",
+          "Follow-up visits track BP and progress closely.",
+          "Fair specialist consultation charges.",
+          "Takes time to answer family questions calmly.",
+          "Reassuring guidance eased all our worries."
+        ],
+        c: [
+          "Highly recommended for heart checkups.",
+          "Five stars for honest care.",
+          "Truly thankful to the doctor."
+        ]
+      },
+      mr: {
+        o: [
+          "खूप धीर देणारे आणि अनुभवी हृदयरोग तज्ज्ञ आहेत.",
+          "स्वच्छ हार्ट क्लिनिक आणि शांत, मदतगार स्टाफ.",
+          "अजिबात न घाबरवता प्रामाणिक सल्ला देतात.",
+          "आमच्या कुटुंबासाठी विश्वासार्ह हार्ट स्पेशलिस्ट.",
+          "तपासणी खूप बारकाईने आणि स्पष्टपणे केली जाते.",
+          "भेटीदरम्यान खूप सुरक्षित आणि निश्चिंत वाटले.",
+          "रक्तदाब आणि हृदयाच्या काळजीकडे नीट लक्ष देतात.",
+          "चाचण्या आणि रिपोर्ट्सचे नियोजन खूप चांगले आहे.",
+          "रुग्ण आणि नातेवाईकांशी खूप आदराने बोलतात.",
+          "त्यांच्या मार्गदर्शनाबद्दल मनापासून धन्यवाद."
+        ],
+        m: [
+          "ECG आणि रिपोर्ट्स अगदी सोप्या भाषेत समजावून सांगतात.",
+          "अनावश्यक उपचार न सांगता प्रतिबंधावर भर देतात.",
+          "आहार, चालणे आणि जीवनशैलीबद्दल योग्य सल्ला देतात.",
+          "ज्येष्ठ नागरिकांशी स्टाफ खूप शांतपणे व आदराने वागतो.",
+          "बसण्याची जागा शांत आणि आरामदायक असते.",
+          "गोळ्यांच्या वेळा अगदी स्पष्ट लिहून देतात.",
+          "फॉलो-अपमध्ये बीपी आणि प्रकृतीची नीट नोंद ठेवतात.",
+          "स्पेशालिस्ट असूनही फी खूप योग्य आहे.",
+          "कुटुंबाला शंका विचारायला पूर्ण वेळ देतात.",
+          "योग्य सल्ल्यामुळे मनातील सर्व भीती दूर झाली."
+        ],
+        c: [
+          "हृदयरोग तपासणीसाठी नक्की शिफारस करतो.",
+          "प्रामाणिक सेवेसाठी ५ स्टार.",
+          "मनापासून आभार."
+        ]
+      },
+      hi: {
+        o: [
+          "बहुत ही भरोसा देने वाले और अनुभवी कार्डियोलॉजिस्ट हैं।",
+          "साफ हार्ट क्लिनिक और शांत स्वभाव का स्टाफ है।",
+          "बिना डराए बहुत ईमानदार और सही सलाह देते हैं।",
+          "हमारे परिवार के लिए भरोसेमंद हार्ट स्पेशलिस्ट हैं।",
+          "चेकअप बहुत ध्यान से और साफ तरीके से होता है।",
+          "विजिट के दौरान पूरा भरोसा और सुकून मिला।",
+          "बीपी और दिल की देखभाल पर अच्छा ध्यान देते हैं।",
+          "जांच और रिपोर्ट्स की व्यवस्था बहुत अच्छी है।",
+          "मरीज और परिवार से बहुत सम्मान से बात करते हैं।",
+          "सही मार्गदर्शन के लिए दिल से धन्यवाद।"
+        ],
+        m: [
+          "ECG और रिपोर्ट्स को बहुत सरल भाषा में समझाते हैं।",
+          "बेवजह के प्रोसीजर नहीं बताते, बचाव पर जोर देते हैं।",
+          "सही खानपान, वॉक और रूटीन की सलाह देते हैं।",
+          "बुजुर्ग मरीजों के साथ स्टाफ बहुत प्यार से पेश आता है।",
+          "वेटिंग एरिया शांत और आरामदायक रहता है।",
+          "दवाओं का समय बहुत साफ लिखकर देते हैं।",
+          "फॉलो-अप में बीपी और सेहत का सही रिकॉर्ड रखते हैं।",
+          "स्पेशलिस्ट कंसल्टेशन की फीस बिल्कुल सही है।",
+          "परिवार के सवालों के लिए पूरा समय देते हैं।",
+          "सही सलाह से परिवार को बड़ी तसल्ली मिली।"
+        ],
+        c: [
+          "हार्ट चेकअप के लिए जरूर आएं।",
+          "ईमानदार सलाह के लिए 5 स्टार।",
+          "डॉक्टर साहब का दिल से शुक्रिया।"
+        ]
+      }
+    },
+
+    ayurveda: {
+      en: {
+        o: [
+          "Very authentic and peaceful Ayurvedic clinic.",
+          "Natural treatment worked gently and well.",
+          "Experienced Ayurvedic doctor with deep knowledge.",
+          "Clean and calming wellness clinic.",
+          "Happy with the holistic care received here.",
+          "Genuine Ayurvedic guidance without gimmicks.",
+          "Felt lighter and healthier after the course.",
+          "Great place for natural lifestyle healing.",
+          "Polite staff and neat therapy rooms.",
+          "Traditional care explained in a modern, clear way."
+        ],
+        m: [
+          "Takes time to understand body type and daily routine.",
+          "Diet and sleep tips were practical and easy to follow.",
+          "Medicines are authentic and gentle on the stomach.",
+          "Panchakarma and therapies feel deeply relaxing.",
+          "Focuses on long-term root cause balance.",
+          "Therapy rooms and linens stay spotless.",
+          "Charges are fair with clear treatment timelines.",
+          "No exaggerated claims or pushy medicine sales.",
+          "Helps nicely with digestion, stress, and joint stiffness.",
+          "Doctor tracks progress kindly on follow-ups."
+        ],
+        c: [
+          "Highly recommended for natural care.",
+          "Five stars for authentic Ayurveda.",
+          "Feeling much better already."
+        ]
+      },
+      mr: {
+        o: [
+          "खूप अस्सल आणि शांत आयुर्वेदिक क्लिनिक आहे.",
+          "नैसर्गिक उपचारांनी हळूहळू खूप छान आराम मिळाला.",
+          "खूप अनुभवी आणि जाणकार आयुर्वेदिक डॉक्टर आहेत.",
+          "स्वच्छ आणि प्रसन्न वातावरण असलेले क्लिनिक.",
+          "इथल्या नैसर्गिक उपचार पद्धतीवर खूप खूश आहे.",
+          "कोणताही दिखावा न करता प्रामाणिक मार्गदर्शन मिळते.",
+          "उपचारांनंतर शरीर खूप हलके आणि फ्रेश वाटत आहे.",
+          "आरोग्यपूर्ण जीवनशैलीसाठी खूप चांगले ठिकाण आहे.",
+          "स्टाफ नम्र आहे आणि पंचकर्म रूम्स स्वच्छ आहेत.",
+          "आयुर्वेदाचे महत्त्व अगदी सोप्या भाषेत समजावून सांगतात."
+        ],
+        m: [
+          "प्रकृती आणि दिनचर्या नीट समजून घेऊन उपचार देतात.",
+          "आहार व झोपेबद्दलचे नियम पाळायला अगदी सोपे आहेत.",
+          "दिलेली औषधे अस्सल असून पोटावर त्रास देत नाहीत.",
+          "पंचकर्म आणि मसाज खूप आरामदायक वाटतात.",
+          "तात्पुरत्या आरामापेक्षा मूळ कारण दूर करण्यावर भर.",
+          "थेरपी रूम्स आणि टॉवेल्स नेहमी स्वच्छ असतात.",
+          "फी योग्य असून उपचाराचा कालावधी आधीच सांगतात.",
+          "अनावश्यक औषधे घेण्याचा अजिबात आग्रह करत नाहीत.",
+          "पचन, ताण आणि सांधेदुखीवर खूप चांगला गुण आला.",
+          "फॉलो-अपवेळी प्रगतीची आपुलकीने चौकशी करतात."
+        ],
+        c: [
+          "नैसर्गिक उपचारांसाठी नक्की शिफारस करतो.",
+          "अस्सल आयुर्वेदासाठी ५ स्टार.",
+          "मनापासून धन्यवाद."
+        ]
+      },
+      hi: {
+        o: [
+          "बहुत असली और शांत आयुर्वेदिक क्लिनिक है।",
+          "नेचुरल इलाज से धीरे धीरे बहुत अच्छा आराम मिला।",
+          "अनुभवी और जानकार आयुर्वेदिक डॉक्टर हैं।",
+          "साफ और सुकून देने वाला वेलनेस क्लिनिक है।",
+          "यहां के प्राकृतिक इलाज से बहुत खुश हूं।",
+          "बिना किसी दिखावे के ईमानदार सलाह मिलती है।",
+          "कोर्स के बाद शरीर काफी हल्का और बेहतर लगा।",
+          "स्वस्थ लाइफस्टाइल के लिए बहुत बढ़िया जगह है।",
+          "स्टाफ विनम्र है और थेरेपी रूम साफ रहते हैं।",
+          "आयुर्वेद की बातें बहुत आसान भाषा में समझाते हैं।"
+        ],
+        m: [
+          "प्रकृति और डेली रूटीन समझकर ही इलाज शुरू करते हैं।",
+          "खानपान और नींद के टिप्स अपनाने में आसान हैं।",
+          "दवाइयां असली हैं और पेट पर कोई बुरा असर नहीं पड़ता।",
+          "पंचकर्म और थेरेपी बहुत आरामदायक महसूस होती है।",
+          "बीमारी की असली जड़ को ठीक करने पर जोर देते हैं।",
+          "थेरेपी रूम और कपड़े बिल्कुल साफ रहते हैं।",
+          "फीस सही है और इलाज का समय पहले बता देते हैं।",
+          "फालतू दवाइयां लेने का कोई दबाव नहीं डालते।",
+          "पाचन, तनाव और जोड़ों के दर्द में अच्छा फायदा हुआ।",
+          "फॉलो-अप में भी सुधार को अच्छे से देखते हैं।"
+        ],
+        c: [
+          "आयुर्वेदिक इलाज के लिए जरूर आएं।",
+          "असली आयुर्वेद के लिए 5 स्टार।",
+          "अच्छे अनुभव के लिए धन्यवाद।"
+        ]
+      }
+    },
+
+    homeopathy: {
+      en: {
+        o: [
+          "Very gentle and effective homeopathy clinic.",
+          "Great experience with the homeopathic doctor.",
+          "Safe and side-effect-free treatment here.",
+          "Calm clinic with very patient listening.",
+          "Saw steady relief in my long-term allergy.",
+          "Kids easily take the medicines without fuss.",
+          "Honest homeopathic guidance for the family.",
+          "Really liked the detailed first consultation.",
+          "Clean setup and polite clinic team.",
+          "Trustworthy clinic for gentle healing."
+        ],
+        m: [
+          "Takes full medical history calmly before prescribing.",
+          "No harsh chemicals and very gentle on the body.",
+          "Works well for recurring colds, allergies, and skin issues.",
+          "Dosage instructions are super simple to follow.",
+          "Charges are very affordable for monthly follow-ups.",
+          "Doctor stays supportive even over slow recoveries.",
+          "Waiting area is peaceful and well kept.",
+          "WhatsApp refills make continuity very convenient.",
+          "Does not make unrealistic overnight promises.",
+          "Whole family feels comfortable consulting here."
+        ],
+        c: [
+          "Highly recommended homeopathy clinic.",
+          "Five stars for gentle care.",
+          "Very happy with the steady results."
+        ]
+      },
+      mr: {
+        o: [
+          "खूप सौम्य आणि गुणकारी होमिओपॅथी क्लिनिक आहे.",
+          "होमिओपॅथी डॉक्टरांचा अनुभव खूप चांगला आला.",
+          "कोणताही साईड इफेक्ट नसलेले सुरक्षित उपचार मिळतात.",
+          "शांत क्लिनिक असून पूर्ण म्हणणे ऐकून घेतात.",
+          "जुन्या अ‍ॅलर्जीवर हळूहळू खूप छान आराम मिळाला.",
+          "गोड गोळ्या असल्यामुळे लहान मुले सहज घेतात.",
+          "संपूर्ण कुटुंबासाठी प्रामाणिक होमिओपॅथी मार्गदर्शन.",
+          "पहिल्या भेटीत खूप सविस्तर चर्चा करून औषधे दिली.",
+          "स्वच्छ जागा आणि नम्र क्लिनिक टीम आहे.",
+          "सौम्य आणि विश्वासार्ह उपचारांसाठी उत्तम जागा."
+        ],
+        m: [
+          "औषध देण्याआधी जुनी माहिती शांतपणे जाणून घेतात.",
+          "औषधे शरीरावर कोणताही दुष्परिणाम करत नाहीत.",
+          "सर्दी, अ‍ॅलर्जी आणि त्वचेच्या त्रासावर छान गुण येतो.",
+          "गोळ्या घ्यायची वेळ अगदी सोप्या भाषेत सांगतात.",
+          "महिन्याची फी आणि औषधांचा खर्च खूप परवडणारा आहे.",
+          "डॉक्टर खूप धीराने व आपुलकीने संवाद साधतात.",
+          "बसण्याची जागा शांत आणि स्वच्छ असते.",
+          "व्हाट्सअ‍ॅपवर औषधे रिपीट मागवणे सोपे पडते.",
+          "खोटे दावे न करता खरे आणि वास्तववादी मार्गदर्शन देतात.",
+          "आमच्या घरातील सर्वांना इथली औषधे छान सूट झाली."
+        ],
+        c: [
+          "होमिओपॅथीसाठी नक्की शिफारस करतो.",
+          "सौम्य उपचारासाठी ५ स्टार.",
+          "मिळालेल्या गुणावर खूप खूश आहोत."
+        ]
+      },
+      hi: {
+        o: [
+          "बहुत अच्छा और असरदार होम्योपैथी क्लिनिक है।",
+          "होम्योपैथिक डॉक्टर के साथ अनुभव बहुत अच्छा रहा।",
+          "बिना साइड इफेक्ट का सुरक्षित इलाज मिलता है।",
+          "शांत क्लिनिक है और पूरी बात ध्यान से सुनते हैं।",
+          "पुरानी एलर्जी में धीरे धीरे काफी आराम मिला।",
+          "बच्चे भी आसानी से दवा खा लेते हैं।",
+          "पूरे परिवार के लिए भरोसेमंद होम्योपैथी सलाह।",
+          "पहली विजिट में ही पूरी हिस्ट्री ध्यान से ली गई।",
+          "साफ सुथरी जगह और विनम्र टीम है।",
+          "सौम्य और भरोसेमंद इलाज के लिए अच्छी जगह है।"
+        ],
+        m: [
+          "दवा देने से पहले पुरानी दिक्कतें आराम से सुनते हैं।",
+          "शरीर पर किसी तरह का भारी साइड इफेक्ट नहीं होता।",
+          "जुकाम, एलर्जी और स्किन प्रॉब्लम में अच्छा फायदा हुआ।",
+          "दवा खाने का तरीका बहुत आसान होता है।",
+          "महीने की फीस और दवा का खर्च काफी किफायती है।",
+          "डॉक्टर बड़े धैर्य और अच्छे व्यवहार से बात करते हैं।",
+          "वेटिंग एरिया शांत और साफ रहता है।",
+          "व्हाट्सएप से दवा रिपीट मंगाना आसान है।",
+          "झूठे दावे नहीं करते, सही और सच्ची बात बताते हैं।",
+          "पूरे परिवार को यहां की दवा अच्छे से सूट हुई।"
+        ],
+        c: [
+          "होम्योपैथी इलाज के लिए जरूर आएं।",
+          "सुरक्षित इलाज के लिए 5 स्टार।",
+          "अच्छे रिजल्ट से बहुत खुश हूं।"
         ]
       }
     },
