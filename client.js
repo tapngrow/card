@@ -1,4 +1,4 @@
-// Supported categories: agency, hotel, hotel_stay, cafe, fastfood, doctor, dental, gym, salon, retail, pharmacy, electronics, garage, jewellery, realestate, classes
+// Supported categories: agency, hotel, hotel_stay, cafe, fastfood, doctor, dental, dermatologist, pediatrician, gynecologist, orthopedic, eye_clinic, ent, physiotherapy, cardiology, ayurveda, homeopathy, gym, salon, retail, pharmacy, electronics, garage, jewellery, realestate, classes
 // Supported themes (25 light gradients + auto): auto, clean, dark, warm, emerald, royal, rose, ocean, gold, sunset, sage, lavender, coral, mocha, navy, charcoal, mint, peach, bronze, aqua, slate, sky, berry, olive, sand, aurora
 
 const CLIENTS = {
@@ -66,8 +66,42 @@ const CLIENTS = {
     whatsappGroup: ""
   },
 
-  // 5. CARD #103 (पुढील नवीन क्लायंटसाठी कॉपी करून वापरा)
+  // 5. CARD #103 (Doctor Sample 1 - Dermatologist)
+  // QR/NFC link: https://tapngrow.github.io/card/?id=103
+  // Browser shows: https://tapngrow.github.io/card/?id=glowcare-skin-clinic
   "103": {
+    name: "GlowCare Skin & Hair Clinic",
+    slug: "glowcare-skin-clinic",
+    tagline: "Dermatologist • Skin, Hair & Acne Care",
+    category: "dermatologist",
+    theme: "auto",
+    phone: "+919800000004",
+    googleReviewUrl: "https://g.page/r/GLOWCARE_SKIN_GOOGLE_LINK/review",
+    instagram: "https://instagram.com/glowcareskinclinic",
+    facebook: "https://facebook.com/glowcareskinclinic",
+    whatsapp: "https://wa.me/919800000004",
+    whatsappGroup: ""
+  },
+
+  // 6. CARD #104 (Doctor Sample 2 - Pediatrician)
+  // QR/NFC link: https://tapngrow.github.io/card/?id=104
+  // Browser shows: https://tapngrow.github.io/card/?id=little-smiles-kids-clinic
+  "104": {
+    name: "Little Smiles Child Care Clinic",
+    slug: "little-smiles-kids-clinic",
+    tagline: "Pediatrician • Vaccination & Child Wellness",
+    category: "pediatrician",
+    theme: "auto",
+    phone: "+919800000005",
+    googleReviewUrl: "https://g.page/r/LITTLE_SMILES_GOOGLE_LINK/review",
+    instagram: "https://instagram.com/littlesmileskidsclinic",
+    facebook: "https://facebook.com/littlesmileskidsclinic",
+    whatsapp: "https://wa.me/919800000005",
+    whatsappGroup: ""
+  },
+
+  // 7. CARD #105 (पुढील नवीन क्लायंटसाठी कॉपी करून वापरा)
+  "105": {
     name: "Your Next Client Name",
     slug: "next-client",
     tagline: "Business Tagline Here",
